@@ -220,6 +220,14 @@ dialog::backdrop{background:rgba(10,15,18,.5)}
 .empty{margin:2rem 0; padding:1rem; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:6px}
 footer{margin-top:3.5rem; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:1rem}
 .hidden{display:none !important}
+.chip-label{flex-basis:100%; margin:.5rem 0 0; font-size:.8rem; color:var(--muted)}
+.chip .n{font-size:.75rem; opacity:.7; margin-left:.35rem}
+.tagrow{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem}
+.tgp{font:inherit; font-size:.78rem; cursor:pointer; padding:.05rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted)}
+.tgp:hover{border-color:var(--ink); color:var(--ink)}
+.tgp:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
+.sheet .tagrow{margin:0 0 .8rem}
+.rtg{font-style:italic}
 </style>
 </head>
 <body>
@@ -306,6 +314,7 @@ footer{margin-top:3.5rem; color:var(--muted); font-size:.9rem; border-top:1px so
     <p class="by" id="infoBy"></p>
     <p class="desc" id="infoDesc"></p>
     <p class="orig" id="infoOrig"></p>
+    <div class="tagrow hidden" id="infoTags"></div>
     <p class="status" id="infoStatus"></p>
   </div></dialog>
 
@@ -385,10 +394,13 @@ const GROUPS = [
       ["Der Orden des Phönix",5,1],["Der Halbblutprinz",6,1],["Die Heiligtümer des Todes",7,1]]},
     { name:"Aus der Welt von Harry Potter", prio:3, singles:true, books:[["Die Märchen von Beedle dem Barden",null,1]]}
   ], ideas:[["Harry Potter und das verwunschene Kind","Das Theaterstück, spielt 19 Jahre nach Band 7",3]]},
-  { id:"collins", author:"Suzanne Collins", genre:"Dystopie", hue:15, series:[
+  { id:"collins", author:"Suzanne Collins", genre:"Dystopie und Jugendfantasy", hue:15, series:[
     { name:"Die Tribute von Panem", prio:2, note:"Band 1–3 auf Deutsch im Schuber. Zusätzlich auf Englisch: The Hunger Games, Catching Fire. Die Vorgeschichte X ist die englische Ausgabe.", books:[
       ["Tödliche Spiele",1,1],["Gefährliche Liebe",2,1],["Flammender Zorn",3,1],
-      ["Das Lied von Vogel und Schlange","X",1],["Der Tag bricht an","L",0,4]]}
+      ["Das Lied von Vogel und Schlange","X",1],["Der Tag bricht an","L",0,4]]},
+    { name:"Gregor", prio:3, books:[
+      ["Gregor und die graue Prophezeiung",1,1],["Gregor und der Schlüssel zur Macht",2,1],["Gregor und der Spiegel der Wahrheit",3,1],
+      ["Gregor und der Fluch des Unterlandes",4,1],["Gregor und das Schwert des Kriegers",5,1]]}
   ]},
   { id:"paolini", author:"Christopher Paolini", genre:"Fantasy", hue:220, series:[
     { name:"Eragon", prio:1, books:[["Das Vermächtnis der Drachenreiter",1,1],["Der Auftrag des Ältesten",2,1],["Die Weisheit des Feuers",3,1],["Das Erbe der Macht",4,1]]}
@@ -427,7 +439,8 @@ const GROUPS = [
     { name:"Im Regal", prio:3, singles:true, books:[
       ["Leo Tolstoi: Krieg und Frieden",null,1],["Homer: Ilias & Odyssee",null,1],["John Katzenbach: Der Wolf",null,1],
       ["Silvana De Mari: Der letzte Elf",null,1],["Jojo Moyes: Ein ganz neues Leben",null,1],
-      ["Megan Miranda: Tick Tack",null,1],["Carry Slee: Tanz im Rausch",null,1]]}
+      ["Megan Miranda: Tick Tack",null,1],["Carry Slee: Tanz im Rausch",null,1],
+      ["Robert Louis Stevenson: Die Schatzinsel",null,1]]}
   ]}
 ]},
 { group:"Sachbücher", sect:"sach", authors:[
@@ -476,7 +489,7 @@ const GROUPS = [
 { group:"Neu entdecken", authors:[
   { id:"entdecken", author:"Passende neue Autoren", genre:"Historische Romane in der Art von Follett und Gablé", hue:0, series:[], ideas:[
     ["Noah Gordon: Der Medicus","Ein englischer Junge wird im 11. Jahrhundert Arzt in Persien",2],
-    ["Umberto Eco: Der Name der Rose","Krimi in einer Abtei im 14. Jahrhundert",2],
+    ["Umberto Eco: Der Name der Rose","Krimi in einer Abtei im 14. Jahrhundert",3],
     ["Sabine Ebert: Das Geheimnis der Hebamme","Auftakt einer Mittelalter-Reihe aus Sachsen",2],
     ["Donna W. Cross: Die Päpstin","Die Legende einer Frau auf dem Papstthron",3],
     ["Edward Rutherfurd: London","Die Geschichte der Stadt über 2000 Jahre, erzählt über Familien",3],
@@ -510,6 +523,7 @@ const SDESC = {
   "Friesen-Saga":"Historische Familiensaga aus Friesland.",
   "Harry Potter":"Harrys sieben Schuljahre in Hogwarts und der Kampf gegen Voldemort.",
   "Die Tribute von Panem":"Jugendliche müssen in einem diktatorischen Zukunftsstaat in den Hungerspielen gegeneinander antreten.",
+  "Gregor":"Der elfjährige Gregor fällt in New York durch einen Schacht ins Unterland, eine Welt unter der Erde, und gerät dort in eine alte Prophezeiung.",
   "Eragon":"Der Bauernjunge Eragon wird Drachenreiter und kämpft gegen den Tyrannen Galbatorix.",
   "Der Herr der Ringe":"Frodo soll den Einen Ring im Schicksalsberg zerstören.",
   "Tintenwelt":"Meggie und ihr Vater können Figuren aus Büchern herauslesen.",
@@ -629,9 +643,13 @@ const INFO = {
   "Der Gefangene von Askaban":["Prisoner of Azkaban",1999,"Sirius Black bricht aus Askaban aus. Viele halten ihn für den besten Band der Reihe."],
   "Der Feuerkelch":["Goblet of Fire",2000],"Der Orden des Phönix":["Order of the Phoenix",2003],
   "Der Halbblutprinz":["Half-Blood Prince",2005],"Die Heiligtümer des Todes":["Deathly Hallows",2007],
+  "Robert Louis Stevenson: Die Schatzinsel":["Treasure Island",1883,"Der junge Jim Hawkins findet eine Schatzkarte und sticht mit Piraten in See."],
   "Die Märchen von Beedle dem Barden":["The Tales of Beedle the Bard",2008,"Zauberermärchen aus der Welt von Harry Potter."],
 
   "Tödliche Spiele":["The Hunger Games",2008],"Gefährliche Liebe":["Catching Fire",2009],"Flammender Zorn":["Mockingjay",2010],
+  "Gregor und die graue Prophezeiung":["Gregor the Overlander",2003],"Gregor und der Schlüssel zur Macht":["Gregor and the Prophecy of Bane",2004],
+  "Gregor und der Spiegel der Wahrheit":["Gregor and the Curse of the Warmbloods",2005],"Gregor und der Fluch des Unterlandes":["Gregor and the Marks of Secret",2006],
+  "Gregor und das Schwert des Kriegers":["Gregor and the Code of Claw",2007],
   "Das Lied von Vogel und Schlange":["The Ballad of Songbirds and Snakes",2020,"Der junge Coriolanus Snow, 64 Jahre vor Katniss."],
   "Der Tag bricht an":["Sunrise on the Reaping",2025,"Haymitch Abernathy bei den 50. Hungerspielen, 24 Jahre vor Katniss."],
 
@@ -665,6 +683,22 @@ const INFO = {
   "Die Mondschwester":["The Moon Sister",2018],"Die Sonnenschwester":["The Sun Sister",2019],
   "Die verschwundene Schwester":["The Missing Sister",2021],"Atlas – Die Geschichte von Pa Salt":["Atlas: The Story of Pa Salt",2023,"Der Abschluss: die Geschichte des Vaters."]
 };
+
+/* Kategorien (Tags): Vorgabe pro Autor, überschrieben pro Reihe, zuletzt pro Buch */
+const HR="Historischer Roman", KR="Krimi", TH="Thriller", FA="Fantasy", DY="Dystopie und Sci-Fi", FS="Familiensaga", KL="Klassiker", AB="Abenteuer", JU="Jugendbuch", GE="Gegenwartsroman";
+const TAGS=[HR,KR,TH,FA,DY,FS,KL,AB,JU,GE];
+const T_AUTHOR={ follett:[TH], gable:[HR], grisham:[TH], cornwell:[HR], wolf:[HR], rowling:[FA,JU], collins:[DY,JU], paolini:[FA,JU], tolkien:[FA], doyle:[KR,KL], funke:[FA,JU], link:[KR], riordan:[FA,AB,JU], riley:[FS], entdecken:[HR] };
+const T_SERIES={ "Kingsbridge":[HR], "Jahrhundert-Trilogie":[HR], "Gregor":[FA,AB,JU], "Sturmzeit-Trilogie":[FS,HR], "Der Herr der Ringe":[FA,KL] };
+const T_BOOK={
+  "Die Nadel":[TH,HR], "Der Schlüssel zu Rebecca":[TH,HR], "Der Mann aus St. Petersburg":[TH,HR], "Nacht über den Wassern":[TH,HR], "Mitternachtsfalken":[TH,HR], "Die Leopardin":[TH,HR],
+  "Die Pfeiler der Macht":[HR], "Die Brücken der Freiheit":[HR], "Stonehenge – Die Kathedrale der Zeit":[HR],
+  "Touchdown":[GE], "Home Run":[GE], "Das Fest":[GE], "Der Coach":[GE], "Die Farm":[GE],
+  "Der kleine Hobbit":[FA,AB], "Herr der Diebe":[AB,JU], "Von Ratlosen und Löwenherzen":[], "Umberto Eco: Der Name der Rose":[HR,KR],
+  "Leo Tolstoi: Krieg und Frieden":[KL,HR], "Homer: Ilias & Odyssee":[KL], "John Katzenbach: Der Wolf":[TH], "Silvana De Mari: Der letzte Elf":[FA,JU],
+  "Jojo Moyes: Ein ganz neues Leben":[GE], "Megan Miranda: Tick Tack":[TH], "Carry Slee: Tanz im Rausch":[JU,GE], "Robert Louis Stevenson: Die Schatzinsel":[KL,AB]
+};
+function tagsOf(a,s,t){ if(t in T_BOOK) return T_BOOK[t]; if(s && T_SERIES[s.name]) return T_SERIES[s.name]; return T_AUTHOR[a.id]||[]; }
+const tagPills = tg => tg.map(x=>`<button type="button" class="tgp" data-tagpill="${x}">${x}</button>`).join("");
 
 /* Kennzahlen */
 let owned=0, miss={1:0,2:0,3:0,4:0}; const topWishes=[]; const progress=[]; const complete=[];
@@ -719,6 +753,7 @@ GROUPS.forEach(g=>{
         <div class="series-head"><h4>${s.name}</h4><span class="count ${(!s.singles && !m.length)?"done":""}">${countText}</span></div>
         ${s.guide?`<button type="button" class="guide-btn" data-guide="${s.guide}">Original und Reihenfolge erklärt</button>`:""}
         ${s.note?`<p class="note">${s.note}</p>`:""}
+        ${(!s.singles && tagsOf(a,s,s.books[0][0]).length)?`<div class="tagrow">${tagPills(tagsOf(a,s,s.books[0][0]))}</div>`:""}
         <div class="shelf-scroll"><div class="shelf"></div></div>`;
       const shelf=box.querySelector(".shelf");
       s.books.forEach((b,i)=>{
@@ -752,7 +787,7 @@ GROUPS.forEach(g=>{
 });
 
 /* Suche und Filter: Ergebnisse als Liste */
-const state={q:"",prio:0,only:false};
+const state={q:"",prio:0,only:false,tags:new Set()};
 const norm = t => String(t||"").toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const normAe = t => String(t||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
 const STOP = new Set(["der","die","das","den","dem","des","ein","eine","einer","eines","und","von","vom","im","in","am","zu","zum","zur","mit","the","of","a","an","and"]);
@@ -780,34 +815,35 @@ function search(tk,pool){
 const ITEMS=[];
 REG.forEach((r,k)=>{
   const {a,s,b,sec}=r; const inf=INFO[b[0]]||[];
-  const txt=[a.author,s.singles?"":s.name,b[0],inf[0]].filter(Boolean).join(" ");
+  const tg=tagsOf(a,s,b[0]); const txt=[a.author,s.singles?"":s.name,b[0],inf[0],tg.join(" ")].filter(Boolean).join(" ");
   const txt2=[a.genre,inf[2],SDESC[s.name]].filter(Boolean).join(" ");
-  ITEMS.push({kind:"book",k,sec,a,s,b,prio:b[2]?0:pr(b,s),owned:!!b[2],hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
+  ITEMS.push({kind:"book",k,sec,a,s,b,tags:tg,prio:b[2]?0:pr(b,s),owned:!!b[2],hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
 });
 GROUPS.forEach(g=>g.authors.forEach(a=>(a.ideas||[]).forEach(x=>{
-  const txt=[a.author,x[0]].join(" "), txt2=[a.genre,x[1]].join(" ");
-  ITEMS.push({kind:"idea",sec:"ideen",a,x,prio:x[2],owned:false,hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
+  const tg=tagsOf(a,null,x[0]); const txt=[a.author,x[0],tg.join(" ")].join(" "), txt2=[a.genre,x[1]].join(" ");
+  ITEMS.push({kind:"idea",sec:"ideen",a,x,tags:tg,prio:x[2],owned:false,hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
 })));
 ITEMS.forEach(i=>i.words=[...new Set(i.hay.split(" "))]);
 
 function splitTitle(a,t){ return (a.split && t.includes(": ")) ? t.split(": ") : [a.author,t]; }
+const tagTxt = i => i.tags && i.tags.length ? ` · <span class="rtg">${i.tags.join(", ")}</span>` : "";
 function itemHTML(i){
   if(i.kind==="idea"){
     const [au,ti]=splitTitle({split:true},i.x[0]);
     const by = i.x[0].includes(": ") ? au : i.a.author;
-    return `<li class="ri"><i class="mk idea"></i><span class="rt">${i.x[0].includes(": ")?ti:i.x[0]}</span><span class="tag p${i.prio}">${PRIO[i.prio]}</span><span class="rmeta">${by}. Idee: ${i.x[1]}</span></li>`;
+    return `<li class="ri"><i class="mk idea"></i><span class="rt">${i.x[0].includes(": ")?ti:i.x[0]}</span><span class="tag p${i.prio}">${PRIO[i.prio]}</span><span class="rmeta">${by}. Idee: ${i.x[1]}${tagTxt(i)}</span></li>`;
   }
   const {a,s,b}=i; const [au,ti]=splitTitle(a,b[0]);
   const where = s.singles ? (a.split ? a.author : "Einzelband") : `${s.name}${typeof b[1]==="number"?`, Band ${b[1]}`:""}`;
   const meta = a.split ? (au!==a.author ? `${au}. ${where}` : where) : `${au}. ${where}`;
   const tag = i.owned ? `<span class="tag own">Im Regal</span>` : `<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`;
-  return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-goto="${i.k}">${ti}</button>${tag}<span class="rmeta">${meta}</span></li>`;
+  return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-goto="${i.k}">${ti}</button>${tag}<span class="rmeta">${meta}${tagTxt(i)}</span></li>`;
 }
 function apply(){
-  const active = !!(state.q || state.prio || state.only);
-  document.getElementById("filterDot").classList.toggle("hidden", !(state.prio || state.only));
+  const active = !!(state.q || state.prio || state.only || state.tags.size);
+  document.getElementById("filterDot").classList.toggle("hidden", !(state.prio || state.only || state.tags.size));
   const tk = state.q ? tokens(state.q) : [];
-  const pool = ITEMS.filter(i => (!state.prio || (!i.owned && i.prio===state.prio)) && (!state.only || !i.owned));
+  const pool = ITEMS.filter(i => (!state.prio || (!i.owned && i.prio===state.prio)) && (!state.only || !i.owned) && [...state.tags].every(t=>i.tags.includes(t)));
   const hits = active ? (tk.length ? search(tk,pool) : pool) : [];
   const cnt={unterhaltung:0, sachbuecher:0, ideen:0};
   hits.forEach(i=>cnt[i.sec]++);
@@ -818,6 +854,7 @@ function apply(){
     if(state.q) parts.push(`„${document.getElementById("q").value.trim()}“`);
     if(state.prio) parts.push(PRIO[state.prio]);
     if(state.only) parts.push("nur Fehlendes");
+    state.tags.forEach(t=>parts.push(t));
     const books=cnt.unterhaltung+cnt.sachbuecher;
     document.getElementById("resText").textContent = hits.length
       ? `${books} ${books===1?"Buch":"Bücher"}${cnt.ideen?` und ${cnt.ideen} ${cnt.ideen===1?"Idee":"Ideen"}`:""} für ${parts.join(", ")}`
@@ -836,6 +873,20 @@ document.querySelectorAll(".chip[data-prio]").forEach(c=>c.addEventListener("cli
   document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",x===c));
   apply();
 }));
+/* Kategorie-Filter: mehrere Tags verengen die Auswahl (ein Buch muss alle gewählten Tags tragen) */
+const tagCount={}; ITEMS.forEach(i=>{ if(i.kind==="book") i.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1); });
+(function(){
+  const f=document.getElementById("filters");
+  const lab=document.createElement("span"); lab.className="chip-label"; lab.textContent="Kategorie (mehrere lassen sich kombinieren)"; f.appendChild(lab);
+  TAGS.forEach(t=>{
+    const c=document.createElement("button"); c.type="button"; c.className="chip"; c.dataset.tag=t; c.setAttribute("aria-pressed","false");
+    c.innerHTML=`${t}<span class="n">${tagCount[t]||0}</span>`;
+    c.addEventListener("click",()=>toggleTag(t)); f.appendChild(c);
+  });
+})();
+function syncTagChips(){ document.querySelectorAll(".chip[data-tag]").forEach(x=>x.setAttribute("aria-pressed",state.tags.has(x.dataset.tag))); }
+function toggleTag(t){ if(state.tags.has(t)) state.tags.delete(t); else state.tags.add(t); syncTagChips(); document.getElementById("backBtn").classList.add("hidden"); apply(); }
+function setTag(t){ state.tags=new Set([t]); syncTagChips(); document.getElementById("backBtn").classList.add("hidden"); apply(); window.scrollTo({top:0}); }
 /* Infofenster */
 const dlg=document.getElementById("info");
 function openInfo(k){
@@ -855,6 +906,7 @@ function openInfo(k){
   const o=document.getElementById("infoOrig");
   o.textContent = inf[0] ? `Originaltitel: ${inf[0]}${inf[1]?`, ${inf[1]}`:""}` : (inf[1] ? `Erschienen ${inf[1]}` : "");
   o.classList.toggle("hidden",!o.textContent);
+  const tg=tagsOf(a,s,t); const tr=document.getElementById("infoTags"); tr.innerHTML=tagPills(tg); tr.classList.toggle("hidden",!tg.length);
   const st=document.getElementById("infoStatus");
   st.className="status "+(has?"own":"p"+p);
   st.textContent = has ? "Steht im Regal" : `Fehlt noch, Priorität: ${PRIO[p]}`;
@@ -895,7 +947,7 @@ gdlg.addEventListener("click",e=>{ if(e.target===gdlg) gdlg.close(); });
 let lastSearch=null;
 const backBtn=document.getElementById("backBtn");
 function gotoShelf(k){
-  lastSearch={q:state.q, prio:state.prio, only:state.only};
+  lastSearch={q:state.q, prio:state.prio, only:state.only, tags:[...state.tags]};
   resetAll();
   view=REG[k].sec; showView();
   const el=document.querySelector(`button.spine[data-k="${k}"]`);
@@ -908,7 +960,7 @@ function gotoShelf(k){
 }
 backBtn.addEventListener("click",()=>{
   if(!lastSearch) return;
-  state.q=lastSearch.q; state.prio=lastSearch.prio; state.only=lastSearch.only;
+  state.q=lastSearch.q; state.prio=lastSearch.prio; state.only=lastSearch.only; state.tags=new Set(lastSearch.tags); syncTagChips();
   document.getElementById("q").value=lastSearch.q;
   document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.prio===state.prio));
   document.getElementById("onlyMissing").setAttribute("aria-pressed",state.only);
@@ -919,6 +971,7 @@ document.getElementById("q").addEventListener("input",()=>backBtn.classList.add(
 document.querySelectorAll(".tabs a").forEach(t=>t.addEventListener("click",()=>backBtn.classList.add("hidden")));
 
 document.addEventListener("click",e=>{
+  const tp=e.target.closest("[data-tagpill]"); if(tp){ if(dlg.open) dlg.close(); setTag(tp.dataset.tagpill); return; }
   const go=e.target.closest("[data-goto]"); if(go){ gotoShelf(+go.dataset.goto); return; }
   const g=e.target.closest("[data-guide]"); if(g){ openGuide(g.dataset.guide); return; }
   const t=e.target.closest("[data-k]"); if(t) openInfo(+t.dataset.k);
@@ -931,7 +984,7 @@ const nav=document.getElementById("topnav"), ft=document.getElementById("filterT
 const VIEWS=["ueberblick","unterhaltung","sachbuecher"];
 let view="ueberblick";
 function setPad(){ document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 12) + "px"; }
-function isActive(){ return !!(state.q || state.prio || state.only); }
+function isActive(){ return !!(state.q || state.prio || state.only || state.tags.size); }
 function showView(){
   const act=isActive();
   document.querySelectorAll(".part").forEach(p=>{
@@ -959,7 +1012,7 @@ ft.addEventListener("click",()=>{
   ft.setAttribute("aria-expanded",open); fp.classList.toggle("hidden",!open); setPad();
 });
 function resetAll(){
-  state.q=""; state.prio=0; state.only=false;
+  state.q=""; state.prio=0; state.only=false; state.tags.clear(); syncTagChips();
   document.getElementById("q").value="";
   document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.prio==="0"));
   document.getElementById("onlyMissing").setAttribute("aria-pressed","false");
