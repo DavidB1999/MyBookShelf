@@ -179,19 +179,21 @@ dialog::backdrop{background:rgba(10,15,18,.5)}
 .cr{display:grid; grid-template-columns:9.5rem minmax(0,1fr) 7rem; gap:0 .8rem; align-items:center; padding:.25rem .5rem; margin:0 -.5rem; border-radius:6px}
 .cr.act{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .cn{font-weight:600; font-size:.92rem}
-.trk{position:relative; display:block; padding-bottom:6px}
+.trk{position:relative; display:block; padding-bottom:11px}
 .trk input{display:block; width:100%; margin:0; height:22px; accent-color:var(--owned); cursor:pointer}
 .cr.unset .trk input{accent-color:var(--line); opacity:.5}
-.dts{position:absolute; left:8px; right:8px; bottom:0; height:5px; pointer-events:none}
-.dt{position:absolute; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--muted)}
+.dts{position:absolute; left:8px; right:8px; bottom:0; height:11px; pointer-events:none}
+.dt{position:absolute; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--ink); opacity:.28}
 .cv{font-size:.84rem; color:var(--muted); white-space:nowrap} .cv b{color:var(--ink); font-size:1.05rem; margin-right:.15rem}
 .cd{grid-column:2 / -1; margin:0 0 .25rem; font-size:.84rem; color:var(--muted); display:none}
-.cr.act .cd{display:block} .cd i{display:block; margin-bottom:.1rem} .who{display:block; margin-top:.15rem; font-size:.8rem; opacity:.85}
+.cr.act .cd{display:block} .cd i{display:block; margin-bottom:.1rem}
 .cr.gf{margin-top:.5rem; border-top:1px solid var(--line); padding-top:.55rem}
 .datef .sub{font-size:.78rem}
 @media (max-width:540px){ .cr{grid-template-columns:1fr auto} .trk{grid-column:1 / -1; grid-row:2} .cd{grid-column:1 / -1} }
 .rl{list-style:none; margin:0 0 .6rem; padding:0; font-size:.88rem; color:var(--muted)}
-.rl li{display:flex; gap:.5rem; align-items:center; border-bottom:1px dotted var(--line); padding:.12rem 0} .rl li span{flex:1}
+.rl li{display:flex; gap:.6rem; align-items:center; border-bottom:1px dotted var(--line); padding:.3rem 0} .rl li>span:first-child{flex:1}
+.rl b{color:var(--ink)} .rb.small{font-size:.78rem; padding:.15rem .7rem; margin:0}
+.rfor{margin:0 0 .2rem; font-size:.88rem; color:var(--muted)}
 .fld input,.fld select,.fld textarea{font:inherit; padding:.3rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
 .fld{display:block; margin:0 0 .75rem; font-size:.88rem; color:var(--muted)}
 .fld input,.fld select,.fld textarea{display:block; width:100%; margin-top:.2rem; font-size:1rem; box-sizing:border-box}
@@ -645,38 +647,42 @@ function breakdown(r){
 function renderRate(k){
   curK=k; const {b}=REG[k], t=b[0], rs=runs(t), box=$("infoRate");
   if(!b[2] && !rs.length){ box.innerHTML=""; return; }
-  if(!rs.length){ box.innerHTML=EDIT()?`<button type="button" class="rb" data-r="read">Als gelesen markieren</button><button type="button" class="rb ghost" data-r="form">Bewerten</button>`:""; return; }
+  if(!rs.length){ box.innerHTML=EDIT()?`<button type="button" class="rb" data-r="read">Als gelesen markieren</button>`:""; return; }
   const q=quality(t), l=liking(t), rated=rs.filter(x=>x.s);
   box.innerHTML=(q!=null?`<p class="rsum"><b>${fmtQ(q)}</b> Qualität${l!=null?`<span class="sep">·</span><b>${fmtN(l)}</b> Gefallen`:""}</p><p class="sub">${rankOf(t)}${rated.length>1?` · Ø aus ${rated.length} Durchgängen, Aufschlüsselung vom letzten`:""}</p>${breakdown(rated.at(-1))}`:`<p class="rsum">Gelesen ✓</p>`)
-    +`<ul class="rl">${rs.map((x,i)=>`<li><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}</span><b>${x.s?`${fmtQ(qual(x))}${x.gf?` / ${x.gf}`:""}`:"ohne Wertung"}</b>${EDIT()?`<button type="button" class="lnk" data-r="${x.s?"edit":"redate"}" data-i="${i}" aria-label="Durchgang bearbeiten">✎</button><button type="button" class="lnk" data-r="del" data-i="${i}" aria-label="Durchgang löschen">×</button>`:""}</li>`).join("")}</ul>`
-    +(EDIT()?`<button type="button" class="rb" data-r="form">${rs.some(x=>!x.s)?"Bewerten":"Erneut gelesen: bewerten"}</button>`:"");
+    +`<ul class="rl">${rs.map((x,i)=>`<li><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}${EDIT()?` <button type="button" class="lnk" data-r="redate" data-i="${i}" title="Lesedatum ändern" aria-label="Lesedatum vom ${i+1}. Mal ändern">✎</button>`:""}</span>`
+      +(x.s?`<b>${fmtQ(qual(x))}${x.gf?` / ${x.gf}`:""}</b>${EDIT()?`<button type="button" class="lnk" data-r="edit" data-i="${i}">Bewertung ändern</button>`:""}`
+           :EDIT()?`<button type="button" class="rb small" data-r="edit" data-i="${i}">Bewerten</button>`:`<span class="sub">ohne Bewertung</span>`)
+      +(EDIT()?`<button type="button" class="lnk" data-r="del" data-i="${i}" title="Durchgang löschen" aria-label="${i+1}. Mal löschen${x.s?" (mit Bewertung)":""}">×</button>`:"")+`</li>`).join("")}</ul>`
+    +(EDIT()?`<button type="button" class="rb ghost" data-r="read">Erneut gelesen</button>`:"");
 }
 const dateField=v=>`<label class="fld datef">Gelesen am <span class="sub">TT.MM.JJJJ, MM.JJJJ oder JJJJ, leer = unbekannt</span><input type="text" id="gd" inputmode="numeric" placeholder="unbekannt" value="${v?fmtDate(v):""}"></label>`;
-function readForm(i){ const t=REG[curK].b[0]; $("infoRate").innerHTML=dateField(i!=null?runs(t)[i].g:"")+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
+function readForm(i){ const t=REG[curK].b[0]; $("infoRate").innerHTML=dateField(i!=null?runs(t)[i].g:today())+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
 const V10=[1,2,3,4,5,6,7,8,9,10];
 function rateForm(ei){
-  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=ei!=null?runs(t)[ei]:null, u=o?null:runs(t).find(x=>!x.s);
-  const st=o&&o.s ? {s:{...o.s}, wi:new Set(o.wi||[]), off:new Set(CRIT.map(c=>c[0]).filter(c=>!(c in o.s))), gf:o.gf??null}
+  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=runs(t)[ei];
+  const st=o.s ? {s:{...o.s}, wi:new Set(o.wi||[]), off:new Set(CRIT.map(c=>c[0]).filter(c=>!(c in o.s))), gf:o.gf??null}
                   : {s:{}, wi:new Set(tg.flatMap(x=>WICHTIG[x]||[])), off:new Set(AUS_START), gf:null};
   let act=null, wOpen=false;
   /* Vergleich: letzter bewerteter Durchgang aller anderen Bücher */
   const others=ITEMS.filter(i=>i.kind==="book" && i.b[0]!==t).map(i=>({t:splitTitle(i.a,i.b[0])[1], r:runs(i.b[0]).filter(x=>x.s).pop()})).filter(x=>x.r);
-  const at=(c,v)=>others.filter(x=>(c==="gf"?x.r.gf:x.r.s[c])===v);
   const ROWS=[...CRIT.map(([c,n,d,h])=>({c,n,d,h})),{c:"gf",n:"Gefallen",d:LIKE,h:"Eigene Note, zählt nicht zur Qualität."}];
   const val=c=>c==="gf"?st.gf:st.s[c];
   const valHTML=c=>{ const v=val(c); return v?`<b>${v}</b> ${BANDS[band(v)]}`:"–"; };
-  const descHTML=({c,d,h})=>{ const v=val(c), l=v?at(c,v):[];
-    return (h?`<i>${h}</i>`:"")+(v?esc(d[band(v)]):"Regler ziehen oder mit den Pfeiltasten wählen.")+(l.length?`<span class="who">Auch ${v}: ${l.map(x=>esc(x.t)).join(", ")}</span>`:""); };
-  const dots=c=>V10.map(v=>{ const l=at(c,v); return l.length?`<i class="dt" style="left:${(v-1)/9*100}%" title="${v}: ${esc(l.map(x=>x.t).join(", "))}"></i>`:""; }).join("");
-  box.innerHTML=`<form id="rf">${dateField(o?o.g:u?u.g:today())}<div id="rfBody"></div><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
-  const f=$("rf"), body=$("rfBody"), gdv=()=>parseDate($("gd").value);
+  const descHTML=({c,d,h})=>{ const v=val(c); return (h?`<i>${h}</i>`:"")+(v?esc(d[band(v)]):"Regler ziehen oder mit den Pfeiltasten wählen."); };
+  /* Verteilung der anderen Bücher als Punktewolke: je Buch ein Punkt, leicht gestreut, damit Häufungen sichtbar werden */
+  const dots=c=>{ const n={}; return others.map(x=>c==="gf"?x.r.gf:x.r.s[c]).filter(Boolean).map(v=>{ const i=n[v]=(n[v]||0)+1;
+    const h=k=>{ const x=Math.sin(i*12.9898+k*78.233)*43758.5453; return x-Math.floor(x); };  // fester Zufall, gleiches Bild bei jedem Laden
+    return `<i class="dt" style="left:calc(${(v-1)/9*100}% + ${((h(v)-.5)*9).toFixed(1)}px);top:${(h(v+20)*8).toFixed(1)}px"></i>`; }).join(""); };
+  box.innerHTML=`<form id="rf"><p class="rfor">Bewertung zum ${ei+1}. Mal · ${o.g?"gelesen "+fmtDate(o.g):"Lesedatum unbekannt"}</p><div id="rfBody"></div><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
+  const f=$("rf"), body=$("rfBody");
   const run=()=>{ const r={s:{}}; CRIT.forEach(([c])=>{ if(!st.off.has(c)) r.s[c]=st.s[c]; }); const wi=[...st.wi].filter(c=>!st.off.has(c)); if(wi.length) r.wi=wi; r.gf=st.gf; return r; };
   const names=l=>l.map(c=>CRIT.find(x=>x[0]===c)[1]).join(", ");
   const updHead=()=>{
-    const on=CRIT.filter(([c])=>!st.off.has(c)), miss=on.filter(([c])=>st.s[c]==null).length+(st.gf==null?1:0), q=qual(run()), g=gdv();
+    const on=CRIT.filter(([c])=>!st.off.has(c)), miss=on.filter(([c])=>st.s[c]==null).length+(st.gf==null?1:0), q=qual(run());
     $("rhQ").textContent=q!=null?fmtQ(q):"–"; $("rhG").textContent=st.gf??"–";
-    $("rhS").textContent=g===null?"Datum nicht erkannt":!on.length?"mindestens ein Kriterium nötig":miss?`noch ${miss} offen`:"vollständig ✓";
-    f.querySelector("[type=submit]").disabled=!!(miss || g===null || !on.length);
+    $("rhS").textContent=!on.length?"mindestens ein Kriterium nötig":miss?`noch ${miss} offen`:"vollständig ✓";
+    f.querySelector("[type=submit]").disabled=!!(miss || !on.length);
   };
   const render=()=>{
     const dbl=CRIT.map(c=>c[0]).filter(c=>st.wi.has(c)&&!st.off.has(c)), off=CRIT.map(c=>c[0]).filter(c=>st.off.has(c));
@@ -703,19 +709,16 @@ function rateForm(ei){
     const sel=btn.dataset.w?`[data-w="${btn.dataset.w}"]`:"#wTog"; render(); const n=body.querySelector(sel); if(n) n.focus();
   });
   body.addEventListener("focusin",e=>{ const row=e.target.closest(".cr"); if(row) setAct(row.dataset.c); });
-  $("gd").addEventListener("input",updHead);
-  f.addEventListener("submit",e=>{ e.preventDefault(); if(f.querySelector("[type=submit]").disabled) return; const rs=runs(t).slice(), g=gdv(), r=run();
-    if(o){ r.d=o.s?o.d:today(); if(g) r.g=g; rs[ei]=r; }
-    else { r.d=today(); if(g) r.g=g; const i=rs.findIndex(x=>!x.s); if(i>=0) rs[i]=r; else rs.push(r); }
-    setRate(t,{r:rs.sort(byDate)}); });
+  f.addEventListener("submit",e=>{ e.preventDefault(); if(f.querySelector("[type=submit]").disabled) return; const rs=runs(t).slice(), r=run();
+    r.d=o.s?o.d:today(); if(o.g) r.g=o.g; rs[ei]=r; setRate(t,{r:rs}); });
   render(); box.scrollIntoView({block:"start"});
 }
 $("infoRate").addEventListener("click",e=>{
   const x=e.target.closest("[data-r]"); if(!x) return; const t=REG[curK].b[0], m=x.dataset.r, i=x.dataset.i!==undefined?+x.dataset.i:null;
-  if(m==="form") return rateForm(); if(m==="edit") return rateForm(i); if(m==="read") return readForm(); if(m==="redate") return readForm(i); if(m==="cancel") return renderRate(curK);
+  if(m==="edit") return rateForm(i); if(m==="read") return readForm(); if(m==="redate") return readForm(i); if(m==="cancel") return renderRate(curK);
   if(m==="readsave"){ const g=parseDate($("gd").value); if(g===null){ $("gerr").textContent="Datum nicht erkannt. Bitte TT.MM.JJJJ, MM.JJJJ oder JJJJ eingeben."; return; }
     if(i!=null){ const rs=runs(t).map(r=>({...r})); if(g) rs[i].g=g; else delete rs[i].g; setRate(t,{r:rs.sort(byDate)}); }
-    else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[run]}); } }
+    else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[...runs(t),run].sort(byDate)}); } }
   else if(m==="del"){ const rs=runs(t).filter((_,j)=>j!==i); setRate(t,rs.length?{r:rs}:null); }
 });
 
