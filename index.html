@@ -10,908 +10,843 @@
 <style>
 :root{
   --paper:#F2F3EF; --surface:#FFFFFF; --ink:#1F2A30; --muted:#5E6A70; --line:#D9DCD5;
-  --shelf:#9A7B5B; --owned:#2F5D50;
-  --p1:#8A5A00; --p1-bg:#FBEAC2;
-  --p2:#97506A; --p2-bg:#F7EBEF;
-  --p3:#7C7290; --p3-bg:#F2F0F5;
-  --p4:#A0978A; --p4-bg:#F7F5F1;
-  color-scheme: light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --shelf:#9A7B5B; --owned:#2F5D50; --bad:#A33A2E;
+  --p1:#8A5A00; --p1-bg:#FBEAC2; --p2:#97506A; --p2-bg:#F7EBEF; --p3:#7C7290; --p3-bg:#F2F0F5; --p4:#A0978A; --p4-bg:#F7F5F1;
+  color-scheme: light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root{
     --paper:#171C1F; --surface:#20272B; --ink:#E7EAE6; --muted:#9AA5A9; --line:#333C40;
-    --shelf:#6E5A45; --owned:#7FB8A6;
+    --shelf:#6E5A45; --owned:#7FB8A6; --bad:#E58B7F;
     --p1:#E8BA4E; --p1-bg:#352A10; --p2:#CC8DA1; --p2-bg:#2B2226; --p3:#A59EB3; --p3-bg:#252329; --p4:#8F887D; --p4-bg:#222120;
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"]{
-  --paper:#171C1F; --surface:#20272B; --ink:#E7EAE6; --muted:#9AA5A9; --line:#333C40;
-  --shelf:#6E5A45; --owned:#7FB8A6;
-  --p1:#E8BA4E; --p1-bg:#352A10; --p2:#CC8DA1; --p2-bg:#2B2226; --p3:#A59EB3; --p3-bg:#252329; --p4:#8F887D; --p4-bg:#222120;
-  color-scheme: dark;
-}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px); scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0; background:var(--paper); color:var(--ink); font-family:"Alegreya Sans","Segoe UI",system-ui,sans-serif; font-size:17px; line-height:1.5}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--paper)}
 .wrap{max-width:780px; margin:0 auto; padding:2.5rem 1.25rem 4rem}
 h1,h2,h3.group{font-family:"Alegreya",Georgia,"Times New Roman",serif}
-header h1{font-weight:700; font-size:clamp(2.1rem,7vw,3rem); line-height:1.05; margin:0 0 .6rem}
-header p{margin:0 0 1rem; color:var(--muted); max-width:36em}
-.legend{display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; font-size:.92rem; color:var(--muted)}
-.legend span{display:inline-flex; align-items:center; gap:.4rem}
-.key{width:11px; height:20px; border-radius:2px; display:inline-block}
-.key.own{background:var(--owned)}
-.key.p1{border:2px dashed var(--p1); background:var(--p1-bg)}
-.key.p2{border:2px dashed var(--p2); background:var(--p2-bg)}
-.key.p3{border:2px dashed var(--p3); background:var(--p3-bg)}
-.key.p4{border:2px dotted var(--p4); background:var(--p4-bg)}
+header h1{font-weight:700; font-size:clamp(2.1rem,7vw,3rem); line-height:1.05; margin:0 0 .4rem}
+header p{margin:0; color:var(--muted)}
+:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
+.hidden{display:none !important}
+body:not(.edit) .edit-only{display:none !important}
 
-/* Überblick */
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:1.1rem 1.1rem 1rem; margin-top:1rem}
-.panel h3{font-family:"Alegreya",Georgia,serif; font-size:1.35rem; margin:0 0 .2rem}
-.panel .sub{margin:0 0 .9rem; color:var(--muted); font-size:.95rem}
-.stats{display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem}
-.stat{border-radius:4px; padding:.55rem .6rem; background:var(--paper)}
-.stat b{display:block; font-family:"Alegreya",Georgia,serif; font-size:1.6rem; line-height:1.1}
-.stat span{font-size:.85rem; color:var(--muted)}
-.stat.p1 b{color:var(--p1)} .stat.p2 b{color:var(--p2)} .stat.p3 b{color:var(--p3)} .stat.p4 b{color:var(--p4)} .stat.own b{color:var(--owned)}
-@media (max-width:520px){ .stats{grid-template-columns:repeat(3,1fr)} }
-
-.top{list-style:none; margin:0; padding:0}
-.top li{display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px solid var(--line)}
-.top li:last-child{border-bottom:0}
-.top .tt{font-weight:500}
-.top .meta{color:var(--muted); font-size:.9rem; text-align:right; flex-shrink:0; max-width:45%}
-
-.prog{display:grid; gap:.55rem}
-.prow{display:grid; grid-template-columns:minmax(0,10.5rem) 1fr auto; gap:.7rem; align-items:center; text-decoration:none; color:inherit; padding:.15rem 0; border-radius:3px}
-.prow:hover .pname{text-decoration:underline}
-.prow:focus-visible{outline:3px solid var(--p1); outline-offset:3px}
-.pname{font-size:.95rem; line-height:1.2}
-.pname small{display:block; color:var(--muted); font-size:.8rem}
-.track{display:flex; gap:2px; flex-wrap:wrap}
-.blk{width:12px; height:20px; border-radius:2px; background:var(--owned)}
-.blk.m1{background:var(--p1-bg); border:2px dashed var(--p1)}
-.blk.m2{background:var(--p2-bg); border:2px dashed var(--p2)}
-.blk.m3{background:var(--p3-bg); border:2px dashed var(--p3)}
-.blk.m4{background:var(--p4-bg); border:2px dotted var(--p4)}
-.pcount{font-size:.88rem; color:var(--muted); white-space:nowrap}
-.complete{margin:.9rem 0 0; font-size:.92rem; color:var(--muted)}
-.complete b{color:var(--owned)}
-@media (max-width:520px){ .prow{grid-template-columns:1fr auto} .prow .track{grid-column:1 / -1; order:3} }
-
-/* Filter */
-.topnav{position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:var(--paper); margin:1.6rem -1.25rem 0; padding:.55rem 1.25rem; border-bottom:1px solid var(--line)}
+/* Navigation */
+.topnav{position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:var(--paper); margin:1.4rem -1.25rem 0; padding:.55rem 1.25rem; border-bottom:1px solid var(--line)}
 .tabs{display:flex; gap:.3rem; align-items:center; overflow-x:auto; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{white-space:nowrap; text-decoration:none; color:var(--muted); padding:.4rem .8rem; border-radius:999px; font-weight:500; font-size:.95rem}
 .tabs a:hover{color:var(--ink)}
 .tabs a.active{background:var(--ink); color:var(--paper)}
-.tabs a:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
-.filter-toggle{margin-left:auto; position:relative; white-space:nowrap; font:inherit; font-size:.92rem; font-weight:500; cursor:pointer; padding:.38rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
-.filter-toggle[aria-expanded="true"]{border-color:var(--ink)}
-.filter-toggle:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
+.pill{font:inherit; font-size:.92rem; font-weight:500; cursor:pointer; padding:.38rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); white-space:nowrap; position:relative}
+.pill[aria-expanded="true"]{border-color:var(--ink)}
+#addBtn{margin-left:auto; border-color:var(--owned); color:var(--owned)}
 .dot{position:absolute; top:2px; right:2px; width:9px; height:9px; border-radius:50%; background:var(--p1); border:2px solid var(--paper)}
 .searchrow{display:flex; gap:.5rem; margin-top:.55rem}
-.searchrow .search{flex:1; min-width:0}
-#filters{margin-top:.55rem}
-.hc{display:inline-block; min-width:1.3rem; margin-left:.35rem; padding:0 .35rem; border-radius:999px; background:var(--p1); color:var(--surface); font-size:.75rem; font-weight:700; text-align:center}
-.hc:empty{display:none}
-.part{display:none}
-.part.on{display:block}
-.results{margin-top:1.4rem}
-.reshead{padding:.7rem .9rem; border-radius:6px; background:var(--p1-bg); display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between}
-.resgroup{margin-top:1.4rem}
-.resgroup h3{font-family:"Alegreya",Georgia,serif; font-size:1.3rem; margin:0 0 .4rem; padding-bottom:.3rem; border-bottom:3px solid var(--shelf)}
-.reslist{list-style:none; margin:0; padding:0}
-.ri{display:grid; grid-template-columns:auto 1fr auto; gap:.2rem .7rem; align-items:center; padding:.55rem 0; border-bottom:1px solid var(--line)}
-.ri .mk{width:9px; height:30px; border-radius:2px; grid-row:span 2; background:var(--owned)}
-.ri .mk.m1{background:var(--p1-bg); border:2px dashed var(--p1)}
-.ri .mk.m2{background:var(--p2-bg); border:2px dashed var(--p2)}
-.ri .mk.m3{background:var(--p3-bg); border:2px dashed var(--p3)}
-.ri .mk.m4{background:var(--p4-bg); border:2px dotted var(--p4)}
-.ri .mk.idea{background:transparent; border:2px dotted var(--line)}
-.ri .rt{font-weight:500; line-height:1.25}
-.ri .rmeta{grid-column:2; color:var(--muted); font-size:.88rem; line-height:1.3}
-.ri .tag{grid-row:1 / span 2; grid-column:3}
-.tag.own{background:var(--paper); color:var(--owned)}
-@keyframes flash{0%,100%{outline-color:transparent} 20%,60%{outline-color:var(--p1)}}
-button.spine.flash{outline:4px solid var(--p1); outline-offset:3px; animation:flash 1.2s ease-in-out 2}
-@media (prefers-reduced-motion: reduce){ button.spine.flash{animation:none} }
-.backbtn{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(1rem + env(safe-area-inset-bottom,0px)); z-index:20; font:inherit; font-weight:700; font-size:.95rem; cursor:pointer; padding:.65rem 1.2rem; border-radius:999px; border:0; background:var(--ink); color:var(--paper); box-shadow:0 6px 20px rgba(0,0,0,.25); white-space:nowrap}
-.backbtn:focus-visible{outline:3px solid var(--p1); outline-offset:3px}
-.tag.idea{background:var(--paper); color:var(--muted)}
-.reset{font:inherit; font-size:.9rem; font-weight:500; cursor:pointer; padding:.3rem .8rem; border-radius:999px; border:1.5px solid var(--ink); background:transparent; color:var(--ink)}
-.reset:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
-
-.part{margin-top:3.2rem}
-.part.on{margin-top:2rem}
-.part-title{font-family:"Alegreya",Georgia,"Times New Roman",serif; font-weight:700; font-size:clamp(1.7rem,5.5vw,2.3rem); line-height:1.1; margin:0 0 .3rem}
-.part-title::before{content:""; display:block; height:8px; background:var(--shelf); border-radius:2px; margin-bottom:1rem; box-shadow:0 3px 0 rgba(0,0,0,.08)}
-.part-sub{margin:0; color:var(--muted)}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--paper)}
-.search{width:100%; font:inherit; padding:.55rem .8rem; border:1.5px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
-.search:focus-visible{outline:3px solid var(--p1); outline-offset:1px}
+.search{flex:1; min-width:0; font:inherit; padding:.55rem .8rem; border:1.5px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
 .chips{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.6rem}
 .chip{font:inherit; font-size:.9rem; font-weight:500; cursor:pointer; padding:.35rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
 .chip[aria-pressed="true"]{border-color:var(--ink); background:var(--ink); color:var(--paper)}
-.chip.p1[aria-pressed="true"]{background:var(--p1); border-color:var(--p1); color:var(--surface)}
-.chip.p2[aria-pressed="true"]{background:var(--p2); border-color:var(--p2); color:var(--surface)}
-.chip.p3[aria-pressed="true"]{background:var(--p3); border-color:var(--p3); color:var(--surface)}
-.chip.p4[aria-pressed="true"]{background:var(--p4); border-color:var(--p4); color:var(--surface)}
-.chip:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
+.chip .n{font-size:.75rem; opacity:.7; margin-left:.35rem}
 
-/* Autoren */
-h3.group{font-size:1.15rem; font-weight:500; font-style:italic; color:var(--muted); margin:2.2rem 0 0; padding-bottom:.3rem; border-bottom:1px solid var(--line)}
-.author{margin-top:2.2rem}
-.author h2{font-size:1.9rem; margin:0; line-height:1.1; font-weight:700}
-.author .genre{margin:.2rem 0 0; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
-.series{margin-top:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:1rem 1rem .9rem}
-.series-head{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap}
-.series h4{font-size:1.08rem; font-weight:700; margin:0}
-.count{font-size:.9rem; color:var(--muted)}
+/* Bereiche */
+.part{display:none; margin-top:1.6rem}
+.part.on{display:block}
+.intro{margin:0 0 .4rem; color:var(--muted)}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:1rem 1.1rem; margin-top:1rem}
+.panel>summary{cursor:pointer; font-family:"Alegreya",Georgia,serif; font-size:1.2rem; font-weight:700}
+.sub{margin:0 0 .5rem; color:var(--muted); font-size:.95rem}
+.count{font-size:.9rem; color:var(--muted); font-weight:400}
 .count.done{color:var(--owned); font-weight:700}
+.wgroup{margin-top:1.6rem}
+.wgroup h3,.resgroup h3{font-family:"Alegreya",Georgia,serif; font-size:1.35rem; margin:0; padding-bottom:.2rem; border-bottom:3px solid var(--shelf)}
+.wgroup h3.p1{border-color:var(--p1)} .wgroup h3.p2{border-color:var(--p2)} .wgroup h3.p3{border-color:var(--p3)} .wgroup h3.p4{border-color:var(--p4)}
+details.wgroup>summary{cursor:pointer; list-style:none} details.wgroup>summary::-webkit-details-marker{display:none}
+details.wgroup>summary h3::after{content:" ▸"; color:var(--muted); font-size:1rem} details.wgroup[open]>summary h3::after{content:" ▾"}
+.wgroup .sub{margin:.35rem 0 0}
+.resgroup{margin-top:1.4rem}
+.reslist{list-style:none; margin:0; padding:0}
+.ri{display:grid; grid-template-columns:auto 1fr auto; gap:.2rem .7rem; align-items:center; padding:.55rem 0; border-bottom:1px solid var(--line)}
+.mk{width:9px; height:30px; border-radius:2px; grid-row:span 2; background:var(--owned)}
+.mk.m1{background:var(--p1-bg); border:2px dashed var(--p1)} .mk.m2{background:var(--p2-bg); border:2px dashed var(--p2)}
+.mk.m3{background:var(--p3-bg); border:2px dashed var(--p3)} .mk.m4{background:var(--p4-bg); border:2px dotted var(--p4)}
+.mk.idea{border-style:dotted}
+.ri .rt{font-weight:500; line-height:1.25}
+.ri .rmeta{grid-column:2; color:var(--muted); font-size:.88rem; line-height:1.3}
+.ri .tag,.ri .sc{grid-row:1 / span 2; grid-column:3}
+.sc{font-family:"Alegreya",Georgia,serif; font-weight:700; font-size:1.35rem; min-width:2.2rem; text-align:right}
+.rtg{font-style:italic}
+.tag{font-size:.75rem; font-weight:700; padding:.05rem .5rem; border-radius:999px; white-space:nowrap; align-self:center}
+.tag.own{background:var(--paper); color:var(--owned)}
+.tag.p1{background:var(--p1-bg); color:var(--p1)} .tag.p2{background:var(--p2-bg); color:var(--p2)} .tag.p3{background:var(--p3-bg); color:var(--p3)} .tag.p4{background:var(--p4-bg); color:var(--p4)}
+.ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.sortsel{font:inherit; font-size:.9rem; padding:.35rem .6rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
+.empty{margin:2rem 0; padding:1rem; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:6px}
+.results{margin-top:1.4rem}
+.reshead{padding:.7rem .9rem; border-radius:6px; background:var(--p1-bg); display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between}
+
+/* Regal */
+.legend{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; font-size:.9rem; color:var(--muted)}
+.legend span{display:inline-flex; align-items:center; gap:.4rem}
+.key{width:11px; height:20px; border-radius:2px; display:inline-block; background:var(--owned)}
+.key.p1{border:2px dashed var(--p1); background:var(--p1-bg)} .key.p2{border:2px dashed var(--p2); background:var(--p2-bg)}
+.key.p3{border:2px dashed var(--p3); background:var(--p3-bg)} .key.p4{border:2px dotted var(--p4); background:var(--p4-bg)}
+.prog{display:grid; gap:.55rem; margin-top:.8rem}
+.prow{display:grid; grid-template-columns:minmax(0,10.5rem) 1fr auto; gap:.7rem; align-items:center; text-decoration:none; color:inherit; padding:.15rem 0}
+.prow:hover .pname{text-decoration:underline}
+.pname{font-size:.95rem; line-height:1.2} .pname small{display:block; color:var(--muted); font-size:.8rem}
+.track{display:flex; gap:2px; flex-wrap:wrap}
+.blk{width:12px; height:20px; border-radius:2px; background:var(--owned)}
+.blk.m1{background:var(--p1-bg); border:2px dashed var(--p1)} .blk.m2{background:var(--p2-bg); border:2px dashed var(--p2)}
+.blk.m3{background:var(--p3-bg); border:2px dashed var(--p3)} .blk.m4{background:var(--p4-bg); border:2px dotted var(--p4)}
+.pcount{font-size:.88rem; color:var(--muted); white-space:nowrap}
+.complete{margin:.9rem 0 0; font-size:.92rem; color:var(--muted)} .complete b{color:var(--owned)}
+@media (max-width:520px){ .prow{grid-template-columns:1fr auto} .prow .track{grid-column:1 / -1; order:3} }
+h3.group{font-size:1.15rem; font-weight:500; font-style:italic; color:var(--muted); margin:2.2rem 0 0; padding-bottom:.3rem; border-bottom:1px solid var(--line)}
+.author{margin-top:2rem}
+.author h2{font-size:1.9rem; margin:0; line-height:1.1}
+.author .genre{margin:.2rem 0 0; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
+.series{margin-top:1.1rem; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:1rem 1rem .9rem}
+.series-head{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap}
+.series h4{font-size:1.08rem; margin:0}
 .note{margin:.25rem 0 0; font-size:.9rem; color:var(--muted)}
-.shelf-scroll{overflow-x:auto; margin-top:.9rem; padding-bottom:.25rem}
-.shelf{display:flex; align-items:flex-end; gap:3px; min-width:max-content; padding:0 4px; border-bottom:7px solid var(--shelf); border-radius:0 0 2px 2px}
-.spine{width:38px; border-radius:3px 3px 1px 1px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:7px 0 8px; color:#fff; box-shadow:inset 3px 0 0 rgba(255,255,255,.12), inset -3px 0 0 rgba(0,0,0,.18)}
+.tagrow{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem}
+.tgp{font-size:.78rem; padding:.05rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted)}
+.shelf-scroll{overflow-x:auto; margin-top:.9rem; padding:4px 0 10px}
+.shelf{position:relative; display:flex; align-items:flex-end; gap:3px; min-width:max-content; padding:18px 14px 11px; border-radius:3px 3px 2px 2px; background:linear-gradient(to bottom,rgba(0,0,0,.03),rgba(0,0,0,.08) 70%,rgba(0,0,0,.18) calc(100% - 11px),transparent calc(100% - 11px)),color-mix(in srgb,var(--shelf) 12%,transparent)}
+.shelf::before{content:""; position:absolute; inset:0 0 11px; pointer-events:none; border-radius:3px 3px 0 0; background:linear-gradient(to bottom,var(--shelf) 0 6px,rgba(0,0,0,.22) 6px,transparent 11px),linear-gradient(to right,var(--shelf) 0 8px,rgba(0,0,0,.22) 8px,transparent 13px calc(100% - 13px),rgba(0,0,0,.22) calc(100% - 8px),var(--shelf) calc(100% - 8px))}
+.shelf::after{content:""; position:absolute; left:0; right:0; bottom:0; height:11px; border-radius:2px; background:linear-gradient(to bottom,rgba(255,255,255,.28),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.25)),var(--shelf); box-shadow:0 5px 6px -3px rgba(0,0,0,.35)}
+.spine{position:relative; width:38px; border:0; font:inherit; cursor:pointer; border-radius:3px 3px 1px 1px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:13px 0 9px; color:#fff; box-shadow:inset 3px 0 0 rgba(255,255,255,.12), inset -3px 0 0 rgba(0,0,0,.18)}
+.spine:not([class*=" m"]):not(.addsp){background-image:linear-gradient(to bottom,transparent 3px,rgba(240,215,160,.45) 3px 4px,transparent 4px 6px,rgba(240,215,160,.45) 6px 7px,transparent 7px calc(100% - 6px),rgba(240,215,160,.45) calc(100% - 6px) calc(100% - 5px),transparent calc(100% - 5px))}
 .spine .no{font-size:.7rem; font-weight:700; opacity:.85}
-.spine .t{writing-mode:vertical-rl; transform:rotate(180deg); font-family:"Alegreya",Georgia,serif; font-size:.8rem; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-height:calc(100% - 24px)}
+.spine .t{writing-mode:vertical-rl; transform:rotate(180deg); font-family:"Alegreya",Georgia,serif; font-size:.8rem; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-height:calc(100% - 30px)}
 .spine.m1,.spine.m2,.spine.m3,.spine.m4{box-shadow:none; border:2px dashed}
-.spine.m1{background:var(--p1-bg); color:var(--p1); border-color:var(--p1)}
-.spine.m2{background:var(--p2-bg); color:var(--p2); border-color:var(--p2)}
-.spine.m3{background:var(--p3-bg); color:var(--p3); border-color:var(--p3)}
-.spine.m4{background:var(--p4-bg); color:var(--p4); border-color:var(--p4); border-style:dotted}
+.spine.m1{background:var(--p1-bg); color:var(--p1); border-color:var(--p1)} .spine.m2{background:var(--p2-bg); color:var(--p2); border-color:var(--p2)}
+.spine.m3{background:var(--p3-bg); color:var(--p3); border-color:var(--p3)} .spine.m4{background:var(--p4-bg); color:var(--p4); border-color:var(--p4); border-style:dotted}
 .spine[class*=" m"] .t{font-style:italic}
+.spine[data-mk]::before{content:attr(data-mk); position:absolute; top:-7px; right:-6px; min-width:20px; height:20px; padding:0 4px; border-radius:10px; background:var(--ink); color:var(--surface); font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--surface); z-index:1}
+.spine.addsp{height:150px; background:transparent; border:2px dashed var(--line); color:var(--muted); box-shadow:none; justify-content:center; font-size:1.4rem}
 @media (max-width:480px){ .wrap{padding-top:1.75rem} .spine{width:34px} }
 
-.wishlist{margin:.9rem 0 0; padding:.6rem .85rem; background:var(--paper); border-radius:4px}
-.wishlist strong{font-size:.9rem; display:block; margin-bottom:.15rem}
-.wishlist ul{margin:0; padding:0; list-style:none}
-.wishlist li{display:flex; justify-content:space-between; gap:.8rem; padding:.18rem 0; font-size:.97rem}
-.wishlist .b{color:var(--muted); font-size:.88rem}
-.tag{font-size:.75rem; font-weight:700; padding:.05rem .5rem; border-radius:999px; white-space:nowrap; align-self:center}
-.tag.p1{background:var(--p1-bg); color:var(--p1)}
-.tag.p2{background:var(--p2-bg); color:var(--p2)}
-.tag.p3{background:var(--p3-bg); color:var(--p3)}
-.tag.p4{background:var(--p4-bg); color:var(--p4)}
-
-.ideas{margin-top:1.2rem; padding:.9rem 1rem; border:1.5px dotted var(--line); border-radius:6px}
-.ideas h4{font-size:1rem; margin:0 0 .3rem}
-.ideas ul{margin:0; padding:0; list-style:none}
-.ideas li{display:flex; justify-content:space-between; gap:.8rem; padding:.3rem 0; border-bottom:1px solid var(--line)}
-.ideas li:last-child{border-bottom:0}
-.ideas .why{display:block; color:var(--muted); font-size:.88rem}
-
-button.spine{border:0; font:inherit; cursor:pointer}
-button.spine:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
+/* Dialoge */
 .lnk{background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
 .lnk:hover{text-decoration-color:currentColor}
-.lnk:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
 dialog{border:0; padding:0; width:calc(100% - 2rem); max-width:520px; border-radius:10px; background:var(--surface); color:var(--ink); box-shadow:0 10px 40px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(10,15,18,.5)}
-.sheet{padding:1.2rem 1.25rem 1.3rem; position:relative}
+.sheet{padding:1.2rem 1.25rem 1.3rem; position:relative; max-height:85vh; overflow-y:auto}
 .sheet .ser{margin:0 2.5rem .2rem 0; font-size:.88rem; color:var(--muted)}
-.sheet h3{font-family:"Alegreya",Georgia,serif; font-size:1.55rem; line-height:1.15; margin:0 2.5rem 0 0}
-.sheet .by{margin:.15rem 0 .8rem; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
-.sheet .desc{margin:0 0 .8rem}
-.sheet .orig{margin:0 0 .8rem; font-size:.92rem; color:var(--muted)}
-.sheet .status{margin:0; display:inline-block; font-size:.88rem; font-weight:700; padding:.25rem .7rem; border-radius:999px}
+.sheet h3{font-family:"Alegreya",Georgia,serif; font-size:1.55rem; line-height:1.15; margin:0 2.5rem .6rem 0}
+.sheet .by{margin:-.45rem 0 .8rem; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
+.sheet .desc,.sheet .orig{margin:0 0 .8rem} .sheet .orig{font-size:.92rem; color:var(--muted)}
+.sheet .tagrow{margin:0 0 .8rem}
+.status{margin:0; display:inline-block; font-size:.88rem; font-weight:700; padding:.25rem .7rem; border-radius:999px}
 .status.own{background:var(--paper); color:var(--owned)}
 .status.p1{background:var(--p1-bg); color:var(--p1)} .status.p2{background:var(--p2-bg); color:var(--p2)} .status.p3{background:var(--p3-bg); color:var(--p3)} .status.p4{background:var(--p4-bg); color:var(--p4)}
 .close{position:absolute; top:.8rem; right:.8rem; width:2.2rem; height:2.2rem; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:1.2rem; line-height:1; cursor:pointer}
-.close:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
 @media (max-width:600px){ dialog{margin:auto 0 0; width:100%; max-width:none; border-radius:14px 14px 0 0} .sheet{padding-bottom:calc(1.3rem + env(safe-area-inset-bottom,0px))} }
 .guide-btn{font:inherit; font-size:.85rem; font-weight:500; cursor:pointer; padding:.25rem .75rem; border-radius:999px; border:1.5px solid var(--p2); background:var(--p2-bg); color:var(--p2); margin-top:.5rem}
-.guide-btn:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
-#guide .sheet{max-height:80vh; overflow-y:auto}
-#guideBody p{margin:0 0 .8rem}
-#guideBody h4{font-size:1rem; margin:1.1rem 0 .4rem}
-#guideBody ol{margin:0 0 .8rem; padding-left:1.4rem}
-#guideBody li{margin-bottom:.35rem}
-#guideBody .k{color:var(--muted); font-size:.9rem}
-#guideBody .own{color:var(--owned); font-weight:700}
-#guideBody .miss{color:var(--p2); font-weight:700}
-.empty{margin:2rem 0; padding:1rem; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:6px}
+#guideBody p{margin:0 0 .8rem} #guideBody h4{font-size:1rem; margin:1.1rem 0 .4rem} #guideBody ol{margin:0 0 .8rem; padding-left:1.4rem} #guideBody li{margin-bottom:.35rem}
+#guideBody .k{color:var(--muted); font-size:.9rem} #guideBody .own{color:var(--owned); font-weight:700} #guideBody .miss{color:var(--p2); font-weight:700}
+.rate,.editrow{margin:0 0 .9rem}
+.rb{font:inherit; font-size:.88rem; cursor:pointer; padding:.35rem .85rem; border-radius:999px; border:1px solid var(--ink); background:var(--ink); color:var(--surface); margin:0 .3rem .3rem 0}
+.rb.ghost{background:none; color:var(--ink); border-color:var(--line)}
+.rb.danger{background:none; color:var(--bad); border-color:var(--bad)}
+.rb:disabled{opacity:.4; cursor:default}
+.rsum{margin:0 0 .4rem; font-size:1.02rem} .rsum b{font-size:1.7rem}
+.rl{list-style:none; margin:0 0 .6rem; padding:0; font-size:.88rem; color:var(--muted)}
+.rl li{display:flex; gap:.5rem; align-items:center; border-bottom:1px dotted var(--line); padding:.12rem 0} .rl li span{flex:1}
+.rr{display:grid; grid-template-columns:1fr 4rem; gap:.2rem .5rem; align-items:center; font-size:.88rem; margin-bottom:.55rem}
+.rr input[type=range]{grid-column:1 / -1; width:100%}
+.rr .num,.fld input,.fld select,.fld textarea{font:inherit; padding:.3rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
+.rr .num{width:100%; text-align:right; font-weight:700}
+.gs{display:flex; flex-wrap:wrap; gap:.2rem 1rem; margin:0 0 .6rem; font-size:.92rem; color:var(--muted)} .gs b{color:var(--ink); font-size:1.1rem}
+.rlegend{font-size:.82rem; color:var(--muted); margin:0 0 .9rem}
+.anc{font-style:normal; font-size:.78rem; color:var(--muted); margin-left:.4rem}
+.fld{display:block; margin:0 0 .75rem; font-size:.88rem; color:var(--muted)}
+.fld input,.fld select,.fld textarea{display:block; width:100%; margin-top:.2rem; font-size:1rem; box-sizing:border-box}
+.fld textarea{min-height:5rem}
+.fld input[type=checkbox],.fld input[type=radio]{display:inline-block; width:auto; margin:0; padding:0}
+fieldset.fld{border:0; padding:0} fieldset.fld legend{padding:0; margin-bottom:.25rem}
+.opts{display:flex; flex-wrap:wrap; gap:.3rem .9rem; color:var(--ink)} .opts label{display:inline-flex; gap:.3rem; align-items:center}
+.row2{display:grid; grid-template-columns:minmax(0,1fr) 6rem; gap:.6rem} .row2>*{min-width:0}
+#bfTags{display:grid; grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:.35rem .8rem}
+.acwrap{position:relative; display:block}
+.ac{position:absolute; left:0; right:0; top:calc(100% + 2px); z-index:5; max-height:14rem; overflow-y:auto; background:var(--surface); border:1px solid var(--line); border-radius:6px; box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ac span{display:block; padding:.4rem .65rem; color:var(--ink); font-size:.95rem; cursor:pointer}
+.ac span[aria-selected="true"],.ac span:hover{background:var(--paper)}
+.ac .acnew{color:var(--muted); font-style:italic; border-top:1px solid var(--line)}
+.err{color:var(--bad); font-size:.9rem; margin:0 0 .6rem} .err:empty{display:none}
+.imp{margin-top:1.2rem; border-top:1px solid var(--line); padding-top:.8rem} .imp summary{cursor:pointer; color:var(--muted)}
+.prev{list-style:none; padding:0; margin:.6rem 0; font-size:.9rem} .prev li{padding:.15rem 0; border-bottom:1px dotted var(--line)} .prev .bad{color:var(--bad)}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(1rem + env(safe-area-inset-bottom,0px)); z-index:20; max-width:calc(100% - 2rem); font-weight:700; font-size:.95rem; padding:.65rem 1.1rem; border-radius:12px; background:var(--ink); color:var(--paper); box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:.8rem; align-items:center}
+.toast.bad{background:var(--bad); color:#fff}
+.toast button{font:inherit; color:inherit; background:none; border:1px solid currentColor; border-radius:999px; padding:.15rem .7rem; cursor:pointer}
 footer{margin-top:3.5rem; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:1rem}
-.hidden{display:none !important}
-.chip-label{flex-basis:100%; margin:.5rem 0 0; font-size:.8rem; color:var(--muted)}
-.chip .n{font-size:.75rem; opacity:.7; margin-left:.35rem}
-.tagrow{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem}
-.tgp{font:inherit; font-size:.78rem; cursor:pointer; padding:.05rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted)}
-.tgp:hover{border-color:var(--ink); color:var(--ink)}
-.tgp:focus-visible{outline:3px solid var(--p1); outline-offset:2px}
-.sheet .tagrow{margin:0 0 .8rem}
-.rtg{font-style:italic}
+footer p{margin:0 0 .4rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Mein Bücherregal</h1>
-    <p>Was schon im Regal steht und welche Lücken noch gefüllt werden wollen. Wer mir ein Buch schenken möchte: Am meisten freue ich mich über alles, was „Ganz oben“ steht. Am liebsten habe ich Taschenbücher, und gebraucht ist immer willkommen.</p>
-    <div class="legend">
-      <span><i class="key own"></i>Steht im Regal</span>
-      <span><i class="key p1"></i>Ganz oben</span>
-      <span><i class="key p2"></i>Gern</span>
-      <span><i class="key p3"></i>Irgendwann</span>
-      <span><i class="key p4"></i>Optional</span>
-    </div>
+    <p id="lead">Lade …</p>
   </header>
 
   <nav class="topnav" id="topnav" aria-label="Bereiche">
-    <div class="tabs" role="tablist">
-      <a href="#ueberblick" data-sec="ueberblick" class="active">Überblick<span class="hc" data-hc="ueberblick"></span></a>
-      <a href="#unterhaltung" data-sec="unterhaltung">Unterhaltung<span class="hc" data-hc="unterhaltung"></span></a>
-      <a href="#sachbuecher" data-sec="sachbuecher">Sachbücher<span class="hc" data-hc="sachbuecher"></span></a>
+    <div class="tabs">
+      <a href="#wunschliste" data-sec="wunschliste">Wunschliste</a>
+      <a href="#regal" data-sec="regal">Regal</a>
+      <a href="#gelesen" data-sec="gelesen">Gelesen</a>
+      <button type="button" class="pill edit-only" id="addBtn">+ Buch</button>
     </div>
     <div class="searchrow">
       <input class="search" id="q" type="search" placeholder="Titel, Autor oder Reihe suchen" aria-label="Alle Bücher durchsuchen">
-      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">Filter<span class="dot hidden" id="filterDot" aria-hidden="true"></span></button>
+      <button type="button" class="pill" id="filterToggle" aria-expanded="false" aria-controls="filters">Kategorien<span class="dot hidden" id="filterDot" aria-hidden="true"></span></button>
     </div>
-    <div class="chips hidden" id="filters" role="group" aria-label="Filter">
-      <button class="chip" data-prio="0" aria-pressed="true">Alles</button>
-      <button class="chip p1" data-prio="1" aria-pressed="false">Ganz oben</button>
-      <button class="chip p2" data-prio="2" aria-pressed="false">Gern</button>
-      <button class="chip p3" data-prio="3" aria-pressed="false">Irgendwann</button>
-      <button class="chip p4" data-prio="4" aria-pressed="false">Optional</button>
-      <button class="chip" id="onlyMissing" aria-pressed="false">Nur Fehlendes</button>
-    </div>
+    <div class="chips hidden" id="filters" role="group" aria-label="Kategorien, mehrere lassen sich kombinieren"></div>
   </nav>
 
   <section class="results hidden" id="results" aria-live="polite">
-    <div class="reshead">
-      <span id="resText"></span>
-      <button type="button" class="reset" id="resClear">Zurücksetzen</button>
-    </div>
+    <div class="reshead"><span id="resText"></span><button type="button" class="pill" id="resClear">Zurücksetzen</button></div>
     <div id="resList"></div>
   </section>
 
-  <section class="part" id="ueberblick" aria-labelledby="t-ueberblick">
-    <h2 class="part-title" id="t-ueberblick">Überblick</h2>
-    <div class="panel">
-      <h3>Auf einen Blick</h3>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="panel">
-      <h3>Ganz oben auf der Wunschliste</h3>
-      <p class="sub">Diese Bücher schließen Lücken in Reihen, die ich gerade sammle.</p>
-      <ul class="top" id="topList"></ul>
-    </div>
-    <div class="panel">
-      <h3>Wie vollständig sind die Reihen?</h3>
-      <p class="sub">Jedes Kästchen ist ein Band. Antippen springt zur Reihe.</p>
-      <div class="prog" id="prog"></div>
-      <p class="complete" id="complete"></p>
-    </div>
+  <section class="part" id="wunschliste">
+    <p class="intro">Wer mir ein Buch schenken möchte: Am meisten freue ich mich über alles, was „Ganz oben“ steht. Am liebsten habe ich Taschenbücher, und gebraucht ist immer willkommen.</p>
+    <div id="wishRoot"></div>
   </section>
 
-  <section class="part" id="unterhaltung" aria-labelledby="t-unterhaltung">
-    <h2 class="part-title" id="t-unterhaltung">Unterhaltung nach Autor</h2>
-    <p class="part-sub">Romane und Reihen, sortiert nach Autor. Ein Buch antippen zeigt Details.</p>
-    <div id="root"></div>
-    <p class="empty hidden" data-empty="root">Keine Treffer. Ändere den Suchbegriff oder setze die Filter auf „Alles“.</p>
+  <section class="part" id="regal">
+    <div class="legend">
+      <span><i class="key"></i>Steht im Regal</span><span><i class="key p1"></i>Ganz oben</span><span><i class="key p2"></i>Gern</span><span><i class="key p3"></i>Irgendwann</span><span><i class="key p4"></i>Optional</span>
+    </div>
+    <details class="panel"><summary>Wie vollständig sind die Reihen?</summary>
+      <div class="prog" id="prog"></div><p class="complete" id="complete"></p>
+    </details>
+    <div id="shelfRoot"></div>
   </section>
 
-  <section class="part" id="sachbuecher" aria-labelledby="t-sachbuecher">
-    <h2 class="part-title" id="t-sachbuecher">Sachbücher</h2>
-    <p class="part-sub">Sortiert nach Thema.</p>
-    <div id="sachRoot"></div>
-    <p class="empty hidden" data-empty="sachRoot">Keine Treffer in den Sachbüchern.</p>
+  <section class="part" id="gelesen">
+    <div class="ctrl">
+      <select class="sortsel" id="rmode" aria-label="Was zeigen"><option value="gelesen">Gelesen</option><option value="offen">Ungelesen im Regal</option></select>
+      <select class="sortsel" id="sortSel" aria-label="Sortierung"></select>
+      <select class="sortsel" id="minSel" aria-label="Mindestscore"><option value="0">Jeder Score</option><option value="90">ab 90</option><option value="80">ab 80</option><option value="70">ab 70</option><option value="60">ab 60</option></select>
+    </div>
+    <p class="sub" id="readSum" style="margin-top:.8rem"></p>
+    <ul class="reslist" id="readList"></ul>
   </section>
 
-  <button type="button" class="backbtn hidden" id="backBtn">Zurück zu den Treffern</button>
-
-  <dialog id="info" aria-labelledby="infoTitle"><div class="sheet">
-    <button type="button" class="close" id="infoClose" aria-label="Schließen">×</button>
-    <p class="ser" id="infoSer"></p>
-    <h3 id="infoTitle"></h3>
-    <p class="by" id="infoBy"></p>
-    <p class="desc" id="infoDesc"></p>
-    <p class="orig" id="infoOrig"></p>
-    <div class="tagrow hidden" id="infoTags"></div>
-    <p class="status" id="infoStatus"></p>
-  </div></dialog>
-
-  <dialog id="guide" aria-labelledby="guideTitle"><div class="sheet">
-    <button type="button" class="close" id="guideClose" aria-label="Schließen">×</button>
-    <h3 id="guideTitle"></h3>
-    <div id="guideBody"></div>
-  </div></dialog>
-
-  <footer>Stand: November 2026. Prioritäten: „Ganz oben“ schließt Lücken in Lieblingsreihen, „Gern“ sind weitere Bücher von Lieblingsautoren, „Irgendwann“ ist alles, was nicht eilt, „Optional“ ist unwichtig.</footer>
+  <footer>
+    <p id="stand"></p>
+    <p class="edit-only hidden" id="migRow"><button type="button" class="lnk" id="migBtn"></button></p>
+    <p><button type="button" class="lnk" id="loginBtn">Anmelden (nur für mich)</button></p>
+  </footer>
 </div>
 
+<dialog id="info" aria-labelledby="infoTitle"><div class="sheet">
+  <button type="button" class="close" data-close aria-label="Schließen">×</button>
+  <p class="ser" id="infoSer"></p>
+  <h3 id="infoTitle"></h3>
+  <p class="by" id="infoBy"></p>
+  <p class="desc" id="infoDesc"></p>
+  <p class="orig" id="infoOrig"></p>
+  <div class="tagrow" id="infoTags"></div>
+  <div class="rate" id="infoRate"></div>
+  <div class="editrow edit-only" id="infoEdit"></div>
+  <p class="status" id="infoStatus"></p>
+</div></dialog>
+
+<dialog id="guide" aria-labelledby="guideTitle"><div class="sheet">
+  <button type="button" class="close" data-close aria-label="Schließen">×</button>
+  <h3 id="guideTitle"></h3>
+  <div id="guideBody"></div>
+</div></dialog>
+
+<dialog id="login" aria-labelledby="loginTitle"><form class="sheet" id="loginForm">
+  <button type="button" class="close" data-close aria-label="Schließen">×</button>
+  <h3 id="loginTitle">Anmelden</h3>
+  <p class="sub">Mit deinem GitHub-Token kannst du Bücher und Bewertungen direkt ins Repo speichern. Der Token bleibt nur in diesem Browser.</p>
+  <label class="fld">GitHub-Token<input type="password" id="tokIn" autocomplete="off" spellcheck="false" required></label>
+  <p class="err" id="tokErr"></p>
+  <button type="submit" class="rb">Anmelden</button><button type="button" class="rb ghost" data-close>Abbrechen</button>
+</form></dialog>
+
+<dialog id="bookDlg" aria-labelledby="bfTitle"><div class="sheet">
+  <button type="button" class="close" data-close aria-label="Schließen">×</button>
+  <h3 id="bfTitle">Buch hinzufügen</h3>
+  <form id="bookForm">
+    <label class="fld">Titel<input name="titel" required></label>
+    <label class="fld">Autor<span class="acwrap"><input name="autor" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sgAutor"><span class="ac hidden" id="sgAutor" role="listbox"></span></span></label>
+    <label class="fld">Einsortieren<select name="bereich"></select></label>
+    <div class="row2 onlyRoman">
+      <label class="fld">Reihe (leer = Einzelband)<span class="acwrap"><input name="reihe" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sgReihe"><span class="ac hidden" id="sgReihe" role="listbox"></span></span></label>
+      <label class="fld">Band<input name="band" autocomplete="off"></label>
+    </div>
+    <fieldset class="fld"><legend>Status</legend><div class="opts">
+      <label><input type="radio" name="own" value="1" checked> Steht im Regal</label>
+      <label><input type="radio" name="own" value="0"> Wunschliste</label></div></fieldset>
+    <label class="fld" id="prioFld">Priorität<select name="prio"><option value="1">Ganz oben</option><option value="2">Gern</option><option value="3" selected>Irgendwann</option><option value="4">Optional</option></select></label>
+    <fieldset class="fld"><legend>Kategorien (leer = wie bei Autor oder Reihe)</legend><div class="opts" id="bfTags"></div></fieldset>
+    <details class="fld"><summary>Infos (optional)</summary>
+      <div class="row2" style="margin-top:.5rem"><label class="fld">Originaltitel<input name="original"></label><label class="fld">Jahr<input name="jahr" inputmode="numeric"></label></div>
+      <label class="fld">Kurzinhalt<textarea name="inhalt"></textarea></label>
+    </details>
+    <p class="err" id="bfErr"></p>
+    <button type="submit" class="rb">Speichern</button><button type="button" class="rb ghost" data-close>Abbrechen</button><button type="button" class="rb danger hidden" id="bfDel">Löschen</button>
+  </form>
+  <details class="imp" id="impBox"><summary>Mehrere Bücher auf einmal (JSON von Claude einfügen)</summary>
+    <label class="fld" style="margin-top:.6rem">JSON<textarea id="impTxt" spellcheck="false" placeholder='[{"titel":"…","autor":"…","imRegal":true}]'></textarea></label>
+    <button type="button" class="rb ghost" id="impCheck">Prüfen</button>
+    <ul class="prev" id="impPrev"></ul>
+    <button type="button" class="rb hidden" id="impGo">Übernehmen</button>
+  </details>
+</div></dialog>
+
+<div class="toast hidden" id="toast" role="status"><span id="toastTxt"></span><button type="button" class="hidden" id="toastRetry">Erneut versuchen</button></div>
+
 <script>
-/* Buch: [Titel, Band, 1 = vorhanden / 0 = fehlt, Priorität (optional, sonst die der Reihe)] */
-const GROUPS = [
-{ group:"Lieblingsautoren", authors:[
-  { id:"follett", author:"Ken Follett", genre:"Historische Romane und Spionagethriller", hue:215, series:[
-    { name:"Kingsbridge", prio:1, note:"„Der Morgen einer neuen Zeit“ ist die Vorgeschichte und kann auch zuerst gelesen werden.", books:[
-      ["Die Säulen der Erde",1,1],["Die Tore der Welt",2,1],["Das Fundament der Ewigkeit",3,1],
-      ["Der Morgen einer neuen Zeit",4,1],["Die Waffen des Lichts",5,1]]},
-    { name:"Jahrhundert-Trilogie", prio:1, books:[
-      ["Sturz der Titanen",1,1],["Winter der Welt",2,1],["Kinder der Freiheit",3,1]]},
-    { name:"Einzelbände", prio:2, singles:true, books:[
-      ["Der Modigliani-Skandal",null,0,3],["Die Spur der Füchse",null,1],["Die Nadel",null,1],["Dreifach",null,0],
-      ["Der Schlüssel zu Rebecca",null,1],["Der Mann aus St. Petersburg",null,0],["Auf den Schwingen des Adlers",null,0,3],
-      ["Die Löwen",null,0],["Nacht über den Wassern",null,0],["Die Pfeiler der Macht",null,1],
-      ["Die Brücken der Freiheit",null,0],["Der dritte Zwilling",null,0],["Die Kinder von Eden",null,1],
-      ["Das zweite Gedächtnis",null,0],["Die Leopardin",null,0],["Mitternachtsfalken",null,0],["Eisfieber",null,0],
-      ["Never – Die letzte Entscheidung",null,0],["Stonehenge – Die Kathedrale der Zeit",null,0,1]]}
-  ]},
-  { id:"gable", author:"Rebecca Gablé", genre:"Historische Romane aus dem englischen und deutschen Mittelalter", hue:350, series:[
-    { name:"Waringham-Saga", prio:1, books:[
-      ["Das Lächeln der Fortuna",1,1],["Die Hüter der Rose",2,1],["Das Spiel der Könige",3,1],["Der dunkle Thron",4,1],
-      ["Der Palast der Meere",5,1],["Teufelskrone",6,1],["Drachenbanner",7,1]]},
-    { name:"Helmsby", prio:1, books:[["Das zweite Königreich",1,1],["Hiobs Brüder",2,0],["Rabenthron",3,0]]},
-    { name:"Otto der Große", prio:1, books:[["Das Haupt der Welt",1,1],["Die fremde Königin",2,1]]},
-    { name:"Einzelbände", prio:2, singles:true, note:"„Der König der purpurnen Stadt“ spielt kurz vor der Waringham-Saga.", books:[
-      ["Der König der purpurnen Stadt",null,1],["Die Siedler von Catan",null,0,3]]}
-  ], ideas:[["Von Ratlosen und Löwenherzen","Ihr Sachbuch über das englische Mittelalter, unterhaltsam geschrieben",3]]},
-  { id:"grisham", author:"John Grisham", genre:"Justizthriller", hue:200, series:[
-    { name:"Jake Brigance", prio:1, note:"Nur ein Band fehlt, dann ist die Reihe komplett.", books:[
-      ["Die Jury",1,1],["Die Erbin",2,0],["Der Polizist",3,1],["Die Heimkehr","+",1]]},
-    { name:"Mitch McDeere", prio:2, books:[["Die Firma",1,0],["Die Entführung",2,0]]},
-    { name:"Bruce Cable", prio:2, books:[["Das Original",1,0],["Das Manuskript",2,0],["Die Legende",3,0]]},
-    { name:"Whistler", prio:2, books:[["Bestechung",1,0],["Der Verdächtige",2,0]]},
-    { name:"Einzelbände", prio:2, singles:true, books:[
-      ["Die Akte",null,0],["Der Klient",null,0],["Die Kammer",null,1],["Der Regenmacher",null,1],["Das Urteil",null,1],
-      ["Der Partner",null,1],["Der Verrat",null,1],["Das Testament",null,1],["Die Bruderschaft",null,1],["Die Farm",null,1],
-      ["Das Fest",null,0,3],["Der Richter",null,1],["Die Schuld",null,1],["Der Coach",null,1],["Die Liste",null,1],
-      ["Die Begnadigung",null,1],["Der Gefangene",null,1],["Touchdown",null,0,3],["Berufung",null,0],["Der Anwalt",null,0],
-      ["Das Gesetz",null,1],["Das Geständnis",null,0],["Verteidigung",null,1],["Das Komplott",null,1],["Home Run",null,0,3],
-      ["Anklage",null,0],["Der Gerechte",null,0],["Forderung",null,1],["Das Bekenntnis",null,1],["Die Wächter",null,1],
-      ["Das Talent",null,0,3],["Feinde",null,0],["Das Vermächtnis",null,0]]}
-  ]}
-]},
-{ group:"Weitere Autoren und Reihen", authors:[
-  { id:"cornwell", author:"Bernard Cornwell", genre:"Historische Romane", hue:30, series:[
-    { name:"Uhtred-Saga", prio:1, books:[
-      ["Das letzte Königreich",1,1],["Der weiße Reiter",2,1],["Die Herren des Nordens",3,1],["Schwertgesang",4,1],
-      ["Das brennende Land",5,1],["Der sterbende König",6,1],["Der Heidenfürst",7,1],["Der leere Thron",8,0],
-      ["Die dunklen Krieger",9,0],["Der Flammenträger",10,0],["Wolfskrieg",11,0],["Das Königsschwert",12,1],["Der Herr der Schlacht",13,0]]},
-    { name:"Artus-Chroniken", prio:1, note:"Neuere Ausgaben von Band 3 heißen „Arthurs letzter Schwur“.", books:[
-      ["Der Winterkönig",1,1],["Der Schattenfürst",2,1],["Excalibur",3,1]]},
-    { name:"Die Bücher vom Heiligen Gral", prio:2, note:"„1356“ ist eine lose Fortsetzung mit Thomas von Hookton.", books:[
-      ["Der Bogenschütze",1,1],["Der Wanderer",2,1],["Der Erzfeind",3,1],["1356","+",0]]}
-  ], ideas:[
-    ["Das Zeichen des Sieges","Einzelroman über die Schlacht von Azincourt",2],
-    ["Der Rebell","Auftakt der Starbuck-Chroniken im amerikanischen Bürgerkrieg",3]]},
-  { id:"wolf", author:"Daniel Wolf", genre:"Historische Romane", hue:40, series:[
-    { name:"Fleury-Saga", prio:1, books:[["Das Salz der Erde",1,1],["Das Licht der Welt",2,0],["Das Gold des Meeres",3,0],["Die Gabe des Himmels",4,0]]},
-    { name:"Templer-Reihe", prio:2, books:[["Das Reich der Rose",1,0],["Der Thron der Lilie",2,0]]},
-    { name:"Friesen-Saga", prio:2, books:[["Im Zeichen des Löwen",1,0],["Im Bann des Adlers",2,0]]}
-  ]},
-  { id:"rowling", author:"J. K. Rowling", genre:"Fantasy", hue:28, series:[
-    { name:"Harry Potter", prio:1, note:"Nur ein Band fehlt, dann ist die Reihe komplett.", books:[
-      ["Der Stein der Weisen",1,1],["Die Kammer des Schreckens",2,1],["Der Gefangene von Askaban",3,0],["Der Feuerkelch",4,1],
-      ["Der Orden des Phönix",5,1],["Der Halbblutprinz",6,1],["Die Heiligtümer des Todes",7,1]]},
-    { name:"Aus der Welt von Harry Potter", prio:3, singles:true, books:[["Die Märchen von Beedle dem Barden",null,1]]}
-  ], ideas:[["Harry Potter und das verwunschene Kind","Das Theaterstück, spielt 19 Jahre nach Band 7",3]]},
-  { id:"collins", author:"Suzanne Collins", genre:"Dystopie und Jugendfantasy", hue:15, series:[
-    { name:"Die Tribute von Panem", prio:2, note:"Band 1–3 auf Deutsch im Schuber. Zusätzlich auf Englisch: The Hunger Games, Catching Fire. Die Vorgeschichte X ist die englische Ausgabe.", books:[
-      ["Tödliche Spiele",1,1],["Gefährliche Liebe",2,1],["Flammender Zorn",3,1],
-      ["Das Lied von Vogel und Schlange","X",1],["Der Tag bricht an","L",0,4]]},
-    { name:"Gregor", prio:3, books:[
-      ["Gregor und die graue Prophezeiung",1,1],["Gregor und der Schlüssel zur Macht",2,1],["Gregor und der Spiegel der Wahrheit",3,1],
-      ["Gregor und der Fluch des Unterlandes",4,1],["Gregor und das Schwert des Kriegers",5,1]]}
-  ]},
-  { id:"paolini", author:"Christopher Paolini", genre:"Fantasy", hue:220, series:[
-    { name:"Eragon", prio:1, books:[["Das Vermächtnis der Drachenreiter",1,1],["Der Auftrag des Ältesten",2,1],["Die Weisheit des Feuers",3,1],["Das Erbe der Macht",4,1]]}
-  ], ideas:[["Murtagh – Eine dunkle Bedrohung","Spielt ein Jahr nach dem Ende von Eragon",3]]},
-  { id:"tolkien", author:"J. R. R. Tolkien", genre:"Fantasy", hue:110, series:[
-    { name:"Der Herr der Ringe", prio:1, books:[["Die Gefährten",1,1],["Die zwei Türme",2,1],["Die Rückkehr des Königs",3,1]]},
-    { name:"Einzelbände", prio:3, singles:true, books:[["Der kleine Hobbit",null,1]]}
-  ], ideas:[["Das Silmarillion","Die Vorgeschichte von Mittelerde",3]]},
-  { id:"doyle", author:"Arthur Conan Doyle", genre:"Klassische Kriminalgeschichten", hue:160, series:[
-    { name:"Sherlock Holmes", prio:2, guide:"sherlock", note:"Der Original-Kanon von Doyle: 4 Romane und 5 Erzählbände in Erscheinungsreihenfolge. Der Anaconda-Sammelband enthält Band 3 bis 6 und zwei Geschichten aus Band 8.", books:[
-      ["Eine Studie in Scharlachrot",1,0],["Das Zeichen der Vier",2,0],["Die Abenteuer des Sherlock Holmes",3,1],
-      ["Die Memoiren des Sherlock Holmes",4,1],["Der Hund der Baskervilles",5,1],["Die Rückkehr des Sherlock Holmes",6,1],
-      ["Das Tal der Angst",7,0],["Seine Abschiedsvorstellung",8,0],["Sherlock Holmes’ Buch der Fälle",9,0]]}
-  ]},
-  { id:"funke", author:"Cornelia Funke", genre:"Fantasy", hue:5, series:[
-    { name:"Tintenwelt", prio:3, books:[["Tintenherz",1,1],["Tintenblut",2,0],["Tintentod",3,0],["Die Farbe der Rache",4,0]]},
-    { name:"Einzelbände", prio:3, singles:true, books:[["Herr der Diebe",null,1]]}
-  ]},
-  { id:"link", author:"Charlotte Link", genre:"Spannungs- und Familienromane", hue:300, series:[
-    { name:"Sturmzeit-Trilogie", prio:3, books:[["Sturmzeit",1,1],["Wilde Lupinen",2,0],["Die Stunde der Erben",3,0]]},
-    { name:"Einzelbände", prio:3, singles:true, books:[["Schattenspiel",null,1],["Das andere Kind",null,1],["Im Tal des Fuchses",null,1]]}
-  ]},
-  { id:"riordan", author:"Rick Riordan", genre:"Jugendfantasy", hue:195, series:[
-    { name:"Percy Jackson", prio:4, books:[
-      ["Diebe im Olymp",1,0],["Im Bann des Zyklopen",2,0],["Der Fluch des Titanen",3,1],["Die Schlacht um das Labyrinth",4,0],
-      ["Die letzte Göttin",5,0],["Der Kelch der Götter",6,0],["Der Zorn der dreifachen Göttin",7,0]]}
-  ]},
-  { id:"riley", author:"Lucinda Riley", genre:"Familiensaga", hue:265, series:[
-    { name:"Die sieben Schwestern", prio:4, books:[
-      ["Die sieben Schwestern",1,1],["Die Sturmschwester",2,0],["Die Schattenschwester",3,0],["Die Perlenschwester",4,0],
-      ["Die Mondschwester",5,0],["Die Sonnenschwester",6,0],["Die verschwundene Schwester",7,0],["Atlas – Die Geschichte von Pa Salt",8,0]]}
-  ]}
-]},
-{ group:"Einzelbücher", authors:[
-  { id:"sonstiges", split:true, author:"Weitere Bücher im Regal", genre:"Einzelne Bücher von Autoren, die ich nicht gezielt sammle", hue:180, series:[
-    { name:"Im Regal", prio:3, singles:true, books:[
-      ["Leo Tolstoi: Krieg und Frieden",null,1],["Homer: Ilias & Odyssee",null,1],["John Katzenbach: Der Wolf",null,1],
-      ["Silvana De Mari: Der letzte Elf",null,1],["Jojo Moyes: Ein ganz neues Leben",null,1],
-      ["Megan Miranda: Tick Tack",null,1],["Carry Slee: Tanz im Rausch",null,1],
-      ["Robert Louis Stevenson: Die Schatzinsel",null,1]]}
-  ]}
-]},
-{ group:"Sachbücher", sect:"sach", authors:[
-  { id:"sach-fussball", split:true, author:"Fußball und Sport", genre:"Taktik, Datenanalyse und Sportpsychologie", hue:145, series:[
-    { name:"Im Regal", prio:3, singles:true, books:[
-      ["Mike Hughes, Ian M. Franks, Henriette Dancs: Essentials of Performance Analysis in Sport",null,1],
-      ["Christoph Biermann: Football Hackers",null,1],
-      ["Marco Henseling, René Marić: Fußball durch Fußball",null,1],
-      ["Matthias Greulich, Elmar Neveling: Fußball-Taktik – Die Anatomie des modernen Spiels",null,1],
-      ["Timo Jankowski: Matchplan Fußball",null,1],
-      ["Ian Graham: How to Win the Premier League",null,1],
-      ["Daniel Memmert, Dominik Raabe: Revolution im Profifußball",null,1],
-      ["David Sumpter: Soccermatics",null,1],
-      ["Chris Anderson, David Sally: The Numbers Game",null,1],
-      ["Tobias Escher: Der Schlüssel zum Spiel",null,1],
-      ["Tobias Escher: Die Zeit der Strategen",null,1],
-      ["James Kerr: Das Geheimnis der All Blacks",null,1],
-      ["Amit Katwala: The Athletic Brain",null,1]]}
-  ], ideas:[["Tobias Escher: Vom Libero zur Doppelsechs","Taktikgeschichte des deutschen Fußballs",3]]},
-  { id:"sach-gesellschaft", split:true, author:"Geschichte, Politik und Gesellschaft", genre:"Menschheitsgeschichte, Wirtschaft und politisches Engagement", hue:255, series:[
-    { name:"Im Regal", prio:3, singles:true, books:[
-      ["Yuval Noah Harari: Sapiens",null,1],
-      ["Karl Marx: Das Kapital",null,1],
-      ["Malala Yousafzai: Ich bin Malala",null,1],
-      ["Greta Thunberg: No One Is Too Small to Make a Difference",null,1]]}
-  ], ideas:[["Yuval Noah Harari: Homo Deus","Die Fortsetzung von Sapiens, ein Blick in die Zukunft",3]]},
-  { id:"sach-wissenschaft", split:true, author:"Wissenschaft und Technik", genre:"Naturwissenschaft, Mathematik und künstliche Intelligenz", hue:205, series:[
-    { name:"Im Regal", prio:3, singles:true, books:[
-      ["Lawrence M. Krauss: A Universe from Nothing",null,1],
-      ["Richard Dawkins: The God Delusion",null,1],
-      ["Niamh Nic Daéid, Christian Cole: Zahlen in 30 Sekunden",null,1],
-      ["Andriy Burkov: The Hundred-Page Machine Learning Book",null,1]]}
-  ]},
-  { id:"sach-kochen", split:true, author:"Kochen und Ernährung", genre:"Kochbücher und Ernährungsratgeber", hue:25, series:[
-    { name:"Im Regal", prio:3, singles:true, books:[
-      ["Martina Kittler: Expresskochen vegetarisch",null,1],
-      ["Kamp, Schäfer: Gesund essen – Fruktosearm genießen",null,1],
-      ["Käts Studentenküche",null,1],
-      ["Probier’s mal vegetarisch",null,1],
-      ["Koch dich glücklich! Lunch to go",null,1],
-      ["Schokolade",null,1],
-      ["Selber machen statt kaufen – Küche",null,1],
-      ["Jessie Inchauspé: Der Glukose-Trick",null,1]]}
-  ]}
-]},
-{ group:"Neu entdecken", authors:[
-  { id:"entdecken", author:"Passende neue Autoren", genre:"Historische Romane in der Art von Follett und Gablé", hue:0, series:[], ideas:[
-    ["Noah Gordon: Der Medicus","Ein englischer Junge wird im 11. Jahrhundert Arzt in Persien",2],
-    ["Umberto Eco: Der Name der Rose","Krimi in einer Abtei im 14. Jahrhundert",3],
-    ["Sabine Ebert: Das Geheimnis der Hebamme","Auftakt einer Mittelalter-Reihe aus Sachsen",2],
-    ["Donna W. Cross: Die Päpstin","Die Legende einer Frau auf dem Papstthron",3],
-    ["Edward Rutherfurd: London","Die Geschichte der Stadt über 2000 Jahre, erzählt über Familien",3],
-    ["Hilary Mantel: Wölfe","Thomas Cromwell am Hof Heinrichs VIII.",3]]}
-]}
-];
+/* ---------- Einstellungen ---------- */
+const REPO="DavidB1999/MyBookShelf", API=`https://api.github.com/repos/${REPO}/contents/`;
+const F_BOOKS="data/buecher.json", F_RATE="data/bewertungen.json";
+const TK="buecherregal-token", LSK="buecherregal-bewertungen-v1";
+let TOKEN=""; try{ TOKEN=localStorage.getItem(TK)||""; }catch(e){}
+const EDIT=()=>!!TOKEN;
+let D=null, RATE={};
 
-const PRIO = {1:"Ganz oben",2:"Gern",3:"Irgendwann",4:"Optional"};
-const pr = (b,s) => b[3] ?? s.prio;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PRIO={1:"Ganz oben",2:"Gern",3:"Irgendwann",4:"Optional"};
+const PDESC={1:"Schließt Lücken in Reihen, die ich gerade sammle.",2:"Weitere Bücher von Lieblingsautoren.",3:"Alles, was nicht eilt.",4:"Unwichtig, nur der Vollständigkeit halber."};
+const pr=(b,s)=>b[3] ?? s.prio;
+const slug=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const spineColor=(hue,i)=>`hsl(${hue+(i%3)*6}, ${30+(i*11)%20}%, ${24+(i*7)%14}%)`;
+const spineHeight=(t,i)=>150+((t.length*7+i*13)%30);
+const cut=t=>{ const i=t.indexOf(": "); return [t.slice(0,i),t.slice(i+2)]; };
+const splitTitle=(a,t)=>(a.split && t.includes(": ")) ? cut(t) : [a.author,t];
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+/* JSON mit einer Zeile pro Buch, damit Änderungen im Repo gut lesbar bleiben */
+const fmt=o=>JSON.stringify(o,null,1).replace(/\[[^\[\]{}]*\]/g,m=>m.replace(/\s*\n\s*/g," ").replace(/\[ /,"[").replace(/ \]$/,"]"));
 
-function spineColor(hue,i){ return `hsl(${hue + (i%3)*6}, ${30 + (i*11)%20}%, ${24 + (i*7)%14}%)`; }
-function spineHeight(t,i){ return 150 + ((t.length*7 + i*13) % 30); }
-const slug = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
-/* Reihenbeschreibungen */
-const SDESC = {
-  "Kingsbridge":"Die fiktive Stadt Kingsbridge über rund 800 Jahre. Jeder Band spielt in einer anderen Epoche und ist für sich lesbar.",
-  "Jahrhundert-Trilogie":"Fünf Familien aus Deutschland, England, Russland, Wales und den USA durch das 20. Jahrhundert.",
-  "Waringham-Saga":"Die Adelsfamilie Waringham durch mehrere Jahrhunderte englischer Geschichte.",
-  "Helmsby":"Die Familie Helmsby im England der Normannenzeit.",
-  "Otto der Große":"Otto der Große und das ostfränkische Reich im 10. Jahrhundert.",
-  "Jake Brigance":"Anwalt Jake Brigance in der Kleinstadt Clanton, Mississippi.",
-  "Mitch McDeere":"Der Anwalt Mitch McDeere aus „Die Firma“.",
-  "Bruce Cable":"Buchhändler Bruce Cable auf Camino Island, Florida.",
-  "Whistler":"Ermittlerin Lacy Stoltz von der Richteraufsicht in Florida.",
-  "Uhtred-Saga":"Uhtred von Bebbanburg kämpft im 9. und 10. Jahrhundert zwischen Dänen und Sachsen um seine Heimat, während England entsteht. Vorlage der Serie „The Last Kingdom“.",
-  "Artus-Chroniken":"Die Artussage ohne Zauberglanz, erzählt vom Krieger Derfel.",
-  "Die Bücher vom Heiligen Gral":"Der Bogenschütze Thomas von Hookton im Hundertjährigen Krieg auf der Suche nach dem Gral.",
-  "Fleury-Saga":"Die Händlerfamilie Fleury in der lothringischen Stadt Varennes vom 12. bis 14. Jahrhundert. Jeder Band ist für sich lesbar.",
-  "Templer-Reihe":"Frankreich ab 1293: Der Ritter Constantin Fleury, die Goliardin Mélisande und ein Templer zwischen den Fronten von Papst und König.",
-  "Friesen-Saga":"Historische Familiensaga aus Friesland.",
-  "Harry Potter":"Harrys sieben Schuljahre in Hogwarts und der Kampf gegen Voldemort.",
-  "Die Tribute von Panem":"Jugendliche müssen in einem diktatorischen Zukunftsstaat in den Hungerspielen gegeneinander antreten.",
-  "Gregor":"Der elfjährige Gregor fällt in New York durch einen Schacht ins Unterland, eine Welt unter der Erde, und gerät dort in eine alte Prophezeiung.",
-  "Eragon":"Der Bauernjunge Eragon wird Drachenreiter und kämpft gegen den Tyrannen Galbatorix.",
-  "Der Herr der Ringe":"Frodo soll den Einen Ring im Schicksalsberg zerstören.",
-  "Tintenwelt":"Meggie und ihr Vater können Figuren aus Büchern herauslesen.",
-  "Sturmzeit-Trilogie":"Familiensaga über mehrere Generationen im Deutschland des 20. Jahrhunderts.",
-  "Percy Jackson":"Percy erfährt, dass er der Sohn Poseidons ist, und gerät in die Welt der griechischen Götter.",
-  "Die sieben Schwestern":"Nach dem Tod ihres Adoptivvaters Pa Salt suchen sechs Schwestern nach ihrer Herkunft. Jeder Band erzählt die Geschichte einer Schwester."
-};
-
-/* Buchinfos: [Originaltitel oder null, Jahr, Kurzinhalt] */
-const INFO = {
-  "Die Säulen der Erde":["The Pillars of the Earth",1989,"Der Bau einer Kathedrale im 12. Jahrhundert, mitten im Bürgerkrieg zwischen Stephan und Maud."],
-  "Die Tore der Welt":["World Without End",2007,"Kingsbridge im 14. Jahrhundert, zur Zeit der großen Pest."],
-  "Das Fundament der Ewigkeit":["A Column of Fire",2017,"Glaubenskriege und Geheimdienste im 16. Jahrhundert unter Elisabeth I."],
-  "Der Morgen einer neuen Zeit":["The Evening and the Morning",2020,"England um das Jahr 1000 und die Anfänge von Kingsbridge. Vorgeschichte zu „Die Säulen der Erde“."],
-  "Die Waffen des Lichts":["The Armour of Light",2023,"Kingsbridge zur Zeit der Industrialisierung und der Napoleonischen Kriege."],
-  "Sturz der Titanen":["Fall of Giants",2010,"Erster Weltkrieg, Russische Revolution und Frauenwahlrecht."],
-  "Winter der Welt":["Winter of the World",2012,"Die nächste Generation im Zweiten Weltkrieg."],
-  "Kinder der Freiheit":["Edge of Eternity",2014,"Kalter Krieg, Bürgerrechtsbewegung und Mauerfall."],
-  "Der Modigliani-Skandal":["The Modigliani Scandal",1976,"Die Jagd nach einem verschollenen Gemälde. Folletts früher Kunstkrimi."],
-  "Die Spur der Füchse":["Paper Money",1977,"Ein Tag in London zwischen Zeitungsredaktion, Finanzwelt und Unterwelt."],
-  "Die Nadel":["Eye of the Needle",1978,"Ein deutscher Spion kennt 1944 das Geheimnis der Invasion und strandet auf einer schottischen Insel."],
-  "Dreifach":["Triple",1979,"Ein Mossad-Agent soll 1968 heimlich Uran beschaffen."],
-  "Der Schlüssel zu Rebecca":["The Key to Rebecca",1980,"Ein deutscher Spion in Kairo 1942, verschlüsselt mit einem Roman."],
-  "Der Mann aus St. Petersburg":["The Man from St Petersburg",1982,"London 1914: Ein russischer Anarchist will Geheimverhandlungen vor dem Krieg sabotieren."],
-  "Auf den Schwingen des Adlers":["On Wings of Eagles",1983,"Tatsachenbericht über die Befreiung zweier Manager aus einem iranischen Gefängnis 1979."],
-  "Die Löwen":["Lie Down with Lions",1986,"Eine Engländerin zwischen zwei Männern im Afghanistan der 1980er Jahre."],
-  "Nacht über den Wassern":["Night Over Water",1991,"Der letzte Flug eines Luxus-Flugboots von England nach Amerika bei Kriegsbeginn 1939."],
-  "Die Pfeiler der Macht":["A Dangerous Fortune",1993,"Intrigen in einer Londoner Bankiersfamilie im 19. Jahrhundert."],
-  "Die Brücken der Freiheit":["A Place Called Freedom",1995,"Ein schottischer Bergarbeiter kämpft im 18. Jahrhundert um seine Freiheit, bis nach Virginia."],
-  "Der dritte Zwilling":["The Third Twin",1996,"Eine Forscherin stößt auf geheime Genexperimente."],
-  "Die Kinder von Eden":["The Hammer of Eden",1998,"Eine Sekte droht, in Kalifornien ein Erdbeben auszulösen."],
-  "Das zweite Gedächtnis":["Code to Zero",2000,"Ein Raketenforscher wacht 1958 ohne Erinnerung auf."],
-  "Die Leopardin":["Jackdaws",2001,"Ein Kommando aus Frauen soll vor dem D-Day eine Telefonzentrale in Frankreich sprengen."],
-  "Mitternachtsfalken":["Hornet Flight",2002,"Zwei junge Dänen wollen 1941 deutsche Radargeheimnisse nach England bringen."],
-  "Eisfieber":["Whiteout",2004,"Aus einem Hochsicherheitslabor wird an Weihnachten ein tödliches Virus gestohlen."],
-  "Never – Die letzte Entscheidung":["Never",2021,"Eine Kette kleiner Krisen droht in einen Weltkrieg zu münden."],
-  "Stonehenge – Die Kathedrale der Zeit":["Circle of Days",2025,"Der Bau von Stonehenge in der Jungsteinzeit."],
-
-  "Das Lächeln der Fortuna":[null,1997,"Robin of Waringham im 14. Jahrhundert, zur Zeit des Hundertjährigen Krieges."],
-  "Die Hüter der Rose":[null,2005,"Johns Weg im 15. Jahrhundert, zwischen Frankreich-Feldzügen und Hofintrigen."],
-  "Das Spiel der Könige":[null,2007,"Die Waringhams in den Rosenkriegen."],
-  "Der dunkle Thron":[null,2011,"Nick of Waringham am Hof Heinrichs VIII."],
-  "Der Palast der Meere":[null,2015,"Die Waringhams im Zeitalter Elisabeths I."],
-  "Teufelskrone":[null,2019,"Die Zeit von Richard Löwenherz und Johann Ohneland. Spielt vor allen anderen Bänden."],
-  "Drachenbanner":[null,2022,"Die Waringhams im 13. Jahrhundert, Fortsetzung von „Teufelskrone“."],
-  "Das zweite Königreich":[null,2000,"Caedmon of Helmsby erlebt 1066 die normannische Eroberung Englands."],
-  "Hiobs Brüder":[null,2009,"Die Helmsbys im 12. Jahrhundert, zur Zeit des Thronstreits zwischen Stephan und Maud."],
-  "Rabenthron":[null,2025,"Der neueste Band der Helmsby-Reihe."],
-  "Das Haupt der Welt":[null,2013,"Der junge Otto wird König und muss sein Reich zusammenhalten."],
-  "Die fremde Königin":[null,2017,"Otto, Königin Adelheid und der Weg zur Kaiserkrone."],
-  "Der König der purpurnen Stadt":[null,2002,"Ein junger Kaufmann im London Eduards III. Spielt kurz vor der Waringham-Saga."],
-  "Die Siedler von Catan":[null,2003,"Wikinger besiedeln eine unbekannte Insel. Roman zum Brettspiel."],
-
-  "Die Jury":["A Time to Kill",1989,"Ein Vater rächt seine Tochter, Jake Brigance verteidigt ihn. Grishams erster Roman."],
-  "Die Erbin":["Sycamore Row",2013,"Ein umstrittenes Testament spaltet Clanton. Jake Brigance übernimmt den Fall."],
-  "Der Polizist":["A Time for Mercy",2020,"Jake verteidigt einen Jungen, der einen Polizisten erschossen hat."],
-  "Die Heimkehr":["Sparring Partners",2022,"Drei Kurzromane, einer davon mit Jake Brigance."],
-  "Die Firma":["The Firm",1991,"Ein junger Anwalt merkt, dass seine Traumkanzlei für die Mafia arbeitet."],
-  "Die Entführung":["The Exchange",2023,"Mitch McDeere 15 Jahre später: Eine Kollegin wird in Libyen entführt."],
-  "Das Original":["Camino Island",2017,"Gestohlene Manuskripte von F. Scott Fitzgerald und ein Buchhändler unter Verdacht."],
-  "Das Manuskript":["Camino Winds",2020,"Nach einem Hurrikan wird ein Autor tot aufgefunden."],
-  "Die Legende":["Camino Ghosts",2024,"Die Geschichte einer verlassenen Insel und ihrer letzten Bewohnerin."],
-  "Bestechung":["The Whistler",2016,"Eine Ermittlerin deckt eine korrupte Richterin auf."],
-  "Der Verdächtige":["The Judge's List",2021,"Ein Serienmörder, der Richter ist."],
-  "Die Akte":["The Pelican Brief",1992,"Eine Jurastudentin ahnt, wer hinter den Morden an zwei Verfassungsrichtern steckt."],
-  "Der Klient":["The Client",1993,"Ein elfjähriger Junge kennt das Geheimnis eines Mafiamords."],
-  "Die Kammer":["The Chamber",1994,"Ein junger Anwalt verteidigt seinen Großvater in der Todeszelle."],
-  "Der Regenmacher":["The Rainmaker",1995,"Ein Berufsanfänger gegen einen Versicherungskonzern."],
-  "Das Urteil":["The Runaway Jury",1996,"Eine Jury wird in einem Prozess gegen die Tabakindustrie manipuliert."],
-  "Der Partner":["The Partner",1997,"Ein Anwalt täuscht seinen Tod vor und verschwindet mit 90 Millionen Dollar."],
-  "Der Verrat":["The Street Lawyer",1998,"Ein Wirtschaftsanwalt wechselt die Seite und vertritt Obdachlose."],
-  "Das Testament":["The Testament",1999,"Ein Milliardär vererbt alles einer Missionarin im brasilianischen Pantanal."],
-  "Die Bruderschaft":["The Brethren",2000,"Drei verurteilte Richter erpressen aus dem Gefängnis heraus."],
-  "Die Farm":["A Painted House",2001,"Ein Sommer auf einer Baumwollfarm in Arkansas 1952. Kein Justizroman."],
-  "Das Fest":["Skipping Christmas",2001,"Ein Ehepaar will Weihnachten einfach ausfallen lassen. Komödie."],
-  "Der Richter":["The Summons",2002,"Nach dem Tod seines Vaters findet ein Juraprofessor drei Millionen Dollar in bar."],
-  "Die Schuld":["The King of Torts",2003,"Ein Pflichtverteidiger wird reicher Sammelklagen-Anwalt."],
-  "Der Coach":["Bleachers",2003,"Ehemalige Football-Spieler versammeln sich am Sterbebett ihres Trainers."],
-  "Die Liste":["The Last Juror",2004,"Ein junger Zeitungsverleger in Clanton und ein Mordprozess in den 1970ern."],
-  "Die Begnadigung":["The Broker",2005,"Ein begnadigter Lobbyist wird in Italien versteckt und gejagt."],
-  "Der Gefangene":["The Innocent Man",2006,"Sachbuch über einen echten Justizirrtum in Oklahoma."],
-  "Touchdown":["Playing for Pizza",2007,"Ein Football-Profi landet in einer italienischen Amateurliga."],
-  "Berufung":["The Appeal",2008,"Ein Konzern kauft sich einen Richter am Obersten Gericht."],
-  "Der Anwalt":["The Associate",2009,"Ein Jurastudent wird erpresst, in einer Großkanzlei zu spionieren."],
-  "Das Gesetz":["Ford County",2009,"Erzählungen aus dem Bezirk um Clanton."],
-  "Das Geständnis":["The Confession",2010,"Ein Unschuldiger soll hingerichtet werden, der wahre Täter meldet sich."],
-  "Verteidigung":["The Litigators",2011,"Eine kleine Kanzlei wagt eine Sammelklage gegen einen Pharmakonzern."],
-  "Das Komplott":["The Racketeer",2012,"Ein Häftling weiß, wer einen Bundesrichter ermordet hat."],
-  "Home Run":["Calico Joe",2012,"Ein Baseballspiel und seine Folgen. Kein Justizroman."],
-  "Anklage":["Gray Mountain",2014,"Eine New Yorker Anwältin kämpft in den Appalachen gegen die Kohleindustrie."],
-  "Der Gerechte":["Rogue Lawyer",2015,"Ein Strafverteidiger, der die Fälle nimmt, die sonst keiner will."],
-  "Forderung":["The Rooster Bar",2017,"Drei Jurastudenten wehren sich gegen Studienkredit-Betrug."],
-  "Das Bekenntnis":["The Reckoning",2018,"Ein Kriegsheld erschießt 1946 den Pfarrer und schweigt über sein Motiv."],
-  "Die Wächter":["The Guardians",2019,"Ein Anwalt kämpft für unschuldig Verurteilte."],
-  "Das Talent":["Sooley",2021,"Ein junger Basketballer aus dem Südsudan. Kein Justizroman."],
-  "Feinde":["The Boys from Biloxi",2022,"Zwei Jugendfreunde, einer wird Staatsanwalt, der andere Mafioso."],
-  "Das Vermächtnis":["The Widow",2025,"Ein Kleinstadtanwalt gerät in einen Mordfall um eine wohlhabende Witwe."],
-
-  "Das letzte Königreich":["The Last Kingdom",2004],"Der weiße Reiter":["The Pale Horseman",2005],
-  "Die Herren des Nordens":["The Lords of the North",2006],"Schwertgesang":["Sword Song",2007],
-  "Das brennende Land":["The Burning Land",2009],"Der sterbende König":["Death of Kings",2011],
-  "Der Heidenfürst":["The Pagan Lord",2013],"Der leere Thron":["The Empty Throne",2014],
-  "Die dunklen Krieger":["Warriors of the Storm",2015],"Der Flammenträger":["The Flame Bearer",2016],
-  "Wolfskrieg":["War of the Wolf",2018],"Das Königsschwert":["Sword of Kings",2019],
-  "Der Herr der Schlacht":["War Lord",2020,"Der letzte Band der Saga."],
-  "Der Winterkönig":["The Winter King",1995],"Der Schattenfürst":["Enemy of God",1996],
-  "Excalibur":["Excalibur",1997,"Neuere Ausgaben heißen „Arthurs letzter Schwur“."],
-  "Der Bogenschütze":["Harlequin",2000],"Der Wanderer":["Vagabond",2002],"Der Erzfeind":["Heretic",2003],
-  "1356":["1356",2012,"Thomas von Hookton vor der Schlacht von Poitiers. Lose Fortsetzung der Gral-Trilogie."],
-
-  "Das Salz der Erde":[null,2013,"Salzhändler Michel de Fleury will seine Stadt 1187 von einem korrupten Bischof befreien."],
-  "Das Licht der Welt":[null,2014,"Buchmaler Rémy Fleury träumt 1218 von einer Schule für alle."],
-  "Das Gold des Meeres":[null,2016,"Die Gebrüder Fleury im Jahr 1260, mit einer Reise bis an den Rand der bekannten Welt."],
-  "Die Gabe des Himmels":[null,2018,"Medizinstudent Adrien Fleury kehrt 1346 heim, kurz bevor die Pest kommt."],
-
-  "Der Stein der Weisen":["Philosopher's Stone",1997],"Die Kammer des Schreckens":["Chamber of Secrets",1998],
-  "Der Gefangene von Askaban":["Prisoner of Azkaban",1999,"Sirius Black bricht aus Askaban aus. Viele halten ihn für den besten Band der Reihe."],
-  "Der Feuerkelch":["Goblet of Fire",2000],"Der Orden des Phönix":["Order of the Phoenix",2003],
-  "Der Halbblutprinz":["Half-Blood Prince",2005],"Die Heiligtümer des Todes":["Deathly Hallows",2007],
-  "Robert Louis Stevenson: Die Schatzinsel":["Treasure Island",1883,"Der junge Jim Hawkins findet eine Schatzkarte und sticht mit Piraten in See."],
-  "Die Märchen von Beedle dem Barden":["The Tales of Beedle the Bard",2008,"Zauberermärchen aus der Welt von Harry Potter."],
-
-  "Tödliche Spiele":["The Hunger Games",2008],"Gefährliche Liebe":["Catching Fire",2009],"Flammender Zorn":["Mockingjay",2010],
-  "Gregor und die graue Prophezeiung":["Gregor the Overlander",2003],"Gregor und der Schlüssel zur Macht":["Gregor and the Prophecy of Bane",2004],
-  "Gregor und der Spiegel der Wahrheit":["Gregor and the Curse of the Warmbloods",2005],"Gregor und der Fluch des Unterlandes":["Gregor and the Marks of Secret",2006],
-  "Gregor und das Schwert des Kriegers":["Gregor and the Code of Claw",2007],
-  "Das Lied von Vogel und Schlange":["The Ballad of Songbirds and Snakes",2020,"Der junge Coriolanus Snow, 64 Jahre vor Katniss."],
-  "Der Tag bricht an":["Sunrise on the Reaping",2025,"Haymitch Abernathy bei den 50. Hungerspielen, 24 Jahre vor Katniss."],
-
-  "Das Vermächtnis der Drachenreiter":["Eragon",2002],"Der Auftrag des Ältesten":["Eldest",2005],
-  "Die Weisheit des Feuers":["Brisingr",2008],"Das Erbe der Macht":["Inheritance",2011],
-  "Die Gefährten":["The Fellowship of the Ring",1954],"Die zwei Türme":["The Two Towers",1954],
-  "Die Rückkehr des Königs":["The Return of the King",1955],
-  "Der kleine Hobbit":["The Hobbit",1937,"Bilbo zieht mit Zwergen los, um einen Drachenschatz zu holen. Vorgeschichte zum Herrn der Ringe."],
-
-  "Eine Studie in Scharlachrot":["A Study in Scarlet",1887,"Roman. Der allererste Fall: Watson lernt Holmes kennen."],
-  "Das Zeichen der Vier":["The Sign of the Four",1890,"Roman um einen Schatz aus Indien. Watson lernt seine spätere Frau kennen."],
-  "Die Abenteuer des Sherlock Holmes":["The Adventures of Sherlock Holmes",1892,"12 Erzählungen, u. a. „Der Bund der Rothaarigen“ und „Das getupfte Band“. Im Anaconda-Band komplett."],
-  "Die Memoiren des Sherlock Holmes":["The Memoirs of Sherlock Holmes",1894,"Erzählungen bis zum Kampf mit Moriarty am Reichenbachfall. Im Anaconda-Band bis auf „Die Pappschachtel“ enthalten."],
-  "Der Hund der Baskervilles":["The Hound of the Baskervilles",1902,"Der berühmteste Roman. Spielt zeitlich vor Holmes’ scheinbarem Tod. Im Anaconda-Band enthalten."],
-  "Die Rückkehr des Sherlock Holmes":["The Return of Sherlock Holmes",1905,"13 Erzählungen nach Holmes’ Rückkehr. Im Anaconda-Band komplett."],
-  "Das Tal der Angst":["The Valley of Fear",1915,"Der letzte Roman, wieder mit Moriarty im Hintergrund."],
-  "Seine Abschiedsvorstellung":["His Last Bow",1917,"8 Erzählungen. Im Anaconda-Band sind nur zwei davon enthalten."],
-  "Sherlock Holmes’ Buch der Fälle":["The Case-Book of Sherlock Holmes",1927,"Die letzten 12 Erzählungen."],
-
-  "Tintenherz":[null,2003],"Tintenblut":[null,2005],"Tintentod":[null,2007],"Die Farbe der Rache":[null,2023],
-  "Herr der Diebe":[null,2000,"Zwei Brüder fliehen nach Venedig und schließen sich einer Kinderbande an."],
-  "Das andere Kind":[null,2009],"Im Tal des Fuchses":[null,2012],
-
-  "Diebe im Olymp":["The Lightning Thief",2005],"Im Bann des Zyklopen":["The Sea of Monsters",2006],
-  "Der Fluch des Titanen":["The Titan's Curse",2007],"Die Schlacht um das Labyrinth":["The Battle of the Labyrinth",2008],
-  "Die letzte Göttin":["The Last Olympian",2009],"Der Kelch der Götter":["The Chalice of the Gods",2023],
-  "Der Zorn der dreifachen Göttin":["Wrath of the Triple Goddess",2024],
-
-  "Die sieben Schwestern":["The Seven Sisters",2014],"Die Sturmschwester":["The Storm Sister",2015],
-  "Die Schattenschwester":["The Shadow Sister",2016],"Die Perlenschwester":["The Pearl Sister",2017],
-  "Die Mondschwester":["The Moon Sister",2018],"Die Sonnenschwester":["The Sun Sister",2019],
-  "Die verschwundene Schwester":["The Missing Sister",2021],"Atlas – Die Geschichte von Pa Salt":["Atlas: The Story of Pa Salt",2023,"Der Abschluss: die Geschichte des Vaters."]
-};
-
-/* Kategorien (Tags): Vorgabe pro Autor, überschrieben pro Reihe, zuletzt pro Buch */
+/* ---------- Kategorien und Gewichte ---------- */
 const HR="Historischer Roman", KR="Krimi", TH="Thriller", FA="Fantasy", DY="Dystopie und Sci-Fi", FS="Familiensaga", KL="Klassiker", AB="Abenteuer", JU="Jugendbuch", GE="Gegenwartsroman";
 const TAGS=[HR,KR,TH,FA,DY,FS,KL,AB,JU,GE];
-const T_AUTHOR={ follett:[TH], gable:[HR], grisham:[TH], cornwell:[HR], wolf:[HR], rowling:[FA,JU], collins:[DY,JU], paolini:[FA,JU], tolkien:[FA], doyle:[KR,KL], funke:[FA,JU], link:[KR], riordan:[FA,AB,JU], riley:[FS], entdecken:[HR] };
-const T_SERIES={ "Kingsbridge":[HR], "Jahrhundert-Trilogie":[HR], "Gregor":[FA,AB,JU], "Sturmzeit-Trilogie":[FS,HR], "Der Herr der Ringe":[FA,KL] };
-const T_BOOK={
-  "Die Nadel":[TH,HR], "Der Schlüssel zu Rebecca":[TH,HR], "Der Mann aus St. Petersburg":[TH,HR], "Nacht über den Wassern":[TH,HR], "Mitternachtsfalken":[TH,HR], "Die Leopardin":[TH,HR],
-  "Die Pfeiler der Macht":[HR], "Die Brücken der Freiheit":[HR], "Stonehenge – Die Kathedrale der Zeit":[HR],
-  "Touchdown":[GE], "Home Run":[GE], "Das Fest":[GE], "Der Coach":[GE], "Die Farm":[GE],
-  "Der kleine Hobbit":[FA,AB], "Herr der Diebe":[AB,JU], "Von Ratlosen und Löwenherzen":[], "Umberto Eco: Der Name der Rose":[HR,KR],
-  "Leo Tolstoi: Krieg und Frieden":[KL,HR], "Homer: Ilias & Odyssee":[KL], "John Katzenbach: Der Wolf":[TH], "Silvana De Mari: Der letzte Elf":[FA,JU],
-  "Jojo Moyes: Ein ganz neues Leben":[GE], "Megan Miranda: Tick Tack":[TH], "Carry Slee: Tanz im Rausch":[JU,GE], "Robert Louis Stevenson: Die Schatzinsel":[KL,AB]
-};
-function tagsOf(a,s,t){ if(t in T_BOOK) return T_BOOK[t]; if(s && T_SERIES[s.name]) return T_SERIES[s.name]; return T_AUTHOR[a.id]||[]; }
-const tagPills = tg => tg.map(x=>`<button type="button" class="tgp" data-tagpill="${x}">${x}</button>`).join("");
+function tagsOf(a,s,t){ const T=D.tags; if(t in T.buch) return T.buch[t]; if(s && T.reihe[s.name]) return T.reihe[s.name]; return T.autor[a.id]||[]; }
+const CATS=[["h","Handlung und Spannung"],["f","Figuren"],["s","Schreibstil"],["w","Welt und Atmosphäre"],["o","Originalität"],["a","Anspruch"],["l","Lesegefühl"]];
+const W_DEF={h:20,f:15,s:15,w:10,o:10,a:10,l:20};
+const W_KRI={h:30,f:10,s:10,w:10,o:10,a:10,l:20};
+const W_TAG={[TH]:W_KRI,[KR]:W_KRI,[FA]:{h:15,f:15,s:7.5,w:20,o:12.5,a:10,l:20},[HR]:{h:20,f:15,s:10,w:20,o:5,a:10,l:20},[JU]:{h:22.5,f:20,s:10,w:17.5,o:5,a:5,l:20},[KL]:{h:10,f:15,s:20,w:5,o:10,a:20,l:20},[AB]:{h:20,f:15,s:10,w:15,o:10,a:10,l:20},[FS]:{h:15,f:30,s:10,w:10,o:5,a:10,l:20},[GE]:{h:10,f:25,s:20,w:5,o:10,a:10,l:20},[DY]:{h:15,f:15,s:10,w:15,o:15,a:10,l:20}};
+function weightsFor(tg){ const ps=tg.map(t=>W_TAG[t]||W_DEF); if(!ps.length) return W_DEF; const w={}; CATS.forEach(([c])=>w[c]=ps.reduce((x,q)=>x+q[c],0)/ps.length); return w; }
+/* Genre-Score: nur die Kernkategorien des Genres, mit ihren Gewichten auf 100 hochgerechnet */
+const CORE={[TH]:"hfo",[KR]:"hfo",[FA]:"hfwo",[HR]:"hfw",[JU]:"hfw",[KL]:"fsa",[AB]:"hfw",[FS]:"hfw",[GE]:"hfs",[DY]:"hfwo"};
+function gScore(r,g){ const k=[...CORE[g]], w=W_TAG[g]||W_DEF, tot=k.reduce((x,c)=>x+w[c],0); return k.reduce((x,c)=>x+r.s[c]*w[c],0)/tot; }
+function score(r,tg){ const w=weightsFor(tg); return Math.round(CATS.reduce((x,[c])=>x+r.s[c]*w[c],0)/100); }
+const runs=t=>(RATE[t]&&RATE[t].r)||[];
+function avg(t,tg){ const v=runs(t).filter(x=>x.s).map(x=>score(x,tg)); return v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null; }
+function genreAvg(t,g){ const sc=runs(t).filter(x=>x.s); return sc.length?sc.reduce((q,x)=>q+gScore(x,g),0)/sc.length:null; }
+function genreScores(t,tg){ return runs(t).some(x=>x.s)?tg.map(g=>[g,Math.round(genreAvg(t,g))]):[]; }
 
-/* Kennzahlen */
-let owned=0, miss={1:0,2:0,3:0,4:0}; const topWishes=[]; const progress=[]; const complete=[];
-const REG=[];
-GROUPS.forEach(g=>g.authors.forEach(a=>a.series.forEach(s=>{
-  s.books.forEach(b=>{
-    b._k = REG.push({a,s,b,sec: g.sect==="sach" ? "sachbuecher" : "unterhaltung"})-1;
-    if(b[2]) owned++; else { const p=pr(b,s); miss[p]++; if(p===1) topWishes.push({k:b._k, t:b[0], a:a.author, s:s.singles?null:s.name, n:b[1]}); }
-  });
-  if(!s.singles){
-    const m = s.books.filter(b=>!b[2]);
-    if(m.length) progress.push({a,s,m}); else complete.push(s.name);
-  }
-})));
-
-document.getElementById("stats").innerHTML = `
-  <div class="stat own"><b>${owned}</b><span>im Regal</span></div>
-  <div class="stat p1"><b>${miss[1]}</b><span>ganz oben</span></div>
-  <div class="stat p2"><b>${miss[2]}</b><span>gern</span></div>
-  <div class="stat p3"><b>${miss[3]}</b><span>irgendwann</span></div>
-  <div class="stat p4"><b>${miss[4]}</b><span>optional</span></div>`;
-
-document.getElementById("topList").innerHTML = topWishes.map(x=>`
-  <li><button type="button" class="lnk tt" data-k="${x.k}">${x.t}</button><span class="meta">${x.a}${x.s ? `, ${x.s}${x.n && x.n!=="+" ? ` ${x.n}` : ""}` : ""}</span></li>`).join("");
-
-progress.sort((x,y)=> x.s.prio - y.s.prio || x.m.length - y.m.length);
-document.getElementById("prog").innerHTML = progress.map(({a,s,m})=>`
-  <a class="prow" href="#${a.id}-${slug(s.name)}">
-    <span class="pname">${s.name}<small>${a.author}</small></span>
-    <span class="track" aria-hidden="true">${s.books.map(b=> b[2] ? `<i class="blk"></i>` : `<i class="blk m${pr(b,s)}"></i>`).join("")}</span>
-    <span class="pcount">${s.books.length-m.length} von ${s.books.length}</span>
-  </a>`).join("");
-document.getElementById("complete").innerHTML = `<b>Vollständig:</b> ${complete.join(", ")}`;
-
-/* Regale */
-const root = document.getElementById("root"), sachRoot = document.getElementById("sachRoot");
-GROUPS.forEach(g=>{
-  const target = g.sect==="sach" ? sachRoot : root;
-  if(g.sect!=="sach"){ const gh = document.createElement("h3"); gh.className="group"; gh.textContent=g.group; target.appendChild(gh); }
-  const gwrap = document.createElement("div"); gwrap.className="gwrap"; target.appendChild(gwrap);
-  g.authors.forEach(a=>{
-    const sec=document.createElement("section"); sec.className="author"; sec.id=a.id;
-    sec.innerHTML=`<h2>${a.author}</h2><p class="genre">${a.genre}</p>`;
-    a.series.forEach(s=>{
-      const m = s.books.filter(b=>!b[2]); const own = s.books.length-m.length;
-      const box=document.createElement("div"); box.className="series filterable"; box.id=`${a.id}-${slug(s.name)}`;
-      box.dataset.missing=m.length;
-      box.dataset.prios=[...new Set(m.map(b=>pr(b,s)))].join(",");
-      box.dataset.text=(a.author+" "+s.name+" "+s.books.map(b=>b[0]).join(" ")).toLowerCase();
-      const countText = s.singles ? (m.length ? `${own} von ${s.books.length}` : `${own} ${own===1?"Buch":"Bücher"}`) : (m.length ? `${own} von ${s.books.length}` : "Vollständig");
-      box.innerHTML=`
-        <div class="series-head"><h4>${s.name}</h4><span class="count ${(!s.singles && !m.length)?"done":""}">${countText}</span></div>
-        ${s.guide?`<button type="button" class="guide-btn" data-guide="${s.guide}">Original und Reihenfolge erklärt</button>`:""}
-        ${s.note?`<p class="note">${s.note}</p>`:""}
-        ${(!s.singles && tagsOf(a,s,s.books[0][0]).length)?`<div class="tagrow">${tagPills(tagsOf(a,s,s.books[0][0]))}</div>`:""}
-        <div class="shelf-scroll"><div class="shelf"></div></div>`;
-      const shelf=box.querySelector(".shelf");
-      s.books.forEach((b,i)=>{
-        const [t,n,has]=b; const el=document.createElement("button"); el.type="button"; el.dataset.k=b._k;
-        el.className="spine"+(has?"":` m${pr(b,s)}`);
-        el.style.height=spineHeight(t,i)+"px";
-        if(has) el.style.background=spineColor(a.hue,i);
-        const label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt, ${PRIO[pr(b,s)]})`);
-        el.title=label; el.setAttribute("aria-label",label+". Details anzeigen");
-        el.innerHTML=`<span class="no">${n??""}</span><span class="t">${t}</span>`;
-        shelf.appendChild(el);
-      });
-      if(m.length){
-        const w=document.createElement("div"); w.className="wishlist";
-        const sorted=[...m].sort((x,y)=>pr(x,s)-pr(y,s));
-        w.innerHTML=`<strong>Fehlt noch</strong><ul>${sorted.map(b=>`<li><span><button type="button" class="lnk" data-k="${b._k}">${b[0]}</button>${b[1]&&b[1]!=="+"?` <span class="b">(Band ${b[1]})</span>`:""}</span><span class="tag p${pr(b,s)}">${PRIO[pr(b,s)]}</span></li>`).join("")}</ul>`;
-        box.appendChild(w);
-      }
-      sec.appendChild(box);
-    });
-    if(a.ideas && a.ideas.length){
-      const d=document.createElement("div"); d.className="ideas filterable";
-      d.dataset.missing=a.ideas.length;
-      d.dataset.prios=[...new Set(a.ideas.map(x=>x[2]))].join(",");
-      d.dataset.text=(a.author+" "+a.ideas.map(x=>x[0]+" "+x[1]).join(" ")).toLowerCase();
-      d.innerHTML=`<h4>${a.series.length?"Passt auch dazu":"Ideen zum Ausprobieren"}</h4><ul>${a.ideas.map(x=>`<li><span>${x[0]}<span class="why">${x[1]}</span></span><span class="tag p${x[2]}">${PRIO[x[2]]}</span></li>`).join("")}</ul>`;
-      sec.appendChild(d);
-    }
-    gwrap.appendChild(sec);
-  });
-});
-
-/* Suche und Filter: Ergebnisse als Liste */
-const state={q:"",prio:0,only:false,tags:new Set()};
-const norm = t => String(t||"").toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const normAe = t => String(t||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
-const STOP = new Set(["der","die","das","den","dem","des","ein","eine","einer","eines","und","von","vom","im","in","am","zu","zum","zur","mit","the","of","a","an","and"]);
-function lev(x,y){
-  const m=x.length,n=y.length; if(Math.abs(m-n)>2) return 9;
-  let prev=Array.from({length:n+1},(_,j)=>j);
-  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1)); prev=cur; }
-  return prev[n];
+/* ---------- Index ---------- */
+let REG=[], ITEMS=[];
+const norm=t=>String(t||"").toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const normAe=t=>String(t||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
+const hay=t=>norm(t)+" "+normAe(t);
+function build(){
+  REG=[]; ITEMS=[];
+  D.gruppen.forEach(g=>g.authors.forEach(a=>{
+    a.series.forEach(s=>s.books.forEach(b=>{
+      const sec=g.sect==="sach"?"sachbuecher":"unterhaltung", k=REG.push({a,s,b,sec})-1, inf=D.buchInfo[b[0]]||[], tg=tagsOf(a,s,b[0]);
+      ITEMS.push({kind:"book",k,sec,a,s,b,tags:tg,prio:b[2]?0:pr(b,s),owned:!!b[2],
+        hay:hay([a.author,s.singles?"":s.name,b[0],inf[0],tg.join(" ")].filter(Boolean).join(" ")),
+        hay2:hay([a.genre,inf[2],D.reihenInfo[s.name]].filter(Boolean).join(" "))});
+    }));
+    (a.ideas||[]).forEach(x=>{ const tg=tagsOf(a,null,x[0]);
+      ITEMS.push({kind:"idea",sec:"ideen",a,x,tags:tg,prio:x[2],owned:false,hay:hay([a.author,x[0],tg.join(" ")].join(" ")),hay2:hay([a.genre,x[1]].join(" "))}); });
+  }));
+  ITEMS.forEach(i=>i.words=[...new Set(i.hay.split(" "))]);
 }
+
+/* ---------- Suche ---------- */
+const STOP=new Set(["der","die","das","den","dem","des","ein","eine","einer","eines","und","von","vom","im","in","am","zu","zum","zur","mit","the","of","a","an","and"]);
+function lev(x,y){ const m=x.length,n=y.length; if(Math.abs(m-n)>2) return 9; let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1)); prev=cur; } return prev[n]; }
 function tokens(q){ const all=norm(q).split(" ").filter(Boolean); const t=all.filter(w=>!STOP.has(w)); return t.length?t:all; }
-function exact(tk,hay){ return tk.every(t=>hay.includes(t)); }
-function fuzzy(tk,hay,words){
-  return tk.every(t => hay.includes(t) || (t.length>=5 && words.some(w => {
-    const lim = t.length>=7 ? 2 : 1;
-    return lev(t,w.slice(0,t.length))<=lim || (w.length>=t.length && lev(t,w)<=2);
-  })));
-}
-/* Stufenweise: erst Treffer in Titel, Autor und Reihe, dann ungenaue Treffer, zuletzt Inhaltsbeschreibungen */
-function search(tk,pool){
-  let r=pool.filter(i=>exact(tk,i.hay)); if(r.length) return r;
-  r=pool.filter(i=>fuzzy(tk,i.hay,i.words)); if(r.length) return r;
-  return pool.filter(i=>exact(tk,i.hay2));
-}
-/* Suchindex: Bücher und Ideen */
-const ITEMS=[];
-REG.forEach((r,k)=>{
-  const {a,s,b,sec}=r; const inf=INFO[b[0]]||[];
-  const tg=tagsOf(a,s,b[0]); const txt=[a.author,s.singles?"":s.name,b[0],inf[0],tg.join(" ")].filter(Boolean).join(" ");
-  const txt2=[a.genre,inf[2],SDESC[s.name]].filter(Boolean).join(" ");
-  ITEMS.push({kind:"book",k,sec,a,s,b,tags:tg,prio:b[2]?0:pr(b,s),owned:!!b[2],hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
-});
-GROUPS.forEach(g=>g.authors.forEach(a=>(a.ideas||[]).forEach(x=>{
-  const tg=tagsOf(a,null,x[0]); const txt=[a.author,x[0],tg.join(" ")].join(" "), txt2=[a.genre,x[1]].join(" ");
-  ITEMS.push({kind:"idea",sec:"ideen",a,x,tags:tg,prio:x[2],owned:false,hay:norm(txt)+" "+normAe(txt),hay2:norm(txt2)+" "+normAe(txt2)});
-})));
-ITEMS.forEach(i=>i.words=[...new Set(i.hay.split(" "))]);
+const exact=(tk,h)=>tk.every(t=>h.includes(t));
+const fuzzy=(tk,h,words)=>tk.every(t=>h.includes(t) || (t.length>=4 && words.some(w=>{ const lim=t.length>=7?2:1; return lev(t,w.slice(0,t.length))<=lim || (w.length>=t.length && lev(t,w)<=2); })));
+/* Stufenweise: erst Titel, Autor und Reihe, dann ungenaue Treffer, zuletzt Inhaltsbeschreibungen */
+function search(tk,pool){ let r=pool.filter(i=>exact(tk,i.hay)); if(r.length) return r; r=pool.filter(i=>fuzzy(tk,i.hay,i.words)); if(r.length) return r; return pool.filter(i=>exact(tk,i.hay2)); }
 
-function splitTitle(a,t){ return (a.split && t.includes(": ")) ? t.split(": ") : [a.author,t]; }
-const tagTxt = i => i.tags && i.tags.length ? ` · <span class="rtg">${i.tags.join(", ")}</span>` : "";
-function itemHTML(i){
+/* ---------- Zustand und Listen ---------- */
+const state={q:"",tags:new Set(),rmode:"gelesen",sort:"scoreDesc",min:0};
+const SORTS=[["scoreDesc","Score, beste zuerst"],["scoreAsc","Score, schlechteste zuerst"],["zuletzt","Zuletzt gelesen"],["titel","Titel A–Z"]];
+const isRead=i=>i.kind==="book" && runs(i.b[0]).length>0;
+const scoreOf=i=>i.kind==="book" ? avg(i.b[0],i.tags) : null;
+/* Ist eine Kategorie gewählt, zählt deren Genre-Score (bei mehreren der Mittelwert) */
+function sortScore(i){ if(i.kind!=="book") return null; if(state.tags.size){ const v=[...state.tags].map(g=>genreAvg(i.b[0],g)); return v.some(x=>x==null)?null:Math.round(v.reduce((a,b)=>a+b)/v.length); } return scoreOf(i); }
+const lastRead=i=>runs(i.b[0]).reduce((m,x)=>{ const d=x.g||x.d; return d>m?d:m; },"");
+const titleOf=i=>i.kind==="idea"?(i.x[0].includes(": ")?cut(i.x[0])[1]:i.x[0]):splitTitle(i.a,i.b[0])[1];
+const CMP={
+  scoreDesc:(a,b)=>(sortScore(b)??-1)-(sortScore(a)??-1),
+  scoreAsc:(a,b)=>(sortScore(a)??101)-(sortScore(b)??101),
+  zuletzt:(a,b)=>{ const A=lastRead(a), B=lastRead(b); return A===B?0:A<B?1:-1; },
+  titel:(a,b)=>titleOf(a).localeCompare(titleOf(b),"de")
+};
+const tagOk=i=>[...state.tags].every(t=>i.tags.includes(t));
+const fmtDate=v=>v.split("-").reverse().join(".");
+const tagTxt=i=>i.tags.length?` · <span class="rtg">${esc(i.tags.join(", "))}</span>`:"";
+function itemHTML(i,ctx){
   if(i.kind==="idea"){
-    const [au,ti]=splitTitle({split:true},i.x[0]);
-    const by = i.x[0].includes(": ") ? au : i.a.author;
-    return `<li class="ri"><i class="mk idea"></i><span class="rt">${i.x[0].includes(": ")?ti:i.x[0]}</span><span class="tag p${i.prio}">${PRIO[i.prio]}</span><span class="rmeta">${by}. Idee: ${i.x[1]}${tagTxt(i)}</span></li>`;
+    const [au,ti]=i.x[0].includes(": ")?cut(i.x[0]):[i.a.author,i.x[0]];
+    return `<li class="ri"><i class="mk idea m${i.prio}"></i><button type="button" class="lnk rt" data-idea="${esc(i.a.id)}" data-title="${esc(i.x[0])}">${esc(ti)}</button>${ctx==="wish"?"":`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`}<span class="rmeta">${esc(au)} · Idee: ${esc(i.x[1])}${tagTxt(i)}</span></li>`;
   }
-  const {a,s,b}=i; const [au,ti]=splitTitle(a,b[0]);
-  const where = s.singles ? (a.split ? a.author : "Einzelband") : `${s.name}${typeof b[1]==="number"?`, Band ${b[1]}`:""}`;
-  const meta = a.split ? (au!==a.author ? `${au}. ${where}` : where) : `${au}. ${where}`;
-  const tag = i.owned ? `<span class="tag own">Im Regal</span>` : `<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`;
-  return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-goto="${i.k}">${ti}</button>${tag}<span class="rmeta">${meta}${tagTxt(i)}</span></li>`;
+  const {a,s,b}=i, [au,ti]=splitTitle(a,b[0]);
+  const where=s.singles?(a.split?a.author:"Einzelband"):`${s.name}${typeof b[1]==="number"?`, Band ${b[1]}`:""}`;
+  const meta=a.split && au===a.author ? where : `${au} · ${where}`;
+  let right="", extra="";
+  if(ctx==="read"){ if(isRead(i)){ const v=sortScore(i); right=`<span class="sc">${v??"✓"}</span>`; const d=runs(i.b[0]).map(x=>x.g).filter(Boolean).sort().pop(); extra=d?` · ${fmtDate(d)}`:""; if(state.tags.size&&scoreOf(i)!=null) extra+=` · gesamt ${scoreOf(i)}`; } }
+  else if(ctx!=="wish"){ right=i.owned?`<span class="tag own">Im Regal</span>`:`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`; const v=scoreOf(i); extra=v!=null?` · <b>${v}</b>/100`:isRead(i)?" · gelesen":""; }
+  return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-k="${i.k}">${esc(ti)}</button>${right}<span class="rmeta">${esc(meta)}${extra}${tagTxt(i)}</span></li>`;
 }
-function apply(){
-  const active = !!(state.q || state.prio || state.only || state.tags.size);
-  document.getElementById("filterDot").classList.toggle("hidden", !(state.prio || state.only || state.tags.size));
-  const tk = state.q ? tokens(state.q) : [];
-  const pool = ITEMS.filter(i => (!state.prio || (!i.owned && i.prio===state.prio)) && (!state.only || !i.owned) && [...state.tags].every(t=>i.tags.includes(t)));
-  const hits = active ? (tk.length ? search(tk,pool) : pool) : [];
-  const cnt={unterhaltung:0, sachbuecher:0, ideen:0};
-  hits.forEach(i=>cnt[i.sec]++);
-  document.querySelectorAll(".hc").forEach(h=>{ const n=cnt[h.dataset.hc]; h.textContent = active && n ? n : ""; });
-  document.getElementById("results").classList.toggle("hidden",!active);
-  if(active){
-    const parts=[];
-    if(state.q) parts.push(`„${document.getElementById("q").value.trim()}“`);
-    if(state.prio) parts.push(PRIO[state.prio]);
-    if(state.only) parts.push("nur Fehlendes");
-    state.tags.forEach(t=>parts.push(t));
-    const books=cnt.unterhaltung+cnt.sachbuecher;
-    document.getElementById("resText").textContent = hits.length
-      ? `${books} ${books===1?"Buch":"Bücher"}${cnt.ideen?` und ${cnt.ideen} ${cnt.ideen===1?"Idee":"Ideen"}`:""} für ${parts.join(", ")}`
-      : `Nichts gefunden für ${parts.join(", ")}. Versuch einen anderen Begriff.`;
-    const sections=[["unterhaltung","Unterhaltung"],["sachbuecher","Sachbücher"],["ideen","Ideen und Vorschläge"]];
-    document.getElementById("resList").innerHTML = sections.map(([key,label])=>{
-      const list=hits.filter(i=>i.sec===key); if(!list.length) return "";
-      return `<div class="resgroup"><h3>${label} <span class="count">${list.length}</span></h3><ul class="reslist">${list.map(itemHTML).join("")}</ul></div>`;
-    }).join("");
-  }
-  showView();
+function renderWish(){
+  const pool=ITEMS.filter(i=>!i.owned && tagOk(i));
+  $("wishRoot").innerHTML=[1,2,3,4].map(p=>{
+    const l=pool.filter(i=>i.prio===p); if(!l.length) return "";
+    const head=`<h3 class="p${p}">${PRIO[p]} <span class="count">${l.length}</span></h3>`, body=`<p class="sub">${PDESC[p]}</p><ul class="reslist">${l.map(i=>itemHTML(i,"wish")).join("")}</ul>`;
+    return p===4?`<details class="wgroup"><summary>${head}</summary>${body}</details>`:`<div class="wgroup">${head}${body}</div>`;
+  }).join("") || `<p class="empty">Keine Wünsche in dieser Kategorie.</p>`;
 }
-document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim(); apply();});
-document.querySelectorAll(".chip[data-prio]").forEach(c=>c.addEventListener("click",()=>{
-  state.prio=+c.dataset.prio;
-  document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-  apply();
-}));
-/* Kategorie-Filter: mehrere Tags verengen die Auswahl (ein Buch muss alle gewählten Tags tragen) */
-const tagCount={}; ITEMS.forEach(i=>{ if(i.kind==="book") i.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1); });
-(function(){
-  const f=document.getElementById("filters");
-  const lab=document.createElement("span"); lab.className="chip-label"; lab.textContent="Kategorie (mehrere lassen sich kombinieren)"; f.appendChild(lab);
-  TAGS.forEach(t=>{
-    const c=document.createElement("button"); c.type="button"; c.className="chip"; c.dataset.tag=t; c.setAttribute("aria-pressed","false");
-    c.innerHTML=`${t}<span class="n">${tagCount[t]||0}</span>`;
-    c.addEventListener("click",()=>toggleTag(t)); f.appendChild(c);
+function renderRead(){
+  const offen=state.rmode==="offen";
+  let l=ITEMS.filter(i=>i.kind==="book" && tagOk(i) && (offen ? i.owned && !isRead(i) : isRead(i)) && (offen || !state.min || (sortScore(i)??-1)>=state.min));
+  l.sort(CMP[offen?"titel":state.sort]);
+  $("sortSel").classList.toggle("hidden",offen); $("minSel").classList.toggle("hidden",offen);
+  const sc=l.map(sortScore).filter(v=>v!=null);
+  $("readSum").textContent=offen ? `${l.length} ${l.length===1?"Buch":"Bücher"} im Regal noch nicht gelesen.`
+    : `${l.length} gelesen${sc.length?`, davon ${sc.length} bewertet, Ø ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)}`:""}${state.tags.size?` (Genre-Score ${[...state.tags].join(" + ")})`:""}.`;
+  $("readList").innerHTML=l.map(i=>itemHTML(i,"read")).join("") || `<li class="empty">Noch nichts${state.tags.size||state.min?" mit diesen Filtern":""}.</li>`;
+}
+function renderResults(){
+  const act=!!state.q; $("results").classList.toggle("hidden",!act); if(!act) return;
+  const hits=search(tokens(state.q),ITEMS.filter(tagOk)), nb=hits.filter(i=>i.kind==="book").length, ni=hits.length-nb;
+  const tg=state.tags.size?` in ${[...state.tags].join(", ")}`:"";
+  $("resText").textContent=hits.length?`${nb} ${nb===1?"Buch":"Bücher"}${ni?` und ${ni} ${ni===1?"Idee":"Ideen"}`:""} für „${state.q}“${tg}`:`Nichts gefunden für „${state.q}“${tg}.`;
+  $("resList").innerHTML=[["unterhaltung","Romane"],["sachbuecher","Sachbücher"],["ideen","Ideen"]].map(([key,label])=>{
+    const l=hits.filter(i=>i.sec===key); return l.length?`<div class="resgroup"><h3>${label} <span class="count">${l.length}</span></h3><ul class="reslist">${l.map(i=>itemHTML(i)).join("")}</ul></div>`:"";
+  }).join("");
+}
+function renderFilters(){
+  const cnt={}; ITEMS.forEach(i=>i.tags.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  $("filters").innerHTML=TAGS.map(t=>`<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}<span class="n">${cnt[t]||0}</span></button>`).join("");
+  $("filterDot").classList.toggle("hidden",!state.tags.size);
+}
+function renderShelf(){
+  let h="", prog=[], done=[];
+  D.gruppen.forEach(g=>{
+    const authors=g.authors.filter(a=>a.series.length); if(!authors.length) return;
+    h+=`<h3 class="group">${esc(g.group)}</h3>`;
+    authors.forEach(a=>{
+      h+=`<section class="author" id="${esc(a.id)}"><h2>${esc(a.author)}</h2>${a.genre?`<p class="genre">${esc(a.genre)}</p>`:""}`;
+      a.series.forEach(s=>{
+        const m=s.books.filter(b=>!b[2]).length, own=s.books.length-m, id=`${a.id}-${slug(s.name)}`;
+        if(!s.singles){ if(m) prog.push({a,s,m,id}); else done.push(s.name); }
+        const ct=s.singles?(m?`${own} von ${s.books.length}`:`${own} ${own===1?"Buch":"Bücher"}`):(m?`${own} von ${s.books.length}`:"Vollständig");
+        const tg=s.singles||!s.books.length?[]:tagsOf(a,s,s.books[0][0]);
+        h+=`<div class="series" id="${esc(id)}"><div class="series-head"><h4>${esc(s.name)}</h4><span class="count ${!s.singles&&!m?"done":""}">${ct}</span></div>`
+          +(s.guide?`<button type="button" class="guide-btn" data-guide="${esc(s.guide)}">Original und Reihenfolge erklärt</button>`:"")
+          +(s.note?`<p class="note">${esc(s.note)}</p>`:"")
+          +(tg.length?`<div class="tagrow">${tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join("")}</div>`:"")
+          +`<div class="shelf-scroll"><div class="shelf">${s.books.map((b,i)=>{
+            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=runs(t).length?(avg(t,tagsOf(a,s,t))??"✓"):null;
+            const label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt, ${PRIO[pr(b,s)]})`);
+            return `<button type="button" class="spine${has?"":` m${pr(b,s)}`}" data-k="${k}"${v!=null?` data-mk="${v}"`:""} style="height:${spineHeight(t,i)}px${has?`;background-color:${spineColor(a.hue,i)}`:""}" title="${esc(label)}" aria-label="${esc(label)}. Details anzeigen"><span class="no">${esc(n??"")}</span><span class="t">${esc(t)}</span></button>`;
+          }).join("")}${EDIT()?`<button type="button" class="spine addsp" data-add="${esc(a.id)}" data-series="${esc(s.name)}" title="Buch in „${esc(s.name)}“ hinzufügen" aria-label="Buch in ${esc(s.name)} hinzufügen">+</button>`:""}</div></div></div>`;
+      });
+      h+=`</section>`;
+    });
   });
-})();
-function syncTagChips(){ document.querySelectorAll(".chip[data-tag]").forEach(x=>x.setAttribute("aria-pressed",state.tags.has(x.dataset.tag))); }
-function toggleTag(t){ if(state.tags.has(t)) state.tags.delete(t); else state.tags.add(t); syncTagChips(); document.getElementById("backBtn").classList.add("hidden"); apply(); }
-function setTag(t){ state.tags=new Set([t]); syncTagChips(); document.getElementById("backBtn").classList.add("hidden"); apply(); window.scrollTo({top:0}); }
-/* Infofenster */
-const dlg=document.getElementById("info");
+  $("shelfRoot").innerHTML=h;
+  prog.sort((x,y)=>x.s.prio-y.s.prio || x.m-y.m);
+  $("prog").innerHTML=prog.map(({a,s,m,id})=>`<a class="prow" href="#${esc(id)}"><span class="pname">${esc(s.name)}<small>${esc(a.author)}</small></span><span class="track" aria-hidden="true">${s.books.map(b=>b[2]?`<i class="blk"></i>`:`<i class="blk m${pr(b,s)}"></i>`).join("")}</span><span class="pcount">${s.books.length-m} von ${s.books.length}</span></a>`).join("");
+  $("complete").innerHTML=`<b>Vollständig:</b> ${esc(done.join(", "))}`;
+}
+function renderAll(){
+  build();
+  const own=ITEMS.filter(i=>i.owned).length, miss=ITEMS.filter(i=>!i.owned).length, read=ITEMS.filter(isRead).length;
+  $("lead").textContent=`${own} Bücher im Regal · ${miss} Wünsche · ${read} gelesen`;
+  $("stand").textContent=`Stand: ${new Date(D.stand+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.body.classList.toggle("edit",EDIT());
+  $("loginBtn").textContent=EDIT()?"Abmelden":"Anmelden (nur für mich)";
+  renderFilters(); renderShelf(); apply();
+}
+function apply(){ renderWish(); renderRead(); renderResults(); showView(); }
+
+/* ---------- Navigation ---------- */
+const nav=$("topnav"), ft=$("filterToggle"), fp=$("filters");
+const VIEWS=["wunschliste","regal","gelesen"];
+let view="wunschliste";
+function setPad(){ document.documentElement.style.scrollPaddingTop=(nav.offsetHeight+12)+"px"; }
+function showView(){
+  const act=!!state.q;
+  document.querySelectorAll(".part").forEach(p=>p.classList.toggle("on",!act && p.id===view));
+  document.querySelectorAll(".tabs a").forEach(t=>t.classList.toggle("active",!act && t.dataset.sec===view));
+  const noTags=!act && view==="regal"; ft.classList.toggle("hidden",noTags); fp.classList.toggle("hidden",noTags || ft.getAttribute("aria-expanded")!=="true");
+  setPad();
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(VIEWS.includes(h)){ view=h; showView(); window.scrollTo({top:0}); return; }
+  const el=h && document.getElementById(h), part=el && el.closest(".part");
+  if(part){ view=part.id; showView(); el.scrollIntoView(); return; }
+  view=EDIT()?"gelesen":"wunschliste"; showView();
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("resize",setPad);
+document.querySelectorAll(".tabs a").forEach(t=>t.addEventListener("click",e=>{
+  if(state.q){ state.q=""; $("q").value=""; apply(); }
+  if(location.hash===`#${t.dataset.sec}`){ e.preventDefault(); view=t.dataset.sec; showView(); window.scrollTo({top:0}); }
+}));
+ft.addEventListener("click",()=>{ const open=ft.getAttribute("aria-expanded")!=="true"; ft.setAttribute("aria-expanded",open); showView(); });
+fp.addEventListener("click",e=>{ const c=e.target.closest("[data-tag]"); if(!c) return; const t=c.dataset.tag; state.tags.has(t)?state.tags.delete(t):state.tags.add(t); renderFilters(); apply(); });
+$("q").addEventListener("input",e=>{
+  const was=!!state.q; state.q=e.target.value.trim(); apply();
+  if(state.q && !was){ const top=nav.getBoundingClientRect().top+window.scrollY; if(window.scrollY>top) window.scrollTo({top}); }
+});
+$("resClear").addEventListener("click",()=>{ state.q=""; $("q").value=""; state.tags.clear(); renderFilters(); apply(); });
+$("sortSel").innerHTML=SORTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("sortSel").addEventListener("change",e=>{ state.sort=e.target.value; renderRead(); });
+$("minSel").addEventListener("change",e=>{ state.min=+e.target.value; renderRead(); });
+$("rmode").addEventListener("change",e=>{ state.rmode=e.target.value; renderRead(); });
+
+/* ---------- Infofenster ---------- */
+const dlg=$("info"); let curK=null;
 function openInfo(k){
-  const {a,s,b}=REG[k]; const [t,n,has]=b; const inf=INFO[t]||[]; const p=pr(b,s);
-  let title=t, author=a.author;
-  if(a.split && t.includes(": ")){ [author,title]=t.split(": "); }
+  const {a,s,b}=REG[k], [t,n,has]=b, inf=D.buchInfo[t]||[], p=pr(b,s), [author,title]=splitTitle(a,t);
   const bands=s.books.filter(x=>typeof x[1]==="number").length;
-  let pos="";
-  if(s.singles) pos = a.split ? a.author : "Einzelband";
-  else if(typeof n==="number") pos=`${s.name}, Band ${n} von ${bands}`;
-  else pos=`${s.name}, ${n==="+"?"Ergänzungsband":"Vorgeschichte"}`;
-  document.getElementById("infoSer").textContent=pos;
-  document.getElementById("infoTitle").textContent=title;
-  document.getElementById("infoBy").textContent=author;
-  const desc=inf[2] || SDESC[s.name] || "";
-  const d=document.getElementById("infoDesc"); d.textContent=desc; d.classList.toggle("hidden",!desc);
-  const o=document.getElementById("infoOrig");
-  o.textContent = inf[0] ? `Originaltitel: ${inf[0]}${inf[1]?`, ${inf[1]}`:""}` : (inf[1] ? `Erschienen ${inf[1]}` : "");
-  o.classList.toggle("hidden",!o.textContent);
-  const tg=tagsOf(a,s,t); const tr=document.getElementById("infoTags"); tr.innerHTML=tagPills(tg); tr.classList.toggle("hidden",!tg.length);
-  const st=document.getElementById("infoStatus");
-  st.className="status "+(has?"own":"p"+p);
-  st.textContent = has ? "Steht im Regal" : `Fehlt noch, Priorität: ${PRIO[p]}`;
+  $("infoSer").textContent=s.singles?(a.split?a.author:"Einzelband"):typeof n==="number"?`${s.name}, Band ${n} von ${bands}`:`${s.name}${n==="+"?", Ergänzungsband":n?", Vorgeschichte":""}`;
+  $("infoTitle").textContent=title; $("infoBy").textContent=author;
+  const desc=inf[2]||D.reihenInfo[s.name]||""; $("infoDesc").textContent=desc; $("infoDesc").classList.toggle("hidden",!desc);
+  const o=$("infoOrig"); o.textContent=inf[0]?`Originaltitel: ${inf[0]}${inf[1]?`, ${inf[1]}`:""}`:(inf[1]?`Erschienen ${inf[1]}`:""); o.classList.toggle("hidden",!o.textContent);
+  const tg=tagsOf(a,s,t); $("infoTags").innerHTML=tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
+  $("infoStatus").className="status "+(has?"own":"p"+p); $("infoStatus").textContent=has?"Steht im Regal":`Fehlt noch, Priorität: ${PRIO[p]}`;
+  $("infoEdit").innerHTML=(has?"":`<button type="button" class="rb" data-e="own">Jetzt im Regal</button>`)+`<button type="button" class="rb ghost" data-e="edit">Buch bearbeiten</button>`;
+  renderRate(k); dlg.showModal();
+}
+/* Ideen: Vorschläge ohne Platz im Regal, je Autor gespeichert als [Titel, Warum, Priorität] */
+let curIdea=null, pendingIdea=null;
+const ideaOf=(X,{aid,t})=>{ const a=allAuthors(X).find(x=>x.id===aid); return a && (a.ideas||[]).find(y=>y[0]===t) ? {a,x:a.ideas.find(y=>y[0]===t)} : null; };
+function openIdea(aid,t){
+  const I=ideaOf(D,{aid,t}); if(!I) return; const {a,x}=I, [au,ti]=t.includes(": ")?cut(t):[a.author,t];
+  curIdea={aid,t}; curK=null;
+  $("infoSer").textContent=a.series.length?`Idee, passt zu ${a.author}`:`Idee · ${a.author}`;
+  $("infoTitle").textContent=ti; $("infoBy").textContent=au; $("infoDesc").textContent=x[1]; $("infoDesc").classList.toggle("hidden",!x[1]); $("infoOrig").classList.add("hidden");
+  const tg=tagsOf(a,null,t); $("infoTags").innerHTML=tg.map(y=>`<span class="tgp">${esc(y)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
+  $("infoStatus").className="status p"+x[2]; $("infoStatus").textContent=`Idee, Priorität: ${PRIO[x[2]]}`; $("infoRate").innerHTML="";
+  $("infoEdit").innerHTML=`<button type="button" class="rb" data-e="ibuy">Gekauft, ins Regal</button><button type="button" class="rb ghost" data-e="iedit">Idee bearbeiten</button>`;
   dlg.showModal();
 }
+function editIdea(X,{aid,t},neu){
+  const I=ideaOf(X,{aid,t}); if(!I) return; const i=I.a.ideas.indexOf(I.x), tags=X.tags.buch[t];
+  if(neu) I.a.ideas[i]=neu; else I.a.ideas.splice(i,1);
+  if(tags && (!neu || neu[0]!==t)){ if(neu) X.tags.buch[neu[0]]=tags; if(!locate(X,{alt:t})) delete X.tags.buch[t]; }
+}
+function saveIdea(id,neu,msg){ const fn=X=>editIdea(X,id,neu); fn(D); queue(F_BOOKS,fn,msg); renderAll(); }
+function ideaForm(){
+  const {x}=ideaOf(D,curIdea);
+  $("infoEdit").innerHTML=`<label class="fld">Titel (bei fremden Autoren „Autor: Titel“)<input id="iT" value="${esc(x[0])}"></label><label class="fld">Warum es passt<input id="iW" value="${esc(x[1])}"></label><label class="fld">Priorität<select id="iP">${[1,2,3,4].map(p=>`<option value="${p}"${p===x[2]?" selected":""}>${PRIO[p]}</option>`).join("")}</select></label><p class="err" id="iErr"></p><button type="button" class="rb" data-e="isave">Speichern</button><button type="button" class="rb ghost" data-e="icancel">Abbrechen</button><button type="button" class="rb danger" data-e="idel">Löschen</button>`;
+}
+$("infoEdit").addEventListener("click",e=>{
+  const x=e.target.closest("[data-e]"); if(!x) return; const m=x.dataset.e;
+  if(m[0]==="i"){
+    const id=curIdea;
+    if(m==="iedit") return ideaForm();
+    if(m==="icancel") return openIdea(id.aid,id.t);
+    if(m==="isave"){ const t=$("iT").value.trim(); if(!t){ $("iErr").textContent="Titel fehlt."; return; } dlg.close(); return saveIdea(id,[t,$("iW").value.trim(),+$("iP").value],`Idee geändert: ${t}`); }
+    if(m==="idel"){ if(x.dataset.sure!=="1"){ x.dataset.sure="1"; x.textContent="Wirklich löschen?"; return; } dlg.close(); return saveIdea(id,null,`Idee gelöscht: ${id.t}`); }
+    if(m==="ibuy"){ const {a}=ideaOf(D,id), [au,ti]=id.t.includes(": ")?cut(id.t):[a.author,id.t]; dlg.close();
+      openBookForm(null,a.split?{titel:ti,autor:id.t.includes(": ")?au:"",bereich:a.id}:{titel:ti,autor:au}); pendingIdea=id; return; }
+  }
+  const key=REG[curK].b[0];
+  if(x.dataset.e==="own"){ dlg.close(); saveBooks([{alt:key,imRegal:true}],`Im Regal: ${key}`); }
+  else { dlg.close(); openBookForm(curK); }
+});
+
+/* ---------- Bewertungen ---------- */
+const aw=v=>v<40?"schwach":v<60?"durchschnittlich":v<78?"gut":v<92?"sehr gut":"herausragend";
+const LEGEND="Orientierung: 20 schwach · 50 durchschnittlich · 70 gut · 85 sehr gut · 95+ herausragend. Ein durchschnittliches Buch bekommt also 50, nicht 70.";
+function chkDate(y,mo,d){ const p=n=>String(n).padStart(2,"0"); if(mo&&(+mo<1||+mo>12)) return null; if(d && new Date(+y,+mo-1,+d).getMonth()!==+mo-1) return null; return y+(mo?"-"+p(mo):"")+(d?"-"+p(d):""); }
+function parseDate(v){ v=(v||"").trim(); if(!v) return ""; let m;
+  if(m=v.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/)) return chkDate(m[1],m[2],m[3]);
+  if(m=v.match(/^(?:(\d{1,2})\.)?(\d{1,2})\.(\d{4})$/)) return chkDate(m[3],m[2],m[1]);
+  return null; }
+const byDate=(x,y)=>(x.g||x.d)>(y.g||y.d)?1:-1;
+function setRate(t,v){ const fn=R=>{ if(v) R[t]=v; else delete R[t]; }; fn(RATE); renderAll(); if(dlg.open) renderRate(curK); queue(F_RATE,fn,`Bewertung: ${t}`); }
+function renderRate(k){
+  curK=k; const {a,s,b}=REG[k], t=b[0], tg=tagsOf(a,s,t), rs=runs(t), v=avg(t,tg), n=rs.filter(x=>x.s).length, box=$("infoRate");
+  if(!b[2] && !rs.length){ box.innerHTML=""; return; }
+  if(!rs.length){ box.innerHTML=EDIT()?`<button type="button" class="rb" data-r="read">Als gelesen markieren</button><button type="button" class="rb ghost" data-r="form">Bewerten</button>`:""; return; }
+  const gs=genreScores(t,tg);
+  box.innerHTML=(v!=null?`<p class="rsum"><b>${v}</b> von 100${n>1?` (Ø aus ${n} Durchgängen)`:""}</p>`:`<p class="rsum">Gelesen ✓</p>`)
+    +(gs.length?`<p class="gs">${gs.map(([g,x])=>`<span><b>${x}</b>/100 ${esc(g)}</span>`).join("")}</p>`:"")
+    +`<ul class="rl">${rs.map((x,i)=>`<li title="${x.s?CATS.map(([c,m])=>m+" "+x.s[c]).join(", "):""}"><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}${x.s?` · bewertet ${fmtDate(x.d)}`:""}</span><b>${x.s?score(x,tg):"ohne Wertung"}</b>${EDIT()?`<button type="button" class="lnk" data-r="${x.s?"edit":"redate"}" data-i="${i}" aria-label="Durchgang bearbeiten">✎</button><button type="button" class="lnk" data-r="del" data-i="${i}" aria-label="Durchgang löschen">×</button>`:""}</li>`).join("")}</ul>`
+    +(EDIT()?`<button type="button" class="rb" data-r="form">${rs.some(x=>!x.s)?"Bewerten":"Erneut gelesen: bewerten"}</button>`:"");
+}
+const dateField=v=>`<label class="fld">Gelesen am (optional, z. B. 17.05.2024, 05.2024 oder 2024; leer lassen, wenn unbekannt)<input type="text" id="gd" inputmode="numeric" placeholder="unbekannt" value="${v?fmtDate(v):""}"></label>`;
+function readForm(i){ const t=REG[curK].b[0]; $("infoRate").innerHTML=dateField(i!=null?runs(t)[i].g:"")+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
+function rateForm(ei){
+  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=ei!=null?runs(t)[ei]:null, u=o?null:runs(t).find(x=>!x.s), pre=(o&&o.s)||{};
+  box.innerHTML=`<form id="rf">${dateField(o?o.g:u?u.g:today())}<p class="rlegend">${LEGEND}</p>${CATS.map(([c,n])=>`<label class="rr"><span>${n}<em class="anc">${pre[c]!=null?aw(pre[c]):""}</em></span><input type="number" class="num" min="0" max="100" step="1" inputmode="numeric" placeholder="–" value="${pre[c]??""}" aria-label="${n}"><input type="range" min="0" max="100" step="1" name="${c}" value="${pre[c]??50}" data-set="${pre[c]!=null?1:0}" aria-label="${n} per Regler"></label>`).join("")}<p class="rsum" id="rtot"></p><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
+  const f=$("rf"), rg=()=>[...f.querySelectorAll("[type=range]")], gdv=()=>parseDate($("gd").value);
+  const vals=()=>{ const q={}; rg().forEach(i=>q[i.name]=+i.value); return q; };
+  const upd=()=>{ const ok=rg().every(i=>i.dataset.set==="1"), g=gdv(); f.querySelector("[type=submit]").disabled=!(ok&&g!==null);
+    $("rtot").innerHTML=g===null?"Datum nicht erkannt.":ok?`Gesamt: <b>${score({s:vals()},tg)}</b>`+(tg.length?" · "+tg.map(x=>`${esc(x)} <b>${Math.round(gScore({s:vals()},x))}</b>`).join(" · "):""):"Alle Kategorien bewerten, dann gibt es den Gesamtscore."; };
+  f.addEventListener("input",e=>{ const row=e.target.closest(".rr");
+    if(row){ const r=row.querySelector("[type=range]"), nn=row.querySelector("[type=number]");
+      if(e.target===nn){ if(nn.value===""){ r.dataset.set="0"; } else { r.value=Math.max(0,Math.min(100,Math.round(+nn.value))); if(+nn.value!==+r.value) nn.value=r.value; r.dataset.set="1"; } }
+      else { nn.value=r.value; r.dataset.set="1"; }
+      row.querySelector(".anc").textContent=r.dataset.set==="1"?aw(+r.value):""; }
+    upd(); });
+  f.addEventListener("submit",e=>{ e.preventDefault(); const rs=runs(t).slice(), g=gdv(); let run;
+    if(o){ run={s:vals(),d:o.s?o.d:today()}; if(g) run.g=g; rs[ei]=run; }
+    else { run={s:vals(),d:today()}; if(g) run.g=g; const i=rs.findIndex(x=>!x.s); if(i>=0) rs[i]=run; else rs.push(run); }
+    setRate(t,{r:rs.sort(byDate)}); });
+  upd();
+}
+$("infoRate").addEventListener("click",e=>{
+  const x=e.target.closest("[data-r]"); if(!x) return; const t=REG[curK].b[0], m=x.dataset.r, i=x.dataset.i!==undefined?+x.dataset.i:null;
+  if(m==="form") return rateForm(); if(m==="edit") return rateForm(i); if(m==="read") return readForm(); if(m==="redate") return readForm(i); if(m==="cancel") return renderRate(curK);
+  if(m==="readsave"){ const g=parseDate($("gd").value); if(g===null){ $("gerr").textContent="Datum nicht erkannt. Bitte TT.MM.JJJJ, MM.JJJJ oder JJJJ eingeben."; return; }
+    if(i!=null){ const rs=runs(t).map(r=>({...r})); if(g) rs[i].g=g; else delete rs[i].g; setRate(t,{r:rs.sort(byDate)}); }
+    else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[run]}); } }
+  else if(m==="del"){ const rs=runs(t).filter((_,j)=>j!==i); setRate(t,rs.length?{r:rs}:null); }
+});
+/* Alte Bewertungen aus dem Browser (frühere Version) zusammenführen: Vereinigung der Durchgänge */
+function mergeInto(R,j){ const key=x=>JSON.stringify([x.d,x.g,x.s]); Object.entries(j).forEach(([t,e])=>{ const m=[...((R[t]&&R[t].r)||[])]; (e.r||[]).forEach(x=>{ if(!m.some(y=>key(y)===key(x))) m.push(x); }); if(m.length) R[t]={r:m.sort(byDate)}; }); }
+
+/* ---------- Bücher ändern ---------- */
+/* Ein Buch als Datensatz: {titel, autor, bereich, reihe, band, imRegal, prio, kategorien, original, jahr, inhalt}.
+   applyBook sucht das Buch (alt = gespeicherter Titel, sonst titel/autor). Gefunden: angegebene Felder ändern. Sonst neu anlegen. loeschen:true entfernt es. */
+const FIELDS=["titel","autor","bereich","reihe","band","imRegal","prio","kategorien","original","jahr","inhalt","alt","loeschen"];
+const allAuthors=X=>X.gruppen.flatMap(g=>g.authors);
+const splitAuthors=X=>allAuthors(X).filter(a=>a.split);
+function locate(X,f){
+  for(const g of X.gruppen) for(const a of g.authors) for(const s of a.series) for(let i=0;i<s.books.length;i++){
+    const k=s.books[i][0];
+    if(f.alt!=null ? k===f.alt : (k===f.titel || (f.autor && k===`${f.autor}: ${f.titel}`) || (a.split && k.includes(": ") && cut(k)[1]===f.titel && (!f.autor || cut(k)[0]===f.autor)))) return {g,a,s,i,b:s.books[i]};
+  }
+  return null;
+}
+function recordOf(X,{a,s,b}){
+  const [au,ti]=splitTitle(a,b[0]), inf=X.buchInfo[b[0]]||[];
+  return {titel:ti, autor:a.split?(b[0].includes(": ")?au:""):a.author, bereich:a.split?a.id:"", reihe:s.singles?"":s.name, band:b[1]??"", imRegal:!!b[2], prio:pr(b,s),
+    kategorien:X.tags.buch[b[0]], original:inf[0]||"", jahr:inf[1]||"", inhalt:inf[2]||""};
+}
+function checkBook(X,f){
+  if(!f || typeof f!=="object" || Array.isArray(f)) return "Eintrag ist kein Objekt.";
+  const bad=Object.keys(f).filter(k=>!FIELDS.includes(k)); if(bad.length) return `Unbekanntes Feld: ${bad.join(", ")}. Erlaubt: ${FIELDS.join(", ")}.`;
+  for(const k of ["titel","autor","bereich","reihe","original","inhalt","alt"]) if(f[k]!=null && typeof f[k]!=="string") return `„${k}“ muss Text sein.`;
+  if(!String(f.alt??f.titel??"").trim()) return "Titel fehlt.";
+  if(f.prio!=null && f.prio!=="" && ![1,2,3,4].includes(+f.prio)) return "Priorität muss 1 bis 4 sein.";
+  if(f.kategorien!=null && (!Array.isArray(f.kategorien) || f.kategorien.some(x=>!TAGS.includes(x)))) return `Unbekannte Kategorie. Erlaubt: ${TAGS.join(", ")}.`;
+  if(f.bereich && !splitAuthors(X).some(a=>a.id===f.bereich)) return `Unbekannter Bereich. Erlaubt: ${splitAuthors(X).map(a=>a.id).join(", ")}.`;
+  if(f.jahr!=null && f.jahr!=="" && !/^-?\d{1,4}$/.test(String(f.jahr))) return "Jahr muss eine Zahl sein.";
+  const L=locate(X,f);
+  if((f.loeschen || f.alt!=null) && !L) return "Buch nicht gefunden.";
+  if(!L && !String(f.autor||"").trim() && !f.bereich) return "Neues Buch braucht einen Autor oder einen Bereich.";
+  return null;
+}
+function prune(X,L){
+  if(!L.s.books.length) L.a.series.splice(L.a.series.indexOf(L.s),1);
+  if(!L.a.series.length && !(L.a.ideas||[]).length && !L.a.split) L.g.authors.splice(L.g.authors.indexOf(L.a),1);
+}
+function applyBook(X,f){
+  const L=locate(X,f), oldKey=L?L.b[0]:null;
+  const r={...(L?recordOf(X,L):{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!==undefined))};
+  ["titel","autor","reihe","original","inhalt"].forEach(k=>r[k]=String(r[k]??"").trim());
+  if(L) L.s.books.splice(L.i,1);
+  if(oldKey){ delete X.buchInfo[oldKey]; delete X.tags.buch[oldKey]; }
+  if(r.loeschen){ prune(X,L); return {oldKey,key:null}; }
+  const prio=r.prio?+r.prio:null; let a,s,key,band=null;
+  const byName=allAuthors(X).find(x=>!x.split && x.author===r.autor);
+  if(r.bereich || (!byName && !r.reihe)){
+    a=splitAuthors(X).find(x=>x.id===(r.bereich||"sonstiges")); s=a.series[0];
+    key=r.autor && r.autor!==a.author ? `${r.autor}: ${r.titel}` : r.titel;
+  } else {
+    a=byName;
+    if(!a){ const g=X.gruppen.find(g=>g.group==="Weitere Autoren und Reihen") || X.gruppen.find(g=>!g.sect); let id=slug(r.autor)||"autor"; while(allAuthors(X).some(x=>x.id===id)) id+="-2";
+      a={id,author:r.autor,genre:"",hue:[...r.autor].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7),series:[]}; g.authors.push(a);
+      if(r.kategorien && r.kategorien.length) X.tags.autor[id]=r.kategorien; }
+    const sn=r.reihe||"Einzelbände";
+    s=a.series.find(x=>x.name===sn); if(!s){ s={name:sn,prio:prio||2,books:[]}; if(!r.reihe) s.singles=true; a.series.push(s); }
+    key=r.titel; if(!s.singles){ const v=String(r.band??"").trim(); band=v===""?null:/^\d+$/.test(v)?+v:v; }
+  }
+  const book=[key,band,r.imRegal?1:0]; if(prio && prio!==s.prio) book.push(prio);
+  if(L && L.s===s) s.books.splice(L.i,0,book);
+  else { const j=typeof band==="number"?s.books.findIndex(x=>typeof x[1]==="number"&&x[1]>band):-1; j<0?s.books.push(book):s.books.splice(j,0,book); if(L) prune(X,L); }
+  if(r.kategorien){ const inh=tagsOfIn(X,a,s); if(r.kategorien.length && r.kategorien.join("|")!==inh.join("|")) X.tags.buch[key]=r.kategorien; }
+  const yr=r.jahr!==""&&r.jahr!=null?+r.jahr:null;
+  if(r.original||yr||r.inhalt) X.buchInfo[key]=r.inhalt?[r.original||null,yr,r.inhalt]:[r.original||null,yr];
+  return {oldKey,key};
+}
+function tagsOfIn(X,a,s){ return X.tags.reihe[s.name] || X.tags.autor[a.id] || []; }
+/* Lokal sofort anwenden, dann ins Repo schreiben. Umbenannte Titel nehmen ihre Bewertungen mit. */
+function saveBooks(list,msg,extra){
+  const fn=X=>{ list.forEach(f=>applyBook(X,f)); extra&&extra(X); }; extra&&extra(D);
+  const ren=[]; list.forEach(f=>{ const r=applyBook(D,f); if(r.oldKey && r.key && r.oldKey!==r.key && RATE[r.oldKey]) ren.push([r.oldKey,r.key]); });
+  queue(F_BOOKS,fn,msg);
+  if(ren.length){ const rf=R=>ren.forEach(([o,n])=>{ if(R[o] && !R[n]){ R[n]=R[o]; delete R[o]; } }); rf(RATE); queue(F_RATE,rf,"Bewertungen umbenannt"); }
+  renderAll();
+}
+
+/* ---------- Formular ---------- */
+const bd=$("bookDlg"), bf=$("bookForm"), fe=bf.elements; let editKey=null;
+function syncForm(){
+  const roman=!fe.bereich.value; bf.querySelector(".onlyRoman").classList.toggle("hidden",!roman);
+  $("prioFld").classList.toggle("hidden",fe.own.value==="1");
+}
+/* Vorschläge aus den vorhandenen Daten: Autoren (auch aus „Autor: Titel“) und Reihen des gewählten Autors */
+const authorNames=()=>[...new Set(allAuthors(D).flatMap(a=>a.split?a.series.flatMap(s=>s.books.filter(b=>b[0].includes(": ")).map(b=>cut(b[0])[0])):a.series.length?[a.author]:[]))].sort((x,y)=>x.localeCompare(y,"de"));
+const seriesNames=()=>{ const a=allAuthors(D).find(x=>!x.split && x.author===fe.autor.value.trim()); return (a?[a]:allAuthors(D).filter(x=>!x.split)).flatMap(x=>x.series.filter(s=>!s.singles).map(s=>s.name)); };
+/* Vervollständigung: passende vorhandene Einträge (Anfang zuerst), Pfeiltasten + Enter oder Klick. Freier Text bleibt erlaubt. */
+function suggest(inp,box,src,neuTxt,pick){
+  let act=-1;
+  const opts=()=>[...box.querySelectorAll("[data-v]")];
+  const close=()=>{ box.classList.add("hidden"); inp.setAttribute("aria-expanded","false"); act=-1; };
+  const mark=()=>opts().forEach((o,i)=>{ o.setAttribute("aria-selected",i===act); if(i===act) o.scrollIntoView({block:"nearest"}); });
+  const show=()=>{ const raw=inp.value.trim(), v=norm(raw), all=src();
+    const l=all.filter(x=>norm(x).includes(v) && x!==raw).sort((x,y)=>norm(y).startsWith(v)-norm(x).startsWith(v)).slice(0,30);
+    const neu=raw && !all.includes(raw) ? `<span class="acnew" data-new>„${esc(raw)}“ ${neuTxt}</span>` : "";
+    box.innerHTML=l.map(x=>`<span role="option" data-v="${esc(x)}">${esc(x)}</span>`).join("")+(l.length?neu:""); act=-1;
+    const open=!!l.length && document.activeElement===inp; box.classList.toggle("hidden",!open); inp.setAttribute("aria-expanded",open); };
+  const take=v=>{ inp.value=v; close(); pick&&pick(v); syncForm(); };
+  inp.addEventListener("focus",show); inp.addEventListener("input",show);
+  inp.addEventListener("blur",()=>setTimeout(close,150));
+  inp.addEventListener("keydown",e=>{ if(box.classList.contains("hidden")) return; const n=opts().length;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); act=(act+(e.key==="ArrowDown"?1:-1)+n)%n; mark(); }
+    else if(e.key==="Enter" && act>=0){ e.preventDefault(); take(opts()[act].dataset.v); }
+    else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } });
+  box.addEventListener("mousedown",e=>e.preventDefault());
+  box.addEventListener("click",e=>{ const o=e.target.closest("[data-v]"); if(o) take(o.dataset.v); else close(); });
+}
+/* Autor, der nur bei „Weitere Bücher“ oder einem Sachbuch-Thema vorkommt: dorthin einsortieren */
+suggest(fe.autor,$("sgAutor"),authorNames,"als neuen Autor verwenden",n=>{ if(allAuthors(D).some(a=>!a.split && a.author===n)) return; const a=splitAuthors(D).find(a=>a.series.some(s=>s.books.some(b=>b[0].startsWith(n+": ")))); if(a) fe.bereich.value=a.id; });
+suggest(fe.reihe,$("sgReihe"),seriesNames,"als neue Reihe verwenden");
+function openBookForm(k,preset){
+  pendingIdea=null;
+  bf.reset(); $("bfErr").textContent=""; $("impPrev").innerHTML=""; $("impGo").classList.add("hidden");
+  fe.bereich.innerHTML=`<option value="">Roman beim Autor (eigene Reihe oder Einzelband)</option>`+splitAuthors(D).map(a=>`<option value="${esc(a.id)}">${esc(a.author)}</option>`).join("");
+  const r=k!=null?recordOf(D,REG[k]):{imRegal:true,prio:3,...preset};
+  editKey=k!=null?REG[k].b[0]:null;
+  ["titel","autor","bereich","reihe","band","original","jahr","inhalt"].forEach(n=>fe[n].value=r[n]??"");
+  fe.own.value=r.imRegal?"1":"0"; fe.prio.value=r.prio||3;
+  const cur=k!=null?tagsOf(REG[k].a,REG[k].s,editKey):[];
+  $("bfTags").innerHTML=TAGS.map(t=>`<label><input type="checkbox" value="${esc(t)}"${cur.includes(t)?" checked":""}> ${esc(t)}</label>`).join("");
+  $("bfTitle").textContent=k!=null?"Buch bearbeiten":"Buch hinzufügen";
+  $("bfDel").classList.toggle("hidden",k==null); $("impBox").classList.toggle("hidden",k!=null);
+  syncForm(); bd.showModal();
+}
+bf.addEventListener("input",syncForm); bf.addEventListener("change",syncForm);
+bf.addEventListener("submit",e=>{
+  e.preventDefault();
+  const tags=[...$("bfTags").querySelectorAll(":checked")].map(c=>c.value);
+  const f={titel:fe.titel.value,autor:fe.autor.value,bereich:fe.bereich.value,reihe:fe.bereich.value?"":fe.reihe.value,band:fe.band.value,imRegal:fe.own.value==="1",prio:fe.own.value==="1"?undefined:+fe.prio.value,
+    kategorien:tags.length?tags:(editKey?[]:undefined),original:fe.original.value,jahr:fe.jahr.value,inhalt:fe.inhalt.value};
+  if(editKey) f.alt=editKey;
+  const err=checkBook(D,f) || (!editKey && locate(D,f) ? "Dieses Buch gibt es schon. Öffne es und wähle „Buch bearbeiten“." : null);
+  if(err){ $("bfErr").textContent=err; return; }
+  const idea=pendingIdea; bd.close(); saveBooks([f],`${editKey?"Buch geändert":"Neues Buch"}: ${f.titel.trim()}`,idea&&(X=>editIdea(X,idea,null)));
+});
+$("bfDel").addEventListener("click",()=>{
+  if($("bfDel").dataset.sure!=="1"){ $("bfDel").dataset.sure="1"; $("bfDel").textContent="Wirklich löschen?"; return; }
+  delete $("bfDel").dataset.sure; $("bfDel").textContent="Löschen";
+  bd.close(); saveBooks([{alt:editKey,loeschen:true}],`Buch gelöscht: ${editKey}`);
+});
+$("addBtn").addEventListener("click",()=>openBookForm(null));
+/* Import: Liste von Datensätzen, z. B. von Claude erzeugt. Erst prüfen, dann übernehmen. */
+let impList=null;
+$("impCheck").addEventListener("click",()=>{
+  impList=null; $("impGo").classList.add("hidden");
+  let j; try{ j=JSON.parse($("impTxt").value.replace(/^\s*```(json)?|```\s*$/g,"")); }catch(e){ $("impPrev").innerHTML=`<li class="bad">Kein gültiges JSON: ${esc(e.message)}</li>`; return; }
+  const list=Array.isArray(j)?j:[j], X=JSON.parse(JSON.stringify(D)); let ok=true;
+  $("impPrev").innerHTML=list.map(f=>{ const err=checkBook(X,f); if(err){ ok=false; return `<li class="bad">${esc(f&&(f.titel||f.alt)||"?")}: ${esc(err)}</li>`; }
+    const L=locate(X,f); applyBook(X,f); return `<li>${f.loeschen?"Löschen":L?"Ändern":"Neu"}: ${esc(f.titel||f.alt)}${f.autor?` (${esc(f.autor)}${f.reihe?`, ${esc(f.reihe)}`:""})`:""}</li>`; }).join("");
+  if(ok && list.length){ impList=list; $("impGo").classList.remove("hidden"); $("impGo").textContent=`${list.length} übernehmen`; }
+});
+$("impGo").addEventListener("click",()=>{ if(!impList) return; bd.close(); saveBooks(impList,`Import: ${impList.length} ${impList.length===1?"Buch":"Bücher"}`); impList=null; $("impTxt").value=""; });
+
+/* ---------- GitHub ---------- */
+const b64=s=>{ let x=""; for(const c of new TextEncoder().encode(s)) x+=String.fromCharCode(c); return btoa(x); };
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+/* Vorschau auf localhost: jeder Token geht, Änderungen bleiben nur bis zum Neuladen im Speicher, nichts geht an GitHub */
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), MEM={};
+async function gh(file,o={}){
+  if(LOCAL){ if(o.method){ MEM[file]=unb64(JSON.parse(o.body).content); return new Response("{}",{status:200}); }
+    const txt=MEM[file] ?? await (await fetch(file+"?v="+Date.now())).text(); return new Response(JSON.stringify({content:b64(txt),sha:"x"}),{status:200}); }
+  return fetch(API+file,{cache:"no-store",...o,headers:{Authorization:`Bearer ${TOKEN}`,Accept:"application/vnd.github+json"}});
+}
+const ghErr=st=>st===401?"Token ungültig oder abgelaufen":st===403?"Token darf nicht schreiben (Contents: Read and write?)":st===404?"Repo oder Datei nicht gefunden (Token für dieses Repo freigegeben?)":`GitHub-Fehler ${st}`;
+async function ghGet(file){
+  const r=await gh(file);
+  if(r.status===404 && file===F_RATE) return {data:{},sha:undefined};
+  if(!r.ok) throw new Error(ghErr(r.status));
+  const j=await r.json(); return {data:JSON.parse(unb64(j.content)),sha:j.sha};
+}
+/* Immer frisch holen, ändern, zurückschreiben. Hat sich die Datei dazwischen geändert (409), nochmal. */
+async function commit({file,fn,msg}){
+  for(let n=0;n<3;n++){
+    const cur=await ghGet(file); fn(cur.data); if(file===F_BOOKS) cur.data.stand=today();
+    const r=await gh(file,{method:"PUT",body:JSON.stringify({message:msg,content:b64(fmt(cur.data)+"\n"),sha:cur.sha})});
+    if(r.ok) return cur.data;
+    if(r.status!==409) throw new Error(ghErr(r.status));
+  }
+  throw new Error("Datei wurde gleichzeitig woanders geändert");
+}
+const Q=[]; let busy=false;
+function queue(file,fn,msg,done){ Q.push({file,fn,msg,done}); run(); }
+async function run(){
+  if(busy) return; busy=true;
+  while(Q.length){
+    toast("Speichere …");
+    try{ const job=Q[0], data=await commit(job); if(job.file===F_BOOKS) D=data; else RATE=data; Q.shift(); job.done&&job.done(); }
+    catch(e){ busy=false; toast(`Nicht gespeichert: ${e.message==="Failed to fetch"?"keine Verbindung":e.message}`,true); return; }
+  }
+  busy=false; const open=dlg.open; renderAll(); if(open) renderRate(curK); toast(LOCAL?"Gespeichert ✓ (nur Vorschau)":"Gespeichert ✓"); setTimeout(()=>{ if(!Q.length&&!busy) $("toast").classList.add("hidden"); },2500);
+}
+function toast(t,bad){ $("toastTxt").textContent=t; $("toast").classList.toggle("bad",!!bad); $("toastRetry").classList.toggle("hidden",!bad); $("toast").classList.remove("hidden"); }
+$("toastRetry").addEventListener("click",run);
+window.addEventListener("beforeunload",e=>{ if(Q.length){ e.preventDefault(); e.returnValue=""; } });
+
+/* ---------- Anmelden ---------- */
+const ld=$("login");
+$("loginBtn").addEventListener("click",()=>{
+  if(EDIT()){ try{ localStorage.removeItem(TK); }catch(e){} location.reload(); return; }
+  $("tokErr").textContent=""; $("tokIn").value=""; ld.showModal();
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault(); TOKEN=$("tokIn").value.trim(); $("tokErr").textContent="Prüfe …";
+  try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; try{ localStorage.setItem(TK,TOKEN); }catch(e){} ld.close(); renderAll(); checkMigration(); }
+  catch(err){ TOKEN=""; $("tokErr").textContent=err.message; }
+});
+function checkMigration(){
+  let old={}; try{ old=JSON.parse(localStorage.getItem(LSK)||"{}"); }catch(e){}
+  const n=Object.keys(old).length; $("migRow").classList.toggle("hidden",!n || !EDIT()); if(!n) return;
+  $("migBtn").textContent=`In diesem Browser liegen noch ${n} alte Bewertungen. Ins Repo übernehmen`;
+  $("migBtn").onclick=()=>{ const fn=R=>mergeInto(R,old); fn(RATE); renderAll(); $("migRow").classList.add("hidden"); queue(F_RATE,fn,"Alte Bewertungen übernommen",()=>{ try{ localStorage.removeItem(LSK); }catch(e){} }); };
+}
+
+/* ---------- Klicks ---------- */
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-close]"); if(c){ c.closest("dialog").close(); return; }
+  const g=e.target.closest("[data-guide]"); if(g){ openGuide(g.dataset.guide); return; }
+  const ad=e.target.closest("[data-add]"); if(ad){ const a=allAuthors(D).find(x=>x.id===ad.dataset.add), s=a.series.find(x=>x.name===ad.dataset.series);
+    const nb=s.books.reduce((m,b)=>typeof b[1]==="number"?Math.max(m,b[1]):m,0);
+    openBookForm(null,a.split?{bereich:a.id}:{autor:a.author,reihe:s.singles?"":s.name,band:s.singles?"":nb+1}); return; }
+  const id=e.target.closest("[data-idea]"); if(id){ openIdea(id.dataset.idea,id.dataset.title); return; }
+  const t=e.target.closest("[data-k]"); if(t) openInfo(+t.dataset.k);
+});
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); }));
+
 const GUIDES = {
   sherlock: { title:"Sherlock Holmes: Was ist Original?", html:`
     <p>Das Original, der sogenannte Kanon, umfasst alles, was Arthur Conan Doyle selbst geschrieben hat: <b>4 Romane und 5 Erzählbände</b> mit zusammen 56 Kurzgeschichten.</p>
@@ -933,102 +868,21 @@ const GUIDES = {
     <h4>Tipp zum Verschenken</h4>
     <p>Am einfachsten ist eine Ausgabe der Romane, die die drei fehlenden Romane enthält, oder eine Gesamtausgabe der Erzählungen für Band 8 und 9.</p>`}
 };
-const gdlg=document.getElementById("guide");
-function openGuide(id){
-  const g=GUIDES[id]; if(!g) return;
-  document.getElementById("guideTitle").textContent=g.title;
-  document.getElementById("guideBody").innerHTML=g.html;
-  gdlg.showModal();
-}
-document.getElementById("guideClose").addEventListener("click",()=>gdlg.close());
-gdlg.addEventListener("click",e=>{ if(e.target===gdlg) gdlg.close(); });
+function openGuide(id){ const g=GUIDES[id]; if(!g) return; $("guideTitle").textContent=g.title; $("guideBody").innerHTML=g.html; $("guide").showModal(); }
 
-/* Aus der Trefferliste zum Regal springen */
-let lastSearch=null;
-const backBtn=document.getElementById("backBtn");
-function gotoShelf(k){
-  lastSearch={q:state.q, prio:state.prio, only:state.only, tags:[...state.tags]};
-  resetAll();
-  view=REG[k].sec; showView();
-  const el=document.querySelector(`button.spine[data-k="${k}"]`);
-  if(el){
-    el.scrollIntoView({block:"center", inline:"center"});
-    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
-    setTimeout(()=>el.classList.remove("flash"),4000);
+/* ---------- Start ---------- */
+async function load(){
+  if(TOKEN){
+    try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; renderAll(); route(); checkMigration(); return; }
+    catch(e){ toast(`Anmeldung: ${e.message}. Nur Ansicht.`,true); $("toastRetry").classList.add("hidden"); TOKEN=""; }
   }
-  backBtn.classList.remove("hidden");
+  try{
+    const v="?v="+Date.now();
+    const [b,r]=await Promise.all([fetch(F_BOOKS+v).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }), fetch(F_RATE+v).then(x=>x.ok?x.json():{}).catch(()=>({}))]);
+    D=b; RATE=r; renderAll(); route();
+  }catch(e){ $("lead").textContent="Die Bücherliste konnte nicht geladen werden. Läuft die Seite über GitHub Pages oder einen Webserver?"; }
 }
-backBtn.addEventListener("click",()=>{
-  if(!lastSearch) return;
-  state.q=lastSearch.q; state.prio=lastSearch.prio; state.only=lastSearch.only; state.tags=new Set(lastSearch.tags); syncTagChips();
-  document.getElementById("q").value=lastSearch.q;
-  document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.prio===state.prio));
-  document.getElementById("onlyMissing").setAttribute("aria-pressed",state.only);
-  backBtn.classList.add("hidden"); lastSearch=null;
-  apply(); window.scrollTo({top:0});
-});
-document.getElementById("q").addEventListener("input",()=>backBtn.classList.add("hidden"));
-document.querySelectorAll(".tabs a").forEach(t=>t.addEventListener("click",()=>backBtn.classList.add("hidden")));
-
-document.addEventListener("click",e=>{
-  const tp=e.target.closest("[data-tagpill]"); if(tp){ if(dlg.open) dlg.close(); setTag(tp.dataset.tagpill); return; }
-  const go=e.target.closest("[data-goto]"); if(go){ gotoShelf(+go.dataset.goto); return; }
-  const g=e.target.closest("[data-guide]"); if(g){ openGuide(g.dataset.guide); return; }
-  const t=e.target.closest("[data-k]"); if(t) openInfo(+t.dataset.k);
-});
-document.getElementById("infoClose").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
-
-/* Navigation: drei Reiter, Suche zeigt immer alle Bereiche */
-const nav=document.getElementById("topnav"), ft=document.getElementById("filterToggle"), fp=document.getElementById("filters");
-const VIEWS=["ueberblick","unterhaltung","sachbuecher"];
-let view="ueberblick";
-function setPad(){ document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 12) + "px"; }
-function isActive(){ return !!(state.q || state.prio || state.only || state.tags.size); }
-function showView(){
-  const act=isActive();
-  document.querySelectorAll(".part").forEach(p=>{
-    const on = !act && p.id===view;
-    p.classList.toggle("on",on);
-  });
-  document.querySelectorAll(".tabs a").forEach(t=>t.classList.toggle("active", !act && t.dataset.sec===view));
-  setPad();
-}
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  if(VIEWS.includes(h)){ view=h; showView(); window.scrollTo({top:0}); return; }
-  const el=h && document.getElementById(h);
-  if(el){ const part=el.closest(".part"); if(part){ view=part.id; showView(); el.scrollIntoView(); } return; }
-  view="ueberblick"; showView();
-}
-window.addEventListener("hashchange",route);
-window.addEventListener("resize",setPad);
-document.querySelectorAll(".tabs a").forEach(t=>t.addEventListener("click",e=>{
-  if(isActive()){ resetAll(); }
-  if(location.hash===`#${t.dataset.sec}`){ e.preventDefault(); view=t.dataset.sec; showView(); window.scrollTo({top:0}); }
-}));
-ft.addEventListener("click",()=>{
-  const open = ft.getAttribute("aria-expanded")!=="true";
-  ft.setAttribute("aria-expanded",open); fp.classList.toggle("hidden",!open); setPad();
-});
-function resetAll(){
-  state.q=""; state.prio=0; state.only=false; state.tags.clear(); syncTagChips();
-  document.getElementById("q").value="";
-  document.querySelectorAll(".chip[data-prio]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.prio==="0"));
-  document.getElementById("onlyMissing").setAttribute("aria-pressed","false");
-  apply();
-}
-document.getElementById("resClear").addEventListener("click",resetAll);
-let wasActive=false;
-document.getElementById("q").addEventListener("input",()=>{
-  const act=isActive();
-  if(act && !wasActive){ const top=nav.getBoundingClientRect().top+window.scrollY; if(window.scrollY>top) window.scrollTo({top}); }
-  wasActive=act;
-});
-route();
-
-const om=document.getElementById("onlyMissing");
-om.addEventListener("click",()=>{state.only=!state.only; om.setAttribute("aria-pressed",state.only); apply();});
+load();
 </script>
 </body>
 </html>
