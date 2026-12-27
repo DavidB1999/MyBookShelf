@@ -44,6 +44,7 @@ body:not(.edit) .edit-only{display:none !important}
 .pill{font:inherit; font-size:.92rem; font-weight:500; cursor:pointer; padding:.38rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); white-space:nowrap; position:relative}
 .pill[aria-expanded="true"]{border-color:var(--ink)}
 #addBtn{margin-left:auto; border-color:var(--owned); color:var(--owned)}
+#upBtn{border-color:var(--p1); color:var(--p1)}
 .dot{position:absolute; top:2px; right:2px; width:9px; height:9px; border-radius:50%; background:var(--p1); border:2px solid var(--paper)}
 .searchrow{display:flex; gap:.5rem; margin-top:.55rem}
 .search{flex:1; min-width:0; font:inherit; padding:.55rem .8rem; border:1.5px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
@@ -105,7 +106,10 @@ details.wgroup>summary h3::after{content:" ▸"; color:var(--muted); font-size:1
 .pcount{font-size:.88rem; color:var(--muted); white-space:nowrap}
 .complete{margin:.9rem 0 0; font-size:.92rem; color:var(--muted)} .complete b{color:var(--owned)}
 @media (max-width:520px){ .prow{grid-template-columns:1fr auto} .prow .track{grid-column:1 / -1; order:3} }
-h3.group{font-size:1.15rem; font-weight:500; font-style:italic; color:var(--muted); margin:2.2rem 0 0; padding-bottom:.3rem; border-bottom:1px solid var(--line)}
+.case{position:relative; margin:3.2rem 0 0; padding:1.4rem 1.2rem 1.5rem; border:7px solid var(--shelf); border-radius:4px; background:color-mix(in srgb,var(--shelf) 8%,var(--paper)); box-shadow:inset 0 0 0 1px rgba(0,0,0,.22), inset 0 10px 16px -10px rgba(0,0,0,.4), 0 8px 16px -10px rgba(0,0,0,.55)}
+.case:first-child{margin-top:2rem}
+h3.group{position:absolute; top:-3.5px; left:50%; transform:translate(-50%,-50%); margin:0; padding:.3rem 1.2rem; background:var(--shelf); color:#F7EFE3; font-size:1.05rem; font-weight:700; letter-spacing:.05em; white-space:nowrap; border-radius:3px; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 5px rgba(0,0,0,.35)}
+.case>.author:first-of-type{margin-top:.8rem}
 .author{margin-top:2rem}
 .author h2{font-size:1.9rem; margin:0; line-height:1.1}
 .author .genre{margin:.2rem 0 0; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
@@ -129,7 +133,7 @@ h3.group{font-size:1.15rem; font-weight:500; font-style:italic; color:var(--mute
 .spine[class*=" m"] .t{font-style:italic}
 .spine[data-mk]::before{content:attr(data-mk); position:absolute; top:-7px; right:-6px; min-width:20px; height:20px; padding:0 4px; border-radius:10px; background:var(--ink); color:var(--surface); font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--surface); z-index:1}
 .spine.addsp{height:150px; background:transparent; border:2px dashed var(--line); color:var(--muted); box-shadow:none; justify-content:center; font-size:1.4rem}
-@media (max-width:480px){ .wrap{padding-top:1.75rem} .spine{width:34px} }
+@media (max-width:480px){ .wrap{padding-top:1.75rem} .spine{width:34px} .case{padding:1.2rem .6rem 1rem; border-width:5px} .case .series{padding:.8rem .7rem} }
 
 /* Dialoge */
 .lnk{background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
@@ -138,6 +142,9 @@ dialog{border:0; padding:0; width:calc(100% - 2rem); max-width:520px; border-rad
 dialog::backdrop{background:rgba(10,15,18,.5)}
 .sheet{padding:1.2rem 1.25rem 1.3rem; position:relative; max-height:85vh; overflow-y:auto}
 .sheet .ser{margin:0 2.5rem .2rem 0; font-size:.88rem; color:var(--muted)}
+.shelfjump{margin-left:.6rem; font-size:.85rem; font-weight:700; color:var(--owned)} .shelfjump::before{content:"→ "}
+.spine.flash{outline:3px solid var(--p1); outline-offset:3px; animation:hop .5s ease-in-out 3}
+@keyframes hop{50%{transform:translateY(-8px)}}
 .sheet h3{font-family:"Alegreya",Georgia,serif; font-size:1.55rem; line-height:1.15; margin:0 2.5rem .6rem 0}
 .sheet .by{margin:-.45rem 0 .8rem; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
 .sheet .desc,.sheet .orig{margin:0 0 .8rem} .sheet .orig{font-size:.92rem; color:var(--muted)}
@@ -155,16 +162,37 @@ dialog::backdrop{background:rgba(10,15,18,.5)}
 .rb.ghost{background:none; color:var(--ink); border-color:var(--line)}
 .rb.danger{background:none; color:var(--bad); border-color:var(--bad)}
 .rb:disabled{opacity:.4; cursor:default}
-.rsum{margin:0 0 .4rem; font-size:1.02rem} .rsum b{font-size:1.7rem}
+.rsum{margin:0 0 .1rem; font-size:1.02rem} .rsum b{font-size:1.7rem} .rsum .sep{margin:0 .6rem; color:var(--muted)}
+.bd{display:grid; grid-template-columns:auto 1fr auto; gap:.3rem .7rem; align-items:center; font-size:.88rem; margin:.6rem 0 .4rem}
+.bar{height:8px; background:var(--paper); border-radius:4px; overflow:hidden} .bar i{display:block; height:100%; background:var(--owned); border-radius:4px} .bar.like i{background:var(--p2)}
+.bv{white-space:nowrap; color:var(--muted)} .bv b{color:var(--ink)} .x2{font-style:normal; font-size:.75rem; color:var(--p1); font-weight:700}
+.rhead{position:sticky; top:-1.2rem; z-index:2; background:var(--surface); margin:0 -1.25rem .3rem; padding:.55rem 1.25rem; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; align-items:baseline; box-shadow:0 4px 8px -6px rgba(0,0,0,.3)}
+.rhead b{font-size:1.4rem}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.seg button{font:inherit; font-size:.76rem; padding:.15rem .6rem; white-space:nowrap; border:0; background:none; color:var(--muted); cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
+.wsum{display:flex; gap:.8rem; align-items:center; justify-content:space-between; font-size:.84rem; color:var(--muted); margin:.4rem 0 .6rem; padding:.5rem .7rem; border:1px solid var(--line); border-radius:8px}
+.wbtn{flex:none; font:inherit; font-size:.82rem; font-weight:700; padding:.3rem .8rem; border-radius:999px; border:1px solid var(--ink); background:none; color:var(--ink); cursor:pointer}
+.wbtn:hover{background:var(--ink); color:var(--surface)}
+.wdone{grid-column:1 / -1; justify-self:end; margin:.3rem 0 0}
+.wgrid{display:grid; grid-template-columns:auto auto; gap:.3rem .9rem; justify-content:start; align-items:center; font-size:.88rem; margin:0 0 .8rem; padding:.6rem .7rem; border:1px solid var(--line); border-radius:8px}
+.cr{display:grid; grid-template-columns:9.5rem minmax(0,1fr) 7rem; gap:0 .8rem; align-items:center; padding:.25rem .5rem; margin:0 -.5rem; border-radius:6px}
+.cr.act{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.cn{font-weight:600; font-size:.92rem}
+.trk{position:relative; display:block; padding-bottom:6px}
+.trk input{display:block; width:100%; margin:0; height:22px; accent-color:var(--owned); cursor:pointer}
+.cr.unset .trk input{accent-color:var(--line); opacity:.5}
+.dts{position:absolute; left:8px; right:8px; bottom:0; height:5px; pointer-events:none}
+.dt{position:absolute; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--muted)}
+.cv{font-size:.84rem; color:var(--muted); white-space:nowrap} .cv b{color:var(--ink); font-size:1.05rem; margin-right:.15rem}
+.cd{grid-column:2 / -1; margin:0 0 .25rem; font-size:.84rem; color:var(--muted); display:none}
+.cr.act .cd{display:block} .cd i{display:block; margin-bottom:.1rem} .who{display:block; margin-top:.15rem; font-size:.8rem; opacity:.85}
+.cr.gf{margin-top:.5rem; border-top:1px solid var(--line); padding-top:.55rem}
+.datef .sub{font-size:.78rem}
+@media (max-width:540px){ .cr{grid-template-columns:1fr auto} .trk{grid-column:1 / -1; grid-row:2} .cd{grid-column:1 / -1} }
 .rl{list-style:none; margin:0 0 .6rem; padding:0; font-size:.88rem; color:var(--muted)}
 .rl li{display:flex; gap:.5rem; align-items:center; border-bottom:1px dotted var(--line); padding:.12rem 0} .rl li span{flex:1}
-.rr{display:grid; grid-template-columns:1fr 4rem; gap:.2rem .5rem; align-items:center; font-size:.88rem; margin-bottom:.55rem}
-.rr input[type=range]{grid-column:1 / -1; width:100%}
-.rr .num,.fld input,.fld select,.fld textarea{font:inherit; padding:.3rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
-.rr .num{width:100%; text-align:right; font-weight:700}
-.gs{display:flex; flex-wrap:wrap; gap:.2rem 1rem; margin:0 0 .6rem; font-size:.92rem; color:var(--muted)} .gs b{color:var(--ink); font-size:1.1rem}
-.rlegend{font-size:.82rem; color:var(--muted); margin:0 0 .9rem}
-.anc{font-style:normal; font-size:.78rem; color:var(--muted); margin-left:.4rem}
+.fld input,.fld select,.fld textarea{font:inherit; padding:.3rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
 .fld{display:block; margin:0 0 .75rem; font-size:.88rem; color:var(--muted)}
 .fld input,.fld select,.fld textarea{display:block; width:100%; margin-top:.2rem; font-size:1rem; box-sizing:border-box}
 .fld textarea{min-height:5rem}
@@ -201,6 +229,7 @@ footer p{margin:0 0 .4rem}
       <a href="#regal" data-sec="regal">Regal</a>
       <a href="#gelesen" data-sec="gelesen">Gelesen</a>
       <button type="button" class="pill edit-only" id="addBtn">+ Buch</button>
+      <button type="button" class="pill edit-only hidden" id="upBtn" title="Wird sonst automatisch hochgeladen">Hochladen</button>
     </div>
     <div class="searchrow">
       <input class="search" id="q" type="search" placeholder="Titel, Autor oder Reihe suchen" aria-label="Alle Bücher durchsuchen">
@@ -233,7 +262,7 @@ footer p{margin:0 0 .4rem}
     <div class="ctrl">
       <select class="sortsel" id="rmode" aria-label="Was zeigen"><option value="gelesen">Gelesen</option><option value="offen">Ungelesen im Regal</option></select>
       <select class="sortsel" id="sortSel" aria-label="Sortierung"></select>
-      <select class="sortsel" id="minSel" aria-label="Mindestscore"><option value="0">Jeder Score</option><option value="90">ab 90</option><option value="80">ab 80</option><option value="70">ab 70</option><option value="60">ab 60</option></select>
+      <select class="sortsel" id="minSel" aria-label="Mindestqualität"><option value="0">Jede Qualität</option><option value="9">ab 9</option><option value="8">ab 8</option><option value="7">ab 7</option><option value="6">ab 6</option></select>
     </div>
     <p class="sub" id="readSum" style="margin-top:.8rem"></p>
     <ul class="reslist" id="readList"></ul>
@@ -241,14 +270,13 @@ footer p{margin:0 0 .4rem}
 
   <footer>
     <p id="stand"></p>
-    <p class="edit-only hidden" id="migRow"><button type="button" class="lnk" id="migBtn"></button></p>
     <p><button type="button" class="lnk" id="loginBtn">Anmelden (nur für mich)</button></p>
   </footer>
 </div>
 
 <dialog id="info" aria-labelledby="infoTitle"><div class="sheet">
   <button type="button" class="close" data-close aria-label="Schließen">×</button>
-  <p class="ser" id="infoSer"></p>
+  <p class="ser"><span id="infoSer"></span><button type="button" class="lnk shelfjump" id="infoShelf">Im Regal zeigen</button></p>
   <h3 id="infoTitle"></h3>
   <p class="by" id="infoBy"></p>
   <p class="desc" id="infoDesc"></p>
@@ -311,7 +339,7 @@ footer p{margin:0 0 .4rem}
 /* ---------- Einstellungen ---------- */
 const REPO="DavidB1999/MyBookShelf", API=`https://api.github.com/repos/${REPO}/contents/`;
 const F_BOOKS="data/buecher.json", F_RATE="data/bewertungen.json";
-const TK="buecherregal-token", LSK="buecherregal-bewertungen-v1";
+const TK="buecherregal-token";
 let TOKEN=""; try{ TOKEN=localStorage.getItem(TK)||""; }catch(e){}
 const EDIT=()=>!!TOKEN;
 let D=null, RATE={};
@@ -334,19 +362,32 @@ const fmt=o=>JSON.stringify(o,null,1).replace(/\[[^\[\]{}]*\]/g,m=>m.replace(/\s
 const HR="Historischer Roman", KR="Krimi", TH="Thriller", FA="Fantasy", DY="Dystopie und Sci-Fi", FS="Familiensaga", KL="Klassiker", AB="Abenteuer", JU="Jugendbuch", GE="Gegenwartsroman";
 const TAGS=[HR,KR,TH,FA,DY,FS,KL,AB,JU,GE];
 function tagsOf(a,s,t){ const T=D.tags; if(t in T.buch) return T.buch[t]; if(s && T.reihe[s.name]) return T.reihe[s.name]; return T.autor[a.id]||[]; }
-const CATS=[["h","Handlung und Spannung"],["f","Figuren"],["s","Schreibstil"],["w","Welt und Atmosphäre"],["o","Originalität"],["a","Anspruch"],["l","Lesegefühl"]];
-const W_DEF={h:20,f:15,s:15,w:10,o:10,a:10,l:20};
-const W_KRI={h:30,f:10,s:10,w:10,o:10,a:10,l:20};
-const W_TAG={[TH]:W_KRI,[KR]:W_KRI,[FA]:{h:15,f:15,s:7.5,w:20,o:12.5,a:10,l:20},[HR]:{h:20,f:15,s:10,w:20,o:5,a:10,l:20},[JU]:{h:22.5,f:20,s:10,w:17.5,o:5,a:5,l:20},[KL]:{h:10,f:15,s:20,w:5,o:10,a:20,l:20},[AB]:{h:20,f:15,s:10,w:15,o:10,a:10,l:20},[FS]:{h:15,f:30,s:10,w:10,o:5,a:10,l:20},[GE]:{h:10,f:25,s:20,w:5,o:10,a:10,l:20},[DY]:{h:15,f:15,s:10,w:15,o:15,a:10,l:20}};
-function weightsFor(tg){ const ps=tg.map(t=>W_TAG[t]||W_DEF); if(!ps.length) return W_DEF; const w={}; CATS.forEach(([c])=>w[c]=ps.reduce((x,q)=>x+q[c],0)/ps.length); return w; }
-/* Genre-Score: nur die Kernkategorien des Genres, mit ihren Gewichten auf 100 hochgerechnet */
-const CORE={[TH]:"hfo",[KR]:"hfo",[FA]:"hfwo",[HR]:"hfw",[JU]:"hfw",[KL]:"fsa",[AB]:"hfw",[FS]:"hfw",[GE]:"hfs",[DY]:"hfwo"};
-function gScore(r,g){ const k=[...CORE[g]], w=W_TAG[g]||W_DEF, tot=k.reduce((x,c)=>x+w[c],0); return k.reduce((x,c)=>x+r.s[c]*w[c],0)/tot; }
-function score(r,tg){ const w=weightsFor(tg); return Math.round(CATS.reduce((x,[c])=>x+r.s[c]*w[c],0)/100); }
+/* Bewertung: Kriterien 1–10, je zwei Noten teilen sich eine Beschreibung. Qualität = gewichteter Durchschnitt der
+   Kriterien, die eine Rolle spielen („wichtig“ zählt doppelt). Gefallen ist eine eigene Note und zählt nicht mit. */
+const BANDS=["schwach","mäßig","ordentlich","stark","herausragend"];
+const CRIT=[
+  ["h","Handlung",["wirr oder belanglos, Zufälle tragen alles","vorhersehbar, Logiklöcher","solide aufgebaut, wenig Überraschendes","durchdacht, gute Wendungen, alles greift ineinander","meisterhaft gebaut, die Auflösung überrascht und sitzt"]],
+  ["sp","Spannung",["zäh, musste mich durchquälen","längere Durststrecken, oft weggelegt","liest sich flüssig, aber ohne Sog","wollte ständig wissen, wie es weitergeht","Pageturner, konnte nicht aufhören"]],
+  ["f","Figuren",["Schablonen, man glaubt ihnen nichts","funktional, aber flach","glaubwürdig, einzelne bleiben hängen","vielschichtig, entwickeln sich, man fiebert mit","unvergesslich, man denkt noch Wochen später an sie"]],
+  ["di","Dialoge",["hölzern, alle reden gleich","zweckmäßig, erklären zu viel","natürlich, tragen die Szene","pointiert, jede Figur hat eine eigene Stimme","Dialoge, die man zitieren möchte"]],
+  ["s","Sprache",["misslungen: fehlerhaft, schief, unfreiwillig komisch","ungelenk oder floskelhaft, arbeitet gegen das Buch","handwerklich sauber, passt zum Buch","eigener Ton, starke Bilder, sitzt genau","herausragend, Sätze zum Anstreichen"],"Wie gut die Sprache gemacht ist und zum Buch passt, nicht wie leicht sie sich liest. Anspruchsvoll und brillant kann eine 10 sein."],
+  ["w","Welt und Atmosphäre",["Kulisse aus Pappe, keine Stimmung","skizziert, austauschbar","stimmig, Ort und Zeit sind greifbar","dicht, man ist mittendrin","so lebendig, als wäre man dort gewesen"]],
+  ["hu","Humor",["Witze zünden nicht oder nerven","vereinzelt ein Schmunzeln","immer wieder witzig","oft laut gelacht, Humor prägt das Buch","zum Tränenlachen, bleibt als Höhepunkt hängen"],"Nur einschalten, wenn das Buch witzig sein will oder Humor eine Rolle spielt."],
+  ["o","Originalität",["alles schon x-mal gelesen","bekannte Muster, kaum eigene Ideen","vertrauter Rahmen mit eigenen Akzenten","frische Ideen oder ungewöhnliche Perspektive","so etwas hatte ich noch nie gelesen"]],
+  ["t","Tiefgang",["reine Oberfläche, nichts bleibt","Themen angerissen, aber folgenlos","ein paar Gedanken, die nachwirken","regt spürbar zum Nachdenken an","hat meinen Blick auf etwas verändert"]]
+];
+const LIKE=["hat mich geärgert oder gelangweilt","eher enttäuschend, schnell vergessen","nett gelesen, okay","richtig gut, würde ich empfehlen","Lieblingsbuch, würde ich wieder lesen"];
+/* Vorgaben je Genre: diese Kriterien zählen doppelt (bei mehreren Genres alle zusammen). Humor ist anfangs aus. */
+const WICHTIG={[KR]:["h","sp"],[TH]:["h","sp"],[AB]:["h","sp"],[FA]:["w","f"],[HR]:["w","f"],[DY]:["w","o"],[FS]:["f","t"],[KL]:["s","t"],[JU]:["f","sp"],[GE]:["f","s"]};
+const AUS_START=["hu"];
+const band=v=>Math.ceil(v/2)-1;
+function qual(r){ let sum=0,n=0; for(const [c,v] of Object.entries(r.s)){ if(v==null) continue; const w=(r.wi||[]).includes(c)?2:1; sum+=v*w; n+=w; } return n?sum/n:null; }
 const runs=t=>(RATE[t]&&RATE[t].r)||[];
-function avg(t,tg){ const v=runs(t).filter(x=>x.s).map(x=>score(x,tg)); return v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null; }
-function genreAvg(t,g){ const sc=runs(t).filter(x=>x.s); return sc.length?sc.reduce((q,x)=>q+gScore(x,g),0)/sc.length:null; }
-function genreScores(t,tg){ return runs(t).some(x=>x.s)?tg.map(g=>[g,Math.round(genreAvg(t,g))]):[]; }
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const quality=t=>mean(runs(t).filter(x=>x.s).map(qual));
+const liking=t=>mean(runs(t).filter(x=>x.gf).map(x=>x.gf));
+const fmtQ=v=>v==null?"":v.toFixed(1).replace(".",",");
+const fmtN=v=>Number.isInteger(v)?String(v):fmtQ(v);
 
 /* ---------- Index ---------- */
 let REG=[], ITEMS=[];
@@ -379,17 +420,17 @@ const fuzzy=(tk,h,words)=>tk.every(t=>h.includes(t) || (t.length>=4 && words.som
 function search(tk,pool){ let r=pool.filter(i=>exact(tk,i.hay)); if(r.length) return r; r=pool.filter(i=>fuzzy(tk,i.hay,i.words)); if(r.length) return r; return pool.filter(i=>exact(tk,i.hay2)); }
 
 /* ---------- Zustand und Listen ---------- */
-const state={q:"",tags:new Set(),rmode:"gelesen",sort:"scoreDesc",min:0};
-const SORTS=[["scoreDesc","Score, beste zuerst"],["scoreAsc","Score, schlechteste zuerst"],["zuletzt","Zuletzt gelesen"],["titel","Titel A–Z"]];
+const state={q:"",tags:new Set(),rmode:"gelesen",sort:"qDesc",min:0};
+const SORTS=[["qDesc","Qualität, beste zuerst"],["qAsc","Qualität, schwächste zuerst"],["like","Gefallen, höchstes zuerst"],["zuletzt","Zuletzt gelesen"],["titel","Titel A–Z"]];
 const isRead=i=>i.kind==="book" && runs(i.b[0]).length>0;
-const scoreOf=i=>i.kind==="book" ? avg(i.b[0],i.tags) : null;
-/* Ist eine Kategorie gewählt, zählt deren Genre-Score (bei mehreren der Mittelwert) */
-function sortScore(i){ if(i.kind!=="book") return null; if(state.tags.size){ const v=[...state.tags].map(g=>genreAvg(i.b[0],g)); return v.some(x=>x==null)?null:Math.round(v.reduce((a,b)=>a+b)/v.length); } return scoreOf(i); }
+const qOf=i=>i.kind==="book" ? quality(i.b[0]) : null;
+const lOf=i=>i.kind==="book" ? liking(i.b[0]) : null;
 const lastRead=i=>runs(i.b[0]).reduce((m,x)=>{ const d=x.g||x.d; return d>m?d:m; },"");
 const titleOf=i=>i.kind==="idea"?(i.x[0].includes(": ")?cut(i.x[0])[1]:i.x[0]):splitTitle(i.a,i.b[0])[1];
 const CMP={
-  scoreDesc:(a,b)=>(sortScore(b)??-1)-(sortScore(a)??-1),
-  scoreAsc:(a,b)=>(sortScore(a)??101)-(sortScore(b)??101),
+  qDesc:(a,b)=>(qOf(b)??-1)-(qOf(a)??-1),
+  qAsc:(a,b)=>(qOf(a)??99)-(qOf(b)??99),
+  like:(a,b)=>(lOf(b)??-1)-(lOf(a)??-1),
   zuletzt:(a,b)=>{ const A=lastRead(a), B=lastRead(b); return A===B?0:A<B?1:-1; },
   titel:(a,b)=>titleOf(a).localeCompare(titleOf(b),"de")
 };
@@ -405,8 +446,8 @@ function itemHTML(i,ctx){
   const where=s.singles?(a.split?a.author:"Einzelband"):`${s.name}${typeof b[1]==="number"?`, Band ${b[1]}`:""}`;
   const meta=a.split && au===a.author ? where : `${au} · ${where}`;
   let right="", extra="";
-  if(ctx==="read"){ if(isRead(i)){ const v=sortScore(i); right=`<span class="sc">${v??"✓"}</span>`; const d=runs(i.b[0]).map(x=>x.g).filter(Boolean).sort().pop(); extra=d?` · ${fmtDate(d)}`:""; if(state.tags.size&&scoreOf(i)!=null) extra+=` · gesamt ${scoreOf(i)}`; } }
-  else if(ctx!=="wish"){ right=i.owned?`<span class="tag own">Im Regal</span>`:`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`; const v=scoreOf(i); extra=v!=null?` · <b>${v}</b>/100`:isRead(i)?" · gelesen":""; }
+  if(ctx==="read"){ if(isRead(i)){ const q=qOf(i), l=lOf(i), d=runs(i.b[0]).map(x=>x.g).filter(Boolean).sort().pop(); right=`<span class="sc">${q!=null?fmtQ(q):"✓"}</span>`; extra=(l!=null?` · Gefallen ${fmtN(l)}`:"")+(d?` · ${fmtDate(d)}`:""); } }
+  else if(ctx!=="wish"){ right=i.owned?`<span class="tag own">Im Regal</span>`:`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`; const q=qOf(i); extra=q!=null?` · Qualität <b>${fmtQ(q)}</b>`:isRead(i)?" · gelesen":""; }
   return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-k="${i.k}">${esc(ti)}</button>${right}<span class="rmeta">${esc(meta)}${extra}${tagTxt(i)}</span></li>`;
 }
 function renderWish(){
@@ -419,12 +460,12 @@ function renderWish(){
 }
 function renderRead(){
   const offen=state.rmode==="offen";
-  let l=ITEMS.filter(i=>i.kind==="book" && tagOk(i) && (offen ? i.owned && !isRead(i) : isRead(i)) && (offen || !state.min || (sortScore(i)??-1)>=state.min));
+  let l=ITEMS.filter(i=>i.kind==="book" && tagOk(i) && (offen ? i.owned && !isRead(i) : isRead(i)) && (offen || !state.min || (qOf(i)??-1)>=state.min));
   l.sort(CMP[offen?"titel":state.sort]);
   $("sortSel").classList.toggle("hidden",offen); $("minSel").classList.toggle("hidden",offen);
-  const sc=l.map(sortScore).filter(v=>v!=null);
+  const qs=l.map(qOf).filter(v=>v!=null);
   $("readSum").textContent=offen ? `${l.length} ${l.length===1?"Buch":"Bücher"} im Regal noch nicht gelesen.`
-    : `${l.length} gelesen${sc.length?`, davon ${sc.length} bewertet, Ø ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)}`:""}${state.tags.size?` (Genre-Score ${[...state.tags].join(" + ")})`:""}.`;
+    : `${l.length} gelesen${qs.length?`, davon ${qs.length} bewertet, Ø Qualität ${fmtQ(mean(qs))}`:""}.`;
   $("readList").innerHTML=l.map(i=>itemHTML(i,"read")).join("") || `<li class="empty">Noch nichts${state.tags.size||state.min?" mit diesen Filtern":""}.</li>`;
 }
 function renderResults(){
@@ -443,30 +484,33 @@ function renderFilters(){
 }
 function renderShelf(){
   let h="", prog=[], done=[];
+  const ok=(a,s,b)=>[...state.tags].every(x=>tagsOf(a,s,b[0]).includes(x));
   D.gruppen.forEach(g=>{
-    const authors=g.authors.filter(a=>a.series.length); if(!authors.length) return;
-    h+=`<h3 class="group">${esc(g.group)}</h3>`;
-    authors.forEach(a=>{
+    const authors=g.authors.map(a=>({a,ss:a.series.map(s=>({s,bs:!state.tags.size?s.books:s.singles?s.books.filter(b=>ok(a,s,b)):s.books.some(b=>ok(a,s,b))?s.books:[]})).filter(x=>x.bs.length)})).filter(x=>x.ss.length);
+    if(!authors.length) return;
+    h+=`<div class="case"><h3 class="group">${esc(g.group)}</h3>`;
+    authors.forEach(({a,ss})=>{
       h+=`<section class="author" id="${esc(a.id)}"><h2>${esc(a.author)}</h2>${a.genre?`<p class="genre">${esc(a.genre)}</p>`:""}`;
-      a.series.forEach(s=>{
-        const m=s.books.filter(b=>!b[2]).length, own=s.books.length-m, id=`${a.id}-${slug(s.name)}`;
+      ss.forEach(({s,bs})=>{
+        const m=bs.filter(b=>!b[2]).length, own=bs.length-m, id=`${a.id}-${slug(s.name)}`;
         if(!s.singles){ if(m) prog.push({a,s,m,id}); else done.push(s.name); }
-        const ct=s.singles?(m?`${own} von ${s.books.length}`:`${own} ${own===1?"Buch":"Bücher"}`):(m?`${own} von ${s.books.length}`:"Vollständig");
+        const ct=s.singles?(m?`${own} von ${bs.length}`:`${own} ${own===1?"Buch":"Bücher"}`):(m?`${own} von ${bs.length}`:"Vollständig");
         const tg=s.singles||!s.books.length?[]:tagsOf(a,s,s.books[0][0]);
         h+=`<div class="series" id="${esc(id)}"><div class="series-head"><h4>${esc(s.name)}</h4><span class="count ${!s.singles&&!m?"done":""}">${ct}</span></div>`
           +(s.guide?`<button type="button" class="guide-btn" data-guide="${esc(s.guide)}">Original und Reihenfolge erklärt</button>`:"")
           +(s.note?`<p class="note">${esc(s.note)}</p>`:"")
           +(tg.length?`<div class="tagrow">${tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join("")}</div>`:"")
-          +`<div class="shelf-scroll"><div class="shelf">${s.books.map((b,i)=>{
-            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=runs(t).length?(avg(t,tagsOf(a,s,t))??"✓"):null;
+          +`<div class="shelf-scroll"><div class="shelf">${bs.map((b,i)=>{
+            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=runs(t).length?(quality(t)!=null?fmtQ(quality(t)):"✓"):null;
             const label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt, ${PRIO[pr(b,s)]})`);
             return `<button type="button" class="spine${has?"":` m${pr(b,s)}`}" data-k="${k}"${v!=null?` data-mk="${v}"`:""} style="height:${spineHeight(t,i)}px${has?`;background-color:${spineColor(a.hue,i)}`:""}" title="${esc(label)}" aria-label="${esc(label)}. Details anzeigen"><span class="no">${esc(n??"")}</span><span class="t">${esc(t)}</span></button>`;
           }).join("")}${EDIT()?`<button type="button" class="spine addsp" data-add="${esc(a.id)}" data-series="${esc(s.name)}" title="Buch in „${esc(s.name)}“ hinzufügen" aria-label="Buch in ${esc(s.name)} hinzufügen">+</button>`:""}</div></div></div>`;
       });
       h+=`</section>`;
     });
+    h+=`</div>`;
   });
-  $("shelfRoot").innerHTML=h;
+  $("shelfRoot").innerHTML=h || `<p class="empty">Keine Bücher in dieser Kategorie.</p>`;
   prog.sort((x,y)=>x.s.prio-y.s.prio || x.m-y.m);
   $("prog").innerHTML=prog.map(({a,s,m,id})=>`<a class="prow" href="#${esc(id)}"><span class="pname">${esc(s.name)}<small>${esc(a.author)}</small></span><span class="track" aria-hidden="true">${s.books.map(b=>b[2]?`<i class="blk"></i>`:`<i class="blk m${pr(b,s)}"></i>`).join("")}</span><span class="pcount">${s.books.length-m} von ${s.books.length}</span></a>`).join("");
   $("complete").innerHTML=`<b>Vollständig:</b> ${esc(done.join(", "))}`;
@@ -478,9 +522,9 @@ function renderAll(){
   $("stand").textContent=`Stand: ${new Date(D.stand+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}`;
   document.body.classList.toggle("edit",EDIT());
   $("loginBtn").textContent=EDIT()?"Abmelden":"Anmelden (nur für mich)";
-  renderFilters(); renderShelf(); apply();
+  renderFilters(); apply();
 }
-function apply(){ renderWish(); renderRead(); renderResults(); showView(); }
+function apply(){ renderWish(); renderRead(); renderResults(); renderShelf(); showView(); }
 
 /* ---------- Navigation ---------- */
 const nav=$("topnav"), ft=$("filterToggle"), fp=$("filters");
@@ -491,7 +535,7 @@ function showView(){
   const act=!!state.q;
   document.querySelectorAll(".part").forEach(p=>p.classList.toggle("on",!act && p.id===view));
   document.querySelectorAll(".tabs a").forEach(t=>t.classList.toggle("active",!act && t.dataset.sec===view));
-  const noTags=!act && view==="regal"; ft.classList.toggle("hidden",noTags); fp.classList.toggle("hidden",noTags || ft.getAttribute("aria-expanded")!=="true");
+  fp.classList.toggle("hidden",ft.getAttribute("aria-expanded")!=="true");
   setPad();
 }
 function route(){
@@ -531,15 +575,26 @@ function openInfo(k){
   const tg=tagsOf(a,s,t); $("infoTags").innerHTML=tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
   $("infoStatus").className="status "+(has?"own":"p"+p); $("infoStatus").textContent=has?"Steht im Regal":`Fehlt noch, Priorität: ${PRIO[p]}`;
   $("infoEdit").innerHTML=(has?"":`<button type="button" class="rb" data-e="own">Jetzt im Regal</button>`)+`<button type="button" class="rb ghost" data-e="edit">Buch bearbeiten</button>`;
-  renderRate(k); dlg.showModal();
+  $("infoShelf").classList.remove("hidden"); renderRate(k); dlg.showModal();
 }
+/* Buch im Regal zeigen: Suche und Filter lösen, wenn sie es verstecken, dann hinscrollen und kurz markieren */
+function showOnShelf(k){
+  const sp=()=>document.querySelector(`#shelfRoot .spine[data-k="${k}"]`);
+  if(state.q){ state.q=""; $("q").value=""; }
+  if(!sp()){ state.tags.clear(); renderFilters(); }
+  apply(); view="regal"; history.pushState(null,"","#regal"); showView();
+  const el=sp(); if(!el) return;
+  el.scrollIntoView({block:"center",inline:"center"}); el.classList.add("flash"); el.focus({preventScroll:true});
+  setTimeout(()=>el.classList.remove("flash"),2500);
+}
+$("infoShelf").addEventListener("click",()=>{ const k=curK; dlg.close(); showOnShelf(k); });
 /* Ideen: Vorschläge ohne Platz im Regal, je Autor gespeichert als [Titel, Warum, Priorität] */
 let curIdea=null, pendingIdea=null;
 const ideaOf=(X,{aid,t})=>{ const a=allAuthors(X).find(x=>x.id===aid); return a && (a.ideas||[]).find(y=>y[0]===t) ? {a,x:a.ideas.find(y=>y[0]===t)} : null; };
 function openIdea(aid,t){
   const I=ideaOf(D,{aid,t}); if(!I) return; const {a,x}=I, [au,ti]=t.includes(": ")?cut(t):[a.author,t];
   curIdea={aid,t}; curK=null;
-  $("infoSer").textContent=a.series.length?`Idee, passt zu ${a.author}`:`Idee · ${a.author}`;
+  $("infoSer").textContent=a.series.length?`Idee, passt zu ${a.author}`:`Idee · ${a.author}`; $("infoShelf").classList.add("hidden");
   $("infoTitle").textContent=ti; $("infoBy").textContent=au; $("infoDesc").textContent=x[1]; $("infoDesc").classList.toggle("hidden",!x[1]); $("infoOrig").classList.add("hidden");
   const tg=tagsOf(a,null,t); $("infoTags").innerHTML=tg.map(y=>`<span class="tgp">${esc(y)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
   $("infoStatus").className="status p"+x[2]; $("infoStatus").textContent=`Idee, Priorität: ${PRIO[x[2]]}`; $("infoRate").innerHTML="";
@@ -551,7 +606,7 @@ function editIdea(X,{aid,t},neu){
   if(neu) I.a.ideas[i]=neu; else I.a.ideas.splice(i,1);
   if(tags && (!neu || neu[0]!==t)){ if(neu) X.tags.buch[neu[0]]=tags; if(!locate(X,{alt:t})) delete X.tags.buch[t]; }
 }
-function saveIdea(id,neu,msg){ const fn=X=>editIdea(X,id,neu); fn(D); queue(F_BOOKS,fn,msg); renderAll(); }
+function saveIdea(id,neu,msg){ change({f:"idea",id,neu,msg}); renderAll(); }
 function ideaForm(){
   const {x}=ideaOf(D,curIdea);
   $("infoEdit").innerHTML=`<label class="fld">Titel (bei fremden Autoren „Autor: Titel“)<input id="iT" value="${esc(x[0])}"></label><label class="fld">Warum es passt<input id="iW" value="${esc(x[1])}"></label><label class="fld">Priorität<select id="iP">${[1,2,3,4].map(p=>`<option value="${p}"${p===x[2]?" selected":""}>${PRIO[p]}</option>`).join("")}</select></label><p class="err" id="iErr"></p><button type="button" class="rb" data-e="isave">Speichern</button><button type="button" class="rb ghost" data-e="icancel">Abbrechen</button><button type="button" class="rb danger" data-e="idel">Löschen</button>`;
@@ -573,45 +628,87 @@ $("infoEdit").addEventListener("click",e=>{
 });
 
 /* ---------- Bewertungen ---------- */
-const aw=v=>v<40?"schwach":v<60?"durchschnittlich":v<78?"gut":v<92?"sehr gut":"herausragend";
-const LEGEND="Orientierung: 20 schwach · 50 durchschnittlich · 70 gut · 85 sehr gut · 95+ herausragend. Ein durchschnittliches Buch bekommt also 50, nicht 70.";
 function chkDate(y,mo,d){ const p=n=>String(n).padStart(2,"0"); if(mo&&(+mo<1||+mo>12)) return null; if(d && new Date(+y,+mo-1,+d).getMonth()!==+mo-1) return null; return y+(mo?"-"+p(mo):"")+(d?"-"+p(d):""); }
 function parseDate(v){ v=(v||"").trim(); if(!v) return ""; let m;
   if(m=v.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/)) return chkDate(m[1],m[2],m[3]);
   if(m=v.match(/^(?:(\d{1,2})\.)?(\d{1,2})\.(\d{4})$/)) return chkDate(m[3],m[2],m[1]);
   return null; }
 const byDate=(x,y)=>(x.g||x.d)>(y.g||y.d)?1:-1;
-function setRate(t,v){ const fn=R=>{ if(v) R[t]=v; else delete R[t]; }; fn(RATE); renderAll(); if(dlg.open) renderRate(curK); queue(F_RATE,fn,`Bewertung: ${t}`); }
+function setRate(t,v){ change({f:"rate",t,v,msg:`Bewertung: ${t}`}); renderAll(); if(dlg.open) renderRate(curK); }
+function rankOf(t){ const q=quality(t), all=ITEMS.filter(i=>i.kind==="book").map(i=>quality(i.b[0])).filter(v=>v!=null); return `Platz ${all.filter(v=>v>q).length+1} von ${all.length}`; }
+function breakdown(r){
+  const on=CRIT.filter(([c])=>c in r.s), off=CRIT.filter(([c])=>!(c in r.s));
+  return `<div class="bd">${on.map(([c,n,d])=>{ const v=r.s[c]; return `<span>${n}${(r.wi||[]).includes(c)?` <em class="x2">×2</em>`:""}</span><span class="bar" title="${esc(d[band(v)])}"><i style="width:${v*10}%"></i></span><span class="bv"><b>${v}</b> ${BANDS[band(v)]}</span>`; }).join("")}`
+    +(r.gf?`<span>Gefallen</span><span class="bar like" title="${esc(LIKE[band(r.gf)])}"><i style="width:${r.gf*10}%"></i></span><span class="bv"><b>${r.gf}</b> ${BANDS[band(r.gf)]}</span>`:"")+`</div>`
+    +(off.length?`<p class="sub">Spielt keine Rolle: ${off.map(x=>x[1]).join(", ")}</p>`:"");
+}
 function renderRate(k){
-  curK=k; const {a,s,b}=REG[k], t=b[0], tg=tagsOf(a,s,t), rs=runs(t), v=avg(t,tg), n=rs.filter(x=>x.s).length, box=$("infoRate");
+  curK=k; const {b}=REG[k], t=b[0], rs=runs(t), box=$("infoRate");
   if(!b[2] && !rs.length){ box.innerHTML=""; return; }
   if(!rs.length){ box.innerHTML=EDIT()?`<button type="button" class="rb" data-r="read">Als gelesen markieren</button><button type="button" class="rb ghost" data-r="form">Bewerten</button>`:""; return; }
-  const gs=genreScores(t,tg);
-  box.innerHTML=(v!=null?`<p class="rsum"><b>${v}</b> von 100${n>1?` (Ø aus ${n} Durchgängen)`:""}</p>`:`<p class="rsum">Gelesen ✓</p>`)
-    +(gs.length?`<p class="gs">${gs.map(([g,x])=>`<span><b>${x}</b>/100 ${esc(g)}</span>`).join("")}</p>`:"")
-    +`<ul class="rl">${rs.map((x,i)=>`<li title="${x.s?CATS.map(([c,m])=>m+" "+x.s[c]).join(", "):""}"><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}${x.s?` · bewertet ${fmtDate(x.d)}`:""}</span><b>${x.s?score(x,tg):"ohne Wertung"}</b>${EDIT()?`<button type="button" class="lnk" data-r="${x.s?"edit":"redate"}" data-i="${i}" aria-label="Durchgang bearbeiten">✎</button><button type="button" class="lnk" data-r="del" data-i="${i}" aria-label="Durchgang löschen">×</button>`:""}</li>`).join("")}</ul>`
+  const q=quality(t), l=liking(t), rated=rs.filter(x=>x.s);
+  box.innerHTML=(q!=null?`<p class="rsum"><b>${fmtQ(q)}</b> Qualität${l!=null?`<span class="sep">·</span><b>${fmtN(l)}</b> Gefallen`:""}</p><p class="sub">${rankOf(t)}${rated.length>1?` · Ø aus ${rated.length} Durchgängen, Aufschlüsselung vom letzten`:""}</p>${breakdown(rated.at(-1))}`:`<p class="rsum">Gelesen ✓</p>`)
+    +`<ul class="rl">${rs.map((x,i)=>`<li><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}</span><b>${x.s?`${fmtQ(qual(x))}${x.gf?` / ${x.gf}`:""}`:"ohne Wertung"}</b>${EDIT()?`<button type="button" class="lnk" data-r="${x.s?"edit":"redate"}" data-i="${i}" aria-label="Durchgang bearbeiten">✎</button><button type="button" class="lnk" data-r="del" data-i="${i}" aria-label="Durchgang löschen">×</button>`:""}</li>`).join("")}</ul>`
     +(EDIT()?`<button type="button" class="rb" data-r="form">${rs.some(x=>!x.s)?"Bewerten":"Erneut gelesen: bewerten"}</button>`:"");
 }
-const dateField=v=>`<label class="fld">Gelesen am (optional, z. B. 17.05.2024, 05.2024 oder 2024; leer lassen, wenn unbekannt)<input type="text" id="gd" inputmode="numeric" placeholder="unbekannt" value="${v?fmtDate(v):""}"></label>`;
+const dateField=v=>`<label class="fld datef">Gelesen am <span class="sub">TT.MM.JJJJ, MM.JJJJ oder JJJJ, leer = unbekannt</span><input type="text" id="gd" inputmode="numeric" placeholder="unbekannt" value="${v?fmtDate(v):""}"></label>`;
 function readForm(i){ const t=REG[curK].b[0]; $("infoRate").innerHTML=dateField(i!=null?runs(t)[i].g:"")+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
+const V10=[1,2,3,4,5,6,7,8,9,10];
 function rateForm(ei){
-  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=ei!=null?runs(t)[ei]:null, u=o?null:runs(t).find(x=>!x.s), pre=(o&&o.s)||{};
-  box.innerHTML=`<form id="rf">${dateField(o?o.g:u?u.g:today())}<p class="rlegend">${LEGEND}</p>${CATS.map(([c,n])=>`<label class="rr"><span>${n}<em class="anc">${pre[c]!=null?aw(pre[c]):""}</em></span><input type="number" class="num" min="0" max="100" step="1" inputmode="numeric" placeholder="–" value="${pre[c]??""}" aria-label="${n}"><input type="range" min="0" max="100" step="1" name="${c}" value="${pre[c]??50}" data-set="${pre[c]!=null?1:0}" aria-label="${n} per Regler"></label>`).join("")}<p class="rsum" id="rtot"></p><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
-  const f=$("rf"), rg=()=>[...f.querySelectorAll("[type=range]")], gdv=()=>parseDate($("gd").value);
-  const vals=()=>{ const q={}; rg().forEach(i=>q[i.name]=+i.value); return q; };
-  const upd=()=>{ const ok=rg().every(i=>i.dataset.set==="1"), g=gdv(); f.querySelector("[type=submit]").disabled=!(ok&&g!==null);
-    $("rtot").innerHTML=g===null?"Datum nicht erkannt.":ok?`Gesamt: <b>${score({s:vals()},tg)}</b>`+(tg.length?" · "+tg.map(x=>`${esc(x)} <b>${Math.round(gScore({s:vals()},x))}</b>`).join(" · "):""):"Alle Kategorien bewerten, dann gibt es den Gesamtscore."; };
-  f.addEventListener("input",e=>{ const row=e.target.closest(".rr");
-    if(row){ const r=row.querySelector("[type=range]"), nn=row.querySelector("[type=number]");
-      if(e.target===nn){ if(nn.value===""){ r.dataset.set="0"; } else { r.value=Math.max(0,Math.min(100,Math.round(+nn.value))); if(+nn.value!==+r.value) nn.value=r.value; r.dataset.set="1"; } }
-      else { nn.value=r.value; r.dataset.set="1"; }
-      row.querySelector(".anc").textContent=r.dataset.set==="1"?aw(+r.value):""; }
-    upd(); });
-  f.addEventListener("submit",e=>{ e.preventDefault(); const rs=runs(t).slice(), g=gdv(); let run;
-    if(o){ run={s:vals(),d:o.s?o.d:today()}; if(g) run.g=g; rs[ei]=run; }
-    else { run={s:vals(),d:today()}; if(g) run.g=g; const i=rs.findIndex(x=>!x.s); if(i>=0) rs[i]=run; else rs.push(run); }
+  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=ei!=null?runs(t)[ei]:null, u=o?null:runs(t).find(x=>!x.s);
+  const st=o&&o.s ? {s:{...o.s}, wi:new Set(o.wi||[]), off:new Set(CRIT.map(c=>c[0]).filter(c=>!(c in o.s))), gf:o.gf??null}
+                  : {s:{}, wi:new Set(tg.flatMap(x=>WICHTIG[x]||[])), off:new Set(AUS_START), gf:null};
+  let act=null, wOpen=false;
+  /* Vergleich: letzter bewerteter Durchgang aller anderen Bücher */
+  const others=ITEMS.filter(i=>i.kind==="book" && i.b[0]!==t).map(i=>({t:splitTitle(i.a,i.b[0])[1], r:runs(i.b[0]).filter(x=>x.s).pop()})).filter(x=>x.r);
+  const at=(c,v)=>others.filter(x=>(c==="gf"?x.r.gf:x.r.s[c])===v);
+  const ROWS=[...CRIT.map(([c,n,d,h])=>({c,n,d,h})),{c:"gf",n:"Gefallen",d:LIKE,h:"Eigene Note, zählt nicht zur Qualität."}];
+  const val=c=>c==="gf"?st.gf:st.s[c];
+  const valHTML=c=>{ const v=val(c); return v?`<b>${v}</b> ${BANDS[band(v)]}`:"–"; };
+  const descHTML=({c,d,h})=>{ const v=val(c), l=v?at(c,v):[];
+    return (h?`<i>${h}</i>`:"")+(v?esc(d[band(v)]):"Regler ziehen oder mit den Pfeiltasten wählen.")+(l.length?`<span class="who">Auch ${v}: ${l.map(x=>esc(x.t)).join(", ")}</span>`:""); };
+  const dots=c=>V10.map(v=>{ const l=at(c,v); return l.length?`<i class="dt" style="left:${(v-1)/9*100}%" title="${v}: ${esc(l.map(x=>x.t).join(", "))}"></i>`:""; }).join("");
+  box.innerHTML=`<form id="rf">${dateField(o?o.g:u?u.g:today())}<div id="rfBody"></div><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
+  const f=$("rf"), body=$("rfBody"), gdv=()=>parseDate($("gd").value);
+  const run=()=>{ const r={s:{}}; CRIT.forEach(([c])=>{ if(!st.off.has(c)) r.s[c]=st.s[c]; }); const wi=[...st.wi].filter(c=>!st.off.has(c)); if(wi.length) r.wi=wi; r.gf=st.gf; return r; };
+  const names=l=>l.map(c=>CRIT.find(x=>x[0]===c)[1]).join(", ");
+  const updHead=()=>{
+    const on=CRIT.filter(([c])=>!st.off.has(c)), miss=on.filter(([c])=>st.s[c]==null).length+(st.gf==null?1:0), q=qual(run()), g=gdv();
+    $("rhQ").textContent=q!=null?fmtQ(q):"–"; $("rhG").textContent=st.gf??"–";
+    $("rhS").textContent=g===null?"Datum nicht erkannt":!on.length?"mindestens ein Kriterium nötig":miss?`noch ${miss} offen`:"vollständig ✓";
+    f.querySelector("[type=submit]").disabled=!!(miss || g===null || !on.length);
+  };
+  const render=()=>{
+    const dbl=CRIT.map(c=>c[0]).filter(c=>st.wi.has(c)&&!st.off.has(c)), off=CRIT.map(c=>c[0]).filter(c=>st.off.has(c));
+    body.innerHTML=`<div class="rhead"><span>Qualität <b id="rhQ"></b></span><span>Gefallen <b id="rhG"></b></span><span class="sub" id="rhS"></span></div>`
+      +`<div class="wsum"><span>${dbl.length?`Zählt doppelt: ${names(dbl)}`:"Alle zählen gleich"}${off.length?`<br>Spielt keine Rolle: ${names(off)}`:""}</span>${wOpen?"":`<button type="button" class="wbtn" id="wTog" aria-expanded="false">Gewichtung ändern</button>`}</div>`
+      +(wOpen?`<div class="wgrid">${CRIT.map(([c,n])=>{ const m=st.off.has(c)?"aus":st.wi.has(c)?"x2":"normal"; return `<span>${n}</span><span class="seg">${[["aus","aus","spielt keine Rolle"],["normal","normal","zählt einfach"],["x2","×2","wichtig, zählt doppelt"]].map(([k,l,tt])=>`<button type="button" data-w="${c}|${k}" aria-pressed="${m===k}" title="${tt}" aria-label="${n}: ${tt}">${l}</button>`).join("")}</span>`; }).join("")}<button type="button" class="rb wdone" id="wTog" aria-expanded="true">Fertig</button></div>`:"")
+      +ROWS.filter(x=>!st.off.has(x.c)).map(x=>{ const v=val(x.c);
+        return `<div class="cr${x.c==="gf"?" gf":""}${act===x.c?" act":""}${v==null?" unset":""}" data-c="${x.c}"><span class="cn">${x.n}${st.wi.has(x.c)?` <em class="x2">×2</em>`:""}</span>`
+          +`<span class="trk"><input type="range" min="1" max="10" step="1" value="${v??5}" aria-label="${x.n}"><span class="dts">${dots(x.c)}</span></span>`
+          +`<span class="cv">${valHTML(x.c)}</span><p class="cd">${descHTML(x)}</p></div>`; }).join("");
+    updHead();
+  };
+  const setAct=c=>{ act=c; body.querySelectorAll(".cr").forEach(r=>r.classList.toggle("act",r.dataset.c===c)); };
+  const pick=inp=>{ const row=inp.closest(".cr"), c=row.dataset.c, v=+inp.value;
+    if(c==="gf") st.gf=v; else st.s[c]=v; setAct(c); row.classList.remove("unset");
+    row.querySelector(".cv").innerHTML=valHTML(c); row.querySelector(".cd").innerHTML=descHTML(ROWS.find(x=>x.c===c)); updHead(); };
+  body.addEventListener("input",e=>{ if(e.target.type==="range") pick(e.target); });
+  body.addEventListener("click",e=>{ const x=e.target;
+    if(x.type==="range"){ pick(x); return; }  // Klick auf die Startposition löst kein input aus
+    const btn=x.closest("button"); if(!btn) return;
+    if(btn.dataset.w){ const [c,m]=btn.dataset.w.split("|"); st.off.delete(c); st.wi.delete(c); if(m==="aus") st.off.add(c); if(m==="x2") st.wi.add(c); }
+    else if(btn.id==="wTog") wOpen=!wOpen;
+    else return;
+    const sel=btn.dataset.w?`[data-w="${btn.dataset.w}"]`:"#wTog"; render(); const n=body.querySelector(sel); if(n) n.focus();
+  });
+  body.addEventListener("focusin",e=>{ const row=e.target.closest(".cr"); if(row) setAct(row.dataset.c); });
+  $("gd").addEventListener("input",updHead);
+  f.addEventListener("submit",e=>{ e.preventDefault(); if(f.querySelector("[type=submit]").disabled) return; const rs=runs(t).slice(), g=gdv(), r=run();
+    if(o){ r.d=o.s?o.d:today(); if(g) r.g=g; rs[ei]=r; }
+    else { r.d=today(); if(g) r.g=g; const i=rs.findIndex(x=>!x.s); if(i>=0) rs[i]=r; else rs.push(r); }
     setRate(t,{r:rs.sort(byDate)}); });
-  upd();
+  render(); box.scrollIntoView({block:"start"});
 }
 $("infoRate").addEventListener("click",e=>{
   const x=e.target.closest("[data-r]"); if(!x) return; const t=REG[curK].b[0], m=x.dataset.r, i=x.dataset.i!==undefined?+x.dataset.i:null;
@@ -621,8 +718,6 @@ $("infoRate").addEventListener("click",e=>{
     else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[run]}); } }
   else if(m==="del"){ const rs=runs(t).filter((_,j)=>j!==i); setRate(t,rs.length?{r:rs}:null); }
 });
-/* Alte Bewertungen aus dem Browser (frühere Version) zusammenführen: Vereinigung der Durchgänge */
-function mergeInto(R,j){ const key=x=>JSON.stringify([x.d,x.g,x.s]); Object.entries(j).forEach(([t,e])=>{ const m=[...((R[t]&&R[t].r)||[])]; (e.r||[]).forEach(x=>{ if(!m.some(y=>key(y)===key(x))) m.push(x); }); if(m.length) R[t]={r:m.sort(byDate)}; }); }
 
 /* ---------- Bücher ändern ---------- */
 /* Ein Buch als Datensatz: {titel, autor, bereich, reihe, band, imRegal, prio, kategorien, original, jahr, inhalt}.
@@ -662,6 +757,7 @@ function prune(X,L){
 }
 function applyBook(X,f){
   const L=locate(X,f), oldKey=L?L.b[0]:null;
+  if((f.alt!=null || f.loeschen) && !L) return {oldKey:null,key:null};
   const r={...(L?recordOf(X,L):{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!==undefined))};
   ["titel","autor","reihe","original","inhalt"].forEach(k=>r[k]=String(r[k]??"").trim());
   if(L) L.s.books.splice(L.i,1);
@@ -690,12 +786,12 @@ function applyBook(X,f){
   return {oldKey,key};
 }
 function tagsOfIn(X,a,s){ return X.tags.reihe[s.name] || X.tags.autor[a.id] || []; }
-/* Lokal sofort anwenden, dann ins Repo schreiben. Umbenannte Titel nehmen ihre Bewertungen mit. */
-function saveBooks(list,msg,extra){
-  const fn=X=>{ list.forEach(f=>applyBook(X,f)); extra&&extra(X); }; extra&&extra(D);
+/* Umbenannte Titel nehmen ihre Bewertungen mit. idea: gekaufte Idee, die dabei entfernt wird */
+function saveBooks(list,msg,idea){
   const ren=[]; list.forEach(f=>{ const r=applyBook(D,f); if(r.oldKey && r.key && r.oldKey!==r.key && RATE[r.oldKey]) ren.push([r.oldKey,r.key]); });
-  queue(F_BOOKS,fn,msg);
-  if(ren.length){ const rf=R=>ren.forEach(([o,n])=>{ if(R[o] && !R[n]){ R[n]=R[o]; delete R[o]; } }); rf(RATE); queue(F_RATE,rf,"Bewertungen umbenannt"); }
+  if(idea) editIdea(D,idea,null);
+  record({f:"books",list,idea:idea||null,msg});
+  if(ren.length) change({f:"rename",pairs:ren,msg:"Bewertungen umbenannt"});
   renderAll();
 }
 
@@ -755,7 +851,7 @@ bf.addEventListener("submit",e=>{
   if(editKey) f.alt=editKey;
   const err=checkBook(D,f) || (!editKey && locate(D,f) ? "Dieses Buch gibt es schon. Öffne es und wähle „Buch bearbeiten“." : null);
   if(err){ $("bfErr").textContent=err; return; }
-  const idea=pendingIdea; bd.close(); saveBooks([f],`${editKey?"Buch geändert":"Neues Buch"}: ${f.titel.trim()}`,idea&&(X=>editIdea(X,idea,null)));
+  const idea=pendingIdea; bd.close(); saveBooks([f],`${editKey?"Buch geändert":"Neues Buch"}: ${f.titel.trim()}`,idea);
 });
 $("bfDel").addEventListener("click",()=>{
   if($("bfDel").dataset.sure!=="1"){ $("bfDel").dataset.sure="1"; $("bfDel").textContent="Wirklich löschen?"; return; }
@@ -793,7 +889,7 @@ async function ghGet(file){
   const j=await r.json(); return {data:JSON.parse(unb64(j.content)),sha:j.sha};
 }
 /* Immer frisch holen, ändern, zurückschreiben. Hat sich die Datei dazwischen geändert (409), nochmal. */
-async function commit({file,fn,msg}){
+async function commit(file,fn,msg){
   for(let n=0;n<3;n++){
     const cur=await ghGet(file); fn(cur.data); if(file===F_BOOKS) cur.data.stand=today();
     const r=await gh(file,{method:"PUT",body:JSON.stringify({message:msg,content:b64(fmt(cur.data)+"\n"),sha:cur.sha})});
@@ -802,38 +898,56 @@ async function commit({file,fn,msg}){
   }
   throw new Error("Datei wurde gleichzeitig woanders geändert");
 }
-const Q=[]; let busy=false;
-function queue(file,fn,msg,done){ Q.push({file,fn,msg,done}); run(); }
-async function run(){
-  if(busy) return; busy=true;
-  while(Q.length){
-    toast("Speichere …");
-    try{ const job=Q[0], data=await commit(job); if(job.file===F_BOOKS) D=data; else RATE=data; Q.shift(); job.done&&job.done(); }
-    catch(e){ busy=false; toast(`Nicht gespeichert: ${e.message==="Failed to fetch"?"keine Verbindung":e.message}`,true); return; }
-  }
-  busy=false; const open=dlg.open; renderAll(); if(open) renderRate(curK); toast(LOCAL?"Gespeichert ✓ (nur Vorschau)":"Gespeichert ✓"); setTimeout(()=>{ if(!Q.length&&!busy) $("toast").classList.add("hidden"); },2500);
+/* Änderungen sammeln: sofort lokal anwenden und im Browser merken, dann gebündelt hochladen
+   (Knopf, 5 Minuten nach der letzten Änderung, beim Verlassen der Seite, beim nächsten Öffnen).
+   Jede Änderung ist ein Eintrag, der auf den frischen Stand aus dem Repo erneut angewendet wird. */
+const PK="buecherregal-offen", AUTO_MS=5*60*1000;
+let PEND=[]; try{ PEND=JSON.parse(localStorage.getItem(PK)||"[]"); }catch(e){}
+const OPS={
+  books:{file:F_BOOKS, run:(X,o)=>{ o.list.forEach(f=>applyBook(X,f)); if(o.idea) editIdea(X,o.idea,null); }},
+  idea:{file:F_BOOKS, run:(X,o)=>editIdea(X,o.id,o.neu)},
+  rate:{file:F_RATE, run:(R,o)=>{ if(o.v) R[o.t]=o.v; else delete R[o.t]; }},
+  rename:{file:F_RATE, run:(R,o)=>o.pairs.forEach(([a,b])=>{ if(R[a] && !R[b]){ R[b]=R[a]; delete R[a]; } })}
+};
+const runOp=(o,books,rate)=>OPS[o.f].run(OPS[o.f].file===F_BOOKS?books:rate,o);
+let autoT=null, busy=false;
+function record(o){ PEND.push(o); keepPend(); clearTimeout(autoT); autoT=setTimeout(flush,AUTO_MS); }
+function change(o){ runOp(o,D,RATE); record(o); }
+function keepPend(){ try{ localStorage.setItem(PK,JSON.stringify(PEND)); }catch(e){} const n=PEND.length; $("upBtn").classList.toggle("hidden",!n); $("upBtn").textContent=`Hochladen (${n})`; }
+async function flush(){
+  if(busy || !PEND.length || !TOKEN) return; busy=true; clearTimeout(autoT);
+  const n=PEND.length; toast(`Lade ${n} ${n===1?"Änderung":"Änderungen"} hoch …`);
+  try{
+    for(const file of [F_BOOKS,F_RATE]){
+      const ops=PEND.filter(o=>OPS[o.f].file===file); if(!ops.length) continue;
+      const msg=ops.length===1?ops[0].msg:`${ops.length} Änderungen\n\n${ops.map(o=>"- "+o.msg).join("\n")}`;
+      const data=await commit(file,X=>ops.forEach(o=>OPS[o.f].run(X,o)),msg);
+      PEND=PEND.filter(o=>!ops.includes(o)); keepPend();
+      PEND.filter(o=>OPS[o.f].file===file).forEach(o=>OPS[o.f].run(data,o));  // inzwischen neu dazugekommene
+      if(file===F_BOOKS) D=data; else RATE=data;
+    }
+  }catch(e){ busy=false; toast(`Nicht hochgeladen: ${e.message==="Failed to fetch"?"keine Verbindung":e.message}. Bleibt gespeichert.`,true); return; }
+  busy=false; const open=dlg.open; renderAll(); if(open && curK!=null) renderRate(curK);
+  toast(LOCAL?"Hochgeladen ✓ (nur Vorschau)":"Hochgeladen ✓"); setTimeout(()=>{ if(!busy) $("toast").classList.add("hidden"); },2500);
+  if(PEND.length) autoT=setTimeout(flush,AUTO_MS);
 }
+$("upBtn").addEventListener("click",flush);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); });
 function toast(t,bad){ $("toastTxt").textContent=t; $("toast").classList.toggle("bad",!!bad); $("toastRetry").classList.toggle("hidden",!bad); $("toast").classList.remove("hidden"); }
-$("toastRetry").addEventListener("click",run);
-window.addEventListener("beforeunload",e=>{ if(Q.length){ e.preventDefault(); e.returnValue=""; } });
+$("toastRetry").addEventListener("click",flush);
 
 /* ---------- Anmelden ---------- */
 const ld=$("login");
-$("loginBtn").addEventListener("click",()=>{
-  if(EDIT()){ try{ localStorage.removeItem(TK); }catch(e){} location.reload(); return; }
+$("loginBtn").addEventListener("click",async()=>{
+  if(EDIT()){ await flush(); if(PEND.length) return; try{ localStorage.removeItem(TK); }catch(e){} location.reload(); return; }
   $("tokErr").textContent=""; $("tokIn").value=""; ld.showModal();
 });
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault(); TOKEN=$("tokIn").value.trim(); $("tokErr").textContent="Prüfe …";
-  try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; try{ localStorage.setItem(TK,TOKEN); }catch(e){} ld.close(); renderAll(); checkMigration(); }
+  try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; try{ localStorage.setItem(TK,TOKEN); }catch(e){} ld.close(); resume(); }
   catch(err){ TOKEN=""; $("tokErr").textContent=err.message; }
 });
-function checkMigration(){
-  let old={}; try{ old=JSON.parse(localStorage.getItem(LSK)||"{}"); }catch(e){}
-  const n=Object.keys(old).length; $("migRow").classList.toggle("hidden",!n || !EDIT()); if(!n) return;
-  $("migBtn").textContent=`In diesem Browser liegen noch ${n} alte Bewertungen. Ins Repo übernehmen`;
-  $("migBtn").onclick=()=>{ const fn=R=>mergeInto(R,old); fn(RATE); renderAll(); $("migRow").classList.add("hidden"); queue(F_RATE,fn,"Alte Bewertungen übernommen",()=>{ try{ localStorage.removeItem(LSK); }catch(e){} }); };
-}
+function resume(){ PEND.forEach(o=>runOp(o,D,RATE)); keepPend(); renderAll(); flush(); }
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click",e=>{
@@ -873,7 +987,7 @@ function openGuide(id){ const g=GUIDES[id]; if(!g) return; $("guideTitle").textC
 /* ---------- Start ---------- */
 async function load(){
   if(TOKEN){
-    try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; renderAll(); route(); checkMigration(); return; }
+    try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; resume(); route(); return; }
     catch(e){ toast(`Anmeldung: ${e.message}. Nur Ansicht.`,true); $("toastRetry").classList.add("hidden"); TOKEN=""; }
   }
   try{
