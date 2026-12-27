@@ -572,5 +572,82 @@
     "g": "2012"
    }
   ]
+ },
+ "Herr der Diebe": {
+  "r": [
+   {
+    "d": "2026-12-27",
+    "g": "2009"
+   }
+  ]
+ },
+ "Leo Tolstoi: Krieg und Frieden": {
+  "r": [
+   {
+    "s": {
+     "h": 7,
+     "sp": 6,
+     "f": 9,
+     "s": 8,
+     "w": 8,
+     "o": 8,
+     "t": 8
+    },
+    "wi": ["s", "t", "w", "f"],
+    "gf": 7,
+    "d": "2026-12-27",
+    "g": "2024"
+   }
+  ]
+ },
+ "John Katzenbach: Der Wolf": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
+ },
+ "Silvana De Mari: Der letzte Elf": {
+  "r": [
+   {
+    "d": "2026-12-27",
+    "g": "2010"
+   }
+  ]
+ },
+ "Megan Miranda: Tick Tack": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
+ },
+ "Mike Hughes, Ian M. Franks, Henriette Dancs: Essentials of Performance Analysis in Sport": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
+ },
+ "Christoph Biermann: Football Hackers": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
+ },
+ "Matthias Greulich, Elmar Neveling: Fußball-Taktik – Die Anatomie des modernen Spiels": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
+ },
+ "Marco Henseling, René Marić: Fußball durch Fußball": {
+  "r": [
+   {
+    "d": "2026-12-27"
+   }
+  ]
  }
 }
