@@ -1,0 +1,928 @@
+{
+ "stand": "2026-12-27",
+ "gruppen": [
+  {
+   "group": "Lieblingsautoren",
+   "authors": [
+    {
+     "id": "follett",
+     "author": "Ken Follett",
+     "genre": "Historische Romane und Spionagethriller",
+     "hue": 215,
+     "series": [
+      {
+       "name": "Kingsbridge",
+       "prio": 1,
+       "note": "„Der Morgen einer neuen Zeit“ ist die Vorgeschichte und kann auch zuerst gelesen werden.",
+       "books": [
+        ["Die Säulen der Erde", 1, 1],
+        ["Die Tore der Welt", 2, 1],
+        ["Das Fundament der Ewigkeit", 3, 1],
+        ["Der Morgen einer neuen Zeit", 4, 1],
+        ["Die Waffen des Lichts", 5, 1]
+       ]
+      },
+      {
+       "name": "Jahrhundert-Trilogie",
+       "prio": 1,
+       "books": [
+        ["Sturz der Titanen", 1, 1],
+        ["Winter der Welt", 2, 1],
+        ["Kinder der Freiheit", 3, 1]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 2,
+       "singles": true,
+       "books": [
+        ["Der Modigliani-Skandal", null, 0, 3],
+        ["Die Spur der Füchse", null, 1],
+        ["Die Nadel", null, 1],
+        ["Dreifach", null, 0],
+        ["Der Schlüssel zu Rebecca", null, 1],
+        ["Der Mann aus St. Petersburg", null, 0],
+        ["Auf den Schwingen des Adlers", null, 0, 3],
+        ["Die Löwen", null, 0],
+        ["Nacht über den Wassern", null, 0],
+        ["Die Pfeiler der Macht", null, 1],
+        ["Die Brücken der Freiheit", null, 0],
+        ["Der dritte Zwilling", null, 0],
+        ["Die Kinder von Eden", null, 1],
+        ["Das zweite Gedächtnis", null, 0],
+        ["Die Leopardin", null, 0],
+        ["Mitternachtsfalken", null, 0],
+        ["Eisfieber", null, 0],
+        ["Never – Die letzte Entscheidung", null, 0],
+        ["Stonehenge – Die Kathedrale der Zeit", null, 0, 1]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gable",
+     "author": "Rebecca Gablé",
+     "genre": "Historische Romane aus dem englischen und deutschen Mittelalter",
+     "hue": 350,
+     "series": [
+      {
+       "name": "Waringham-Saga",
+       "prio": 1,
+       "books": [
+        ["Das Lächeln der Fortuna", 1, 1],
+        ["Die Hüter der Rose", 2, 1],
+        ["Das Spiel der Könige", 3, 1],
+        ["Der dunkle Thron", 4, 1],
+        ["Der Palast der Meere", 5, 1],
+        ["Teufelskrone", 6, 1],
+        ["Drachenbanner", 7, 1]
+       ]
+      },
+      {
+       "name": "Helmsby",
+       "prio": 1,
+       "books": [
+        ["Das zweite Königreich", 1, 1],
+        ["Hiobs Brüder", 2, 0],
+        ["Rabenthron", 3, 0]
+       ]
+      },
+      {
+       "name": "Otto der Große",
+       "prio": 1,
+       "books": [
+        ["Das Haupt der Welt", 1, 1],
+        ["Die fremde Königin", 2, 1]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 2,
+       "singles": true,
+       "note": "„Der König der purpurnen Stadt“ spielt kurz vor der Waringham-Saga.",
+       "books": [
+        ["Der König der purpurnen Stadt", null, 1],
+        ["Die Siedler von Catan", null, 0, 3]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Von Ratlosen und Löwenherzen", "Ihr Sachbuch über das englische Mittelalter, unterhaltsam geschrieben", 3]
+     ]
+    },
+    {
+     "id": "grisham",
+     "author": "John Grisham",
+     "genre": "Justizthriller",
+     "hue": 200,
+     "series": [
+      {
+       "name": "Jake Brigance",
+       "prio": 1,
+       "note": "Nur ein Band fehlt, dann ist die Reihe komplett.",
+       "books": [
+        ["Die Jury", 1, 1],
+        ["Die Erbin", 2, 0],
+        ["Der Polizist", 3, 1],
+        ["Die Heimkehr", "+", 1]
+       ]
+      },
+      {
+       "name": "Mitch McDeere",
+       "prio": 2,
+       "books": [
+        ["Die Firma", 1, 0],
+        ["Die Entführung", 2, 0]
+       ]
+      },
+      {
+       "name": "Bruce Cable",
+       "prio": 2,
+       "books": [
+        ["Das Original", 1, 0],
+        ["Das Manuskript", 2, 0],
+        ["Die Legende", 3, 0]
+       ]
+      },
+      {
+       "name": "Whistler",
+       "prio": 2,
+       "books": [
+        ["Bestechung", 1, 0],
+        ["Der Verdächtige", 2, 0]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 2,
+       "singles": true,
+       "books": [
+        ["Die Akte", null, 0],
+        ["Der Klient", null, 0],
+        ["Die Kammer", null, 1],
+        ["Der Regenmacher", null, 1],
+        ["Das Urteil", null, 1],
+        ["Der Partner", null, 1],
+        ["Der Verrat", null, 1],
+        ["Das Testament", null, 1],
+        ["Die Bruderschaft", null, 1],
+        ["Die Farm", null, 1],
+        ["Das Fest", null, 0, 3],
+        ["Der Richter", null, 1],
+        ["Die Schuld", null, 1],
+        ["Der Coach", null, 1],
+        ["Die Liste", null, 1],
+        ["Die Begnadigung", null, 1],
+        ["Der Gefangene", null, 1],
+        ["Touchdown", null, 0, 3],
+        ["Berufung", null, 0],
+        ["Der Anwalt", null, 0],
+        ["Das Gesetz", null, 1],
+        ["Das Geständnis", null, 0],
+        ["Verteidigung", null, 1],
+        ["Das Komplott", null, 1],
+        ["Home Run", null, 0, 3],
+        ["Anklage", null, 0],
+        ["Der Gerechte", null, 0],
+        ["Forderung", null, 1],
+        ["Das Bekenntnis", null, 1],
+        ["Die Wächter", null, 1],
+        ["Das Talent", null, 0, 3],
+        ["Feinde", null, 0],
+        ["Das Vermächtnis", null, 0]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Weitere Autoren und Reihen",
+   "authors": [
+    {
+     "id": "cornwell",
+     "author": "Bernard Cornwell",
+     "genre": "Historische Romane",
+     "hue": 30,
+     "series": [
+      {
+       "name": "Uhtred-Saga",
+       "prio": 1,
+       "books": [
+        ["Das letzte Königreich", 1, 1],
+        ["Der weiße Reiter", 2, 1],
+        ["Die Herren des Nordens", 3, 1],
+        ["Schwertgesang", 4, 1],
+        ["Das brennende Land", 5, 1],
+        ["Der sterbende König", 6, 1],
+        ["Der Heidenfürst", 7, 1],
+        ["Der leere Thron", 8, 0],
+        ["Die dunklen Krieger", 9, 0],
+        ["Der Flammenträger", 10, 0],
+        ["Wolfskrieg", 11, 0],
+        ["Das Königsschwert", 12, 1],
+        ["Der Herr der Schlacht", 13, 0]
+       ]
+      },
+      {
+       "name": "Artus-Chroniken",
+       "prio": 1,
+       "note": "Neuere Ausgaben von Band 3 heißen „Arthurs letzter Schwur“.",
+       "books": [
+        ["Der Winterkönig", 1, 1],
+        ["Der Schattenfürst", 2, 1],
+        ["Excalibur", 3, 1]
+       ]
+      },
+      {
+       "name": "Die Bücher vom Heiligen Gral",
+       "prio": 2,
+       "note": "„1356“ ist eine lose Fortsetzung mit Thomas von Hookton.",
+       "books": [
+        ["Der Bogenschütze", 1, 1],
+        ["Der Wanderer", 2, 1],
+        ["Der Erzfeind", 3, 1],
+        ["1356", "+", 0]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Das Zeichen des Sieges", "Einzelroman über die Schlacht von Azincourt", 2],
+      ["Der Rebell", "Auftakt der Starbuck-Chroniken im amerikanischen Bürgerkrieg", 3]
+     ]
+    },
+    {
+     "id": "wolf",
+     "author": "Daniel Wolf",
+     "genre": "Historische Romane",
+     "hue": 40,
+     "series": [
+      {
+       "name": "Fleury-Saga",
+       "prio": 1,
+       "books": [
+        ["Das Salz der Erde", 1, 1],
+        ["Das Licht der Welt", 2, 0],
+        ["Das Gold des Meeres", 3, 0],
+        ["Die Gabe des Himmels", 4, 0]
+       ]
+      },
+      {
+       "name": "Templer-Reihe",
+       "prio": 2,
+       "books": [
+        ["Das Reich der Rose", 1, 0],
+        ["Der Thron der Lilie", 2, 0]
+       ]
+      },
+      {
+       "name": "Friesen-Saga",
+       "prio": 2,
+       "books": [
+        ["Im Zeichen des Löwen", 1, 0],
+        ["Im Bann des Adlers", 2, 0]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rowling",
+     "author": "J. K. Rowling",
+     "genre": "Fantasy",
+     "hue": 28,
+     "series": [
+      {
+       "name": "Harry Potter",
+       "prio": 1,
+       "note": "Nur ein Band fehlt, dann ist die Reihe komplett.",
+       "books": [
+        ["Der Stein der Weisen", 1, 1],
+        ["Die Kammer des Schreckens", 2, 1],
+        ["Der Gefangene von Askaban", 3, 0],
+        ["Der Feuerkelch", 4, 1],
+        ["Der Orden des Phönix", 5, 1],
+        ["Der Halbblutprinz", 6, 1],
+        ["Die Heiligtümer des Todes", 7, 1]
+       ]
+      },
+      {
+       "name": "Aus der Welt von Harry Potter",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Die Märchen von Beedle dem Barden", null, 1]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Harry Potter und das verwunschene Kind", "Das Theaterstück, spielt 19 Jahre nach Band 7", 3]
+     ]
+    },
+    {
+     "id": "collins",
+     "author": "Suzanne Collins",
+     "genre": "Dystopie und Jugendfantasy",
+     "hue": 15,
+     "series": [
+      {
+       "name": "Die Tribute von Panem",
+       "prio": 2,
+       "note": "Band 1–3 auf Deutsch im Schuber. Zusätzlich auf Englisch: The Hunger Games, Catching Fire. Die Vorgeschichte X ist die englische Ausgabe.",
+       "books": [
+        ["Tödliche Spiele", 1, 1],
+        ["Gefährliche Liebe", 2, 1],
+        ["Flammender Zorn", 3, 1],
+        ["Das Lied von Vogel und Schlange", "X", 1],
+        ["Der Tag bricht an", "L", 0, 4]
+       ]
+      },
+      {
+       "name": "Gregor",
+       "prio": 3,
+       "books": [
+        ["Gregor und die graue Prophezeiung", 1, 1],
+        ["Gregor und der Schlüssel zur Macht", 2, 1],
+        ["Gregor und der Spiegel der Wahrheit", 3, 1],
+        ["Gregor und der Fluch des Unterlandes", 4, 1],
+        ["Gregor und das Schwert des Kriegers", 5, 1]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "paolini",
+     "author": "Christopher Paolini",
+     "genre": "Fantasy",
+     "hue": 220,
+     "series": [
+      {
+       "name": "Eragon",
+       "prio": 1,
+       "books": [
+        ["Das Vermächtnis der Drachenreiter", 1, 1],
+        ["Der Auftrag des Ältesten", 2, 1],
+        ["Die Weisheit des Feuers", 3, 1],
+        ["Das Erbe der Macht", 4, 1]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Murtagh – Eine dunkle Bedrohung", "Spielt ein Jahr nach dem Ende von Eragon", 3]
+     ]
+    },
+    {
+     "id": "tolkien",
+     "author": "J. R. R. Tolkien",
+     "genre": "Fantasy",
+     "hue": 110,
+     "series": [
+      {
+       "name": "Der Herr der Ringe",
+       "prio": 1,
+       "books": [
+        ["Die Gefährten", 1, 1],
+        ["Die zwei Türme", 2, 1],
+        ["Die Rückkehr des Königs", 3, 1]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Der kleine Hobbit", null, 1]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Das Silmarillion", "Die Vorgeschichte von Mittelerde", 3]
+     ]
+    },
+    {
+     "id": "doyle",
+     "author": "Arthur Conan Doyle",
+     "genre": "Klassische Kriminalgeschichten",
+     "hue": 160,
+     "series": [
+      {
+       "name": "Sherlock Holmes",
+       "prio": 2,
+       "guide": "sherlock",
+       "note": "Der Original-Kanon von Doyle: 4 Romane und 5 Erzählbände in Erscheinungsreihenfolge. Der Anaconda-Sammelband enthält Band 3 bis 6 und zwei Geschichten aus Band 8.",
+       "books": [
+        ["Eine Studie in Scharlachrot", 1, 0],
+        ["Das Zeichen der Vier", 2, 0],
+        ["Die Abenteuer des Sherlock Holmes", 3, 1],
+        ["Die Memoiren des Sherlock Holmes", 4, 1],
+        ["Der Hund der Baskervilles", 5, 1],
+        ["Die Rückkehr des Sherlock Holmes", 6, 1],
+        ["Das Tal der Angst", 7, 0],
+        ["Seine Abschiedsvorstellung", 8, 0],
+        ["Sherlock Holmes’ Buch der Fälle", 9, 0]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "funke",
+     "author": "Cornelia Funke",
+     "genre": "Fantasy",
+     "hue": 5,
+     "series": [
+      {
+       "name": "Tintenwelt",
+       "prio": 3,
+       "books": [
+        ["Tintenherz", 1, 1],
+        ["Tintenblut", 2, 0],
+        ["Tintentod", 3, 0],
+        ["Die Farbe der Rache", 4, 0]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Herr der Diebe", null, 1]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "link",
+     "author": "Charlotte Link",
+     "genre": "Spannungs- und Familienromane",
+     "hue": 300,
+     "series": [
+      {
+       "name": "Sturmzeit-Trilogie",
+       "prio": 3,
+       "books": [
+        ["Sturmzeit", 1, 1],
+        ["Wilde Lupinen", 2, 0],
+        ["Die Stunde der Erben", 3, 0]
+       ]
+      },
+      {
+       "name": "Einzelbände",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Schattenspiel", null, 1],
+        ["Das andere Kind", null, 1],
+        ["Im Tal des Fuchses", null, 1]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riordan",
+     "author": "Rick Riordan",
+     "genre": "Jugendfantasy",
+     "hue": 195,
+     "series": [
+      {
+       "name": "Percy Jackson",
+       "prio": 4,
+       "books": [
+        ["Diebe im Olymp", 1, 0],
+        ["Im Bann des Zyklopen", 2, 0],
+        ["Der Fluch des Titanen", 3, 1],
+        ["Die Schlacht um das Labyrinth", 4, 0],
+        ["Die letzte Göttin", 5, 0],
+        ["Der Kelch der Götter", 6, 0],
+        ["Der Zorn der dreifachen Göttin", 7, 0]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riley",
+     "author": "Lucinda Riley",
+     "genre": "Familiensaga",
+     "hue": 265,
+     "series": [
+      {
+       "name": "Die sieben Schwestern",
+       "prio": 4,
+       "books": [
+        ["Die sieben Schwestern", 1, 1],
+        ["Die Sturmschwester", 2, 0],
+        ["Die Schattenschwester", 3, 0],
+        ["Die Perlenschwester", 4, 0],
+        ["Die Mondschwester", 5, 0],
+        ["Die Sonnenschwester", 6, 0],
+        ["Die verschwundene Schwester", 7, 0],
+        ["Atlas – Die Geschichte von Pa Salt", 8, 0]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Einzelbücher",
+   "authors": [
+    {
+     "id": "sonstiges",
+     "split": true,
+     "author": "Weitere Bücher im Regal",
+     "genre": "Einzelne Bücher von Autoren, die ich nicht gezielt sammle",
+     "hue": 180,
+     "series": [
+      {
+       "name": "Im Regal",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Leo Tolstoi: Krieg und Frieden", null, 1],
+        ["Homer: Ilias & Odyssee", null, 1],
+        ["John Katzenbach: Der Wolf", null, 1],
+        ["Silvana De Mari: Der letzte Elf", null, 1],
+        ["Jojo Moyes: Ein ganz neues Leben", null, 1],
+        ["Megan Miranda: Tick Tack", null, 1],
+        ["Carry Slee: Tanz im Rausch", null, 1],
+        ["Robert Louis Stevenson: Die Schatzinsel", null, 1]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Sachbücher",
+   "sect": "sach",
+   "authors": [
+    {
+     "id": "sach-fussball",
+     "split": true,
+     "author": "Fußball und Sport",
+     "genre": "Taktik, Datenanalyse und Sportpsychologie",
+     "hue": 145,
+     "series": [
+      {
+       "name": "Im Regal",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Mike Hughes, Ian M. Franks, Henriette Dancs: Essentials of Performance Analysis in Sport", null, 1],
+        ["Christoph Biermann: Football Hackers", null, 1],
+        ["Marco Henseling, René Marić: Fußball durch Fußball", null, 1],
+        ["Matthias Greulich, Elmar Neveling: Fußball-Taktik – Die Anatomie des modernen Spiels", null, 1],
+        ["Timo Jankowski: Matchplan Fußball", null, 1],
+        ["Ian Graham: How to Win the Premier League", null, 1],
+        ["Daniel Memmert, Dominik Raabe: Revolution im Profifußball", null, 1],
+        ["David Sumpter: Soccermatics", null, 1],
+        ["Chris Anderson, David Sally: The Numbers Game", null, 1],
+        ["Tobias Escher: Der Schlüssel zum Spiel", null, 1],
+        ["Tobias Escher: Die Zeit der Strategen", null, 1],
+        ["James Kerr: Das Geheimnis der All Blacks", null, 1],
+        ["Amit Katwala: The Athletic Brain", null, 1]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Tobias Escher: Vom Libero zur Doppelsechs", "Taktikgeschichte des deutschen Fußballs", 3]
+     ]
+    },
+    {
+     "id": "sach-gesellschaft",
+     "split": true,
+     "author": "Geschichte, Politik und Gesellschaft",
+     "genre": "Menschheitsgeschichte, Wirtschaft und politisches Engagement",
+     "hue": 255,
+     "series": [
+      {
+       "name": "Im Regal",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Yuval Noah Harari: Sapiens", null, 1],
+        ["Karl Marx: Das Kapital", null, 1],
+        ["Malala Yousafzai: Ich bin Malala", null, 1],
+        ["Greta Thunberg: No One Is Too Small to Make a Difference", null, 1]
+       ]
+      }
+     ],
+     "ideas": [
+      ["Yuval Noah Harari: Homo Deus", "Die Fortsetzung von Sapiens, ein Blick in die Zukunft", 3]
+     ]
+    },
+    {
+     "id": "sach-wissenschaft",
+     "split": true,
+     "author": "Wissenschaft und Technik",
+     "genre": "Naturwissenschaft, Mathematik und künstliche Intelligenz",
+     "hue": 205,
+     "series": [
+      {
+       "name": "Im Regal",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Lawrence M. Krauss: A Universe from Nothing", null, 1],
+        ["Richard Dawkins: The God Delusion", null, 1],
+        ["Niamh Nic Daéid, Christian Cole: Zahlen in 30 Sekunden", null, 1],
+        ["Andriy Burkov: The Hundred-Page Machine Learning Book", null, 1]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sach-kochen",
+     "split": true,
+     "author": "Kochen und Ernährung",
+     "genre": "Kochbücher und Ernährungsratgeber",
+     "hue": 25,
+     "series": [
+      {
+       "name": "Im Regal",
+       "prio": 3,
+       "singles": true,
+       "books": [
+        ["Martina Kittler: Expresskochen vegetarisch", null, 1],
+        ["Kamp, Schäfer: Gesund essen – Fruktosearm genießen", null, 1],
+        ["Käts Studentenküche", null, 1],
+        ["Probier’s mal vegetarisch", null, 1],
+        ["Koch dich glücklich! Lunch to go", null, 1],
+        ["Schokolade", null, 1],
+        ["Selber machen statt kaufen – Küche", null, 1],
+        ["Jessie Inchauspé: Der Glukose-Trick", null, 1]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Neu entdecken",
+   "authors": [
+    {
+     "id": "entdecken",
+     "author": "Passende neue Autoren",
+     "genre": "Historische Romane in der Art von Follett und Gablé",
+     "hue": 0,
+     "series": [],
+     "ideas": [
+      ["Noah Gordon: Der Medicus", "Ein englischer Junge wird im 11. Jahrhundert Arzt in Persien", 2],
+      ["Umberto Eco: Der Name der Rose", "Krimi in einer Abtei im 14. Jahrhundert", 3],
+      ["Sabine Ebert: Das Geheimnis der Hebamme", "Auftakt einer Mittelalter-Reihe aus Sachsen", 2],
+      ["Donna W. Cross: Die Päpstin", "Die Legende einer Frau auf dem Papstthron", 3],
+      ["Edward Rutherfurd: London", "Die Geschichte der Stadt über 2000 Jahre, erzählt über Familien", 3],
+      ["Hilary Mantel: Wölfe", "Thomas Cromwell am Hof Heinrichs VIII.", 3]
+     ]
+    }
+   ]
+  }
+ ],
+ "reihenInfo": {
+  "Kingsbridge": "Die fiktive Stadt Kingsbridge über rund 800 Jahre. Jeder Band spielt in einer anderen Epoche und ist für sich lesbar.",
+  "Jahrhundert-Trilogie": "Fünf Familien aus Deutschland, England, Russland, Wales und den USA durch das 20. Jahrhundert.",
+  "Waringham-Saga": "Die Adelsfamilie Waringham durch mehrere Jahrhunderte englischer Geschichte.",
+  "Helmsby": "Die Familie Helmsby im England der Normannenzeit.",
+  "Otto der Große": "Otto der Große und das ostfränkische Reich im 10. Jahrhundert.",
+  "Jake Brigance": "Anwalt Jake Brigance in der Kleinstadt Clanton, Mississippi.",
+  "Mitch McDeere": "Der Anwalt Mitch McDeere aus „Die Firma“.",
+  "Bruce Cable": "Buchhändler Bruce Cable auf Camino Island, Florida.",
+  "Whistler": "Ermittlerin Lacy Stoltz von der Richteraufsicht in Florida.",
+  "Uhtred-Saga": "Uhtred von Bebbanburg kämpft im 9. und 10. Jahrhundert zwischen Dänen und Sachsen um seine Heimat, während England entsteht. Vorlage der Serie „The Last Kingdom“.",
+  "Artus-Chroniken": "Die Artussage ohne Zauberglanz, erzählt vom Krieger Derfel.",
+  "Die Bücher vom Heiligen Gral": "Der Bogenschütze Thomas von Hookton im Hundertjährigen Krieg auf der Suche nach dem Gral.",
+  "Fleury-Saga": "Die Händlerfamilie Fleury in der lothringischen Stadt Varennes vom 12. bis 14. Jahrhundert. Jeder Band ist für sich lesbar.",
+  "Templer-Reihe": "Frankreich ab 1293: Der Ritter Constantin Fleury, die Goliardin Mélisande und ein Templer zwischen den Fronten von Papst und König.",
+  "Friesen-Saga": "Historische Familiensaga aus Friesland.",
+  "Harry Potter": "Harrys sieben Schuljahre in Hogwarts und der Kampf gegen Voldemort.",
+  "Die Tribute von Panem": "Jugendliche müssen in einem diktatorischen Zukunftsstaat in den Hungerspielen gegeneinander antreten.",
+  "Gregor": "Der elfjährige Gregor fällt in New York durch einen Schacht ins Unterland, eine Welt unter der Erde, und gerät dort in eine alte Prophezeiung.",
+  "Eragon": "Der Bauernjunge Eragon wird Drachenreiter und kämpft gegen den Tyrannen Galbatorix.",
+  "Der Herr der Ringe": "Frodo soll den Einen Ring im Schicksalsberg zerstören.",
+  "Tintenwelt": "Meggie und ihr Vater können Figuren aus Büchern herauslesen.",
+  "Sturmzeit-Trilogie": "Familiensaga über mehrere Generationen im Deutschland des 20. Jahrhunderts.",
+  "Percy Jackson": "Percy erfährt, dass er der Sohn Poseidons ist, und gerät in die Welt der griechischen Götter.",
+  "Die sieben Schwestern": "Nach dem Tod ihres Adoptivvaters Pa Salt suchen sechs Schwestern nach ihrer Herkunft. Jeder Band erzählt die Geschichte einer Schwester."
+ },
+ "buchInfo": {
+  "1356": ["1356", 2012, "Thomas von Hookton vor der Schlacht von Poitiers. Lose Fortsetzung der Gral-Trilogie."],
+  "Die Säulen der Erde": ["The Pillars of the Earth", 1989, "Der Bau einer Kathedrale im 12. Jahrhundert, mitten im Bürgerkrieg zwischen Stephan und Maud."],
+  "Die Tore der Welt": ["World Without End", 2007, "Kingsbridge im 14. Jahrhundert, zur Zeit der großen Pest."],
+  "Das Fundament der Ewigkeit": ["A Column of Fire", 2017, "Glaubenskriege und Geheimdienste im 16. Jahrhundert unter Elisabeth I."],
+  "Der Morgen einer neuen Zeit": ["The Evening and the Morning", 2020, "England um das Jahr 1000 und die Anfänge von Kingsbridge. Vorgeschichte zu „Die Säulen der Erde“."],
+  "Die Waffen des Lichts": ["The Armour of Light", 2023, "Kingsbridge zur Zeit der Industrialisierung und der Napoleonischen Kriege."],
+  "Sturz der Titanen": ["Fall of Giants", 2010, "Erster Weltkrieg, Russische Revolution und Frauenwahlrecht."],
+  "Winter der Welt": ["Winter of the World", 2012, "Die nächste Generation im Zweiten Weltkrieg."],
+  "Kinder der Freiheit": ["Edge of Eternity", 2014, "Kalter Krieg, Bürgerrechtsbewegung und Mauerfall."],
+  "Der Modigliani-Skandal": ["The Modigliani Scandal", 1976, "Die Jagd nach einem verschollenen Gemälde. Folletts früher Kunstkrimi."],
+  "Die Spur der Füchse": ["Paper Money", 1977, "Ein Tag in London zwischen Zeitungsredaktion, Finanzwelt und Unterwelt."],
+  "Die Nadel": ["Eye of the Needle", 1978, "Ein deutscher Spion kennt 1944 das Geheimnis der Invasion und strandet auf einer schottischen Insel."],
+  "Dreifach": ["Triple", 1979, "Ein Mossad-Agent soll 1968 heimlich Uran beschaffen."],
+  "Der Schlüssel zu Rebecca": ["The Key to Rebecca", 1980, "Ein deutscher Spion in Kairo 1942, verschlüsselt mit einem Roman."],
+  "Der Mann aus St. Petersburg": ["The Man from St Petersburg", 1982, "London 1914: Ein russischer Anarchist will Geheimverhandlungen vor dem Krieg sabotieren."],
+  "Auf den Schwingen des Adlers": ["On Wings of Eagles", 1983, "Tatsachenbericht über die Befreiung zweier Manager aus einem iranischen Gefängnis 1979."],
+  "Die Löwen": ["Lie Down with Lions", 1986, "Eine Engländerin zwischen zwei Männern im Afghanistan der 1980er Jahre."],
+  "Nacht über den Wassern": ["Night Over Water", 1991, "Der letzte Flug eines Luxus-Flugboots von England nach Amerika bei Kriegsbeginn 1939."],
+  "Die Pfeiler der Macht": ["A Dangerous Fortune", 1993, "Intrigen in einer Londoner Bankiersfamilie im 19. Jahrhundert."],
+  "Die Brücken der Freiheit": ["A Place Called Freedom", 1995, "Ein schottischer Bergarbeiter kämpft im 18. Jahrhundert um seine Freiheit, bis nach Virginia."],
+  "Der dritte Zwilling": ["The Third Twin", 1996, "Eine Forscherin stößt auf geheime Genexperimente."],
+  "Die Kinder von Eden": ["The Hammer of Eden", 1998, "Eine Sekte droht, in Kalifornien ein Erdbeben auszulösen."],
+  "Das zweite Gedächtnis": ["Code to Zero", 2000, "Ein Raketenforscher wacht 1958 ohne Erinnerung auf."],
+  "Die Leopardin": ["Jackdaws", 2001, "Ein Kommando aus Frauen soll vor dem D-Day eine Telefonzentrale in Frankreich sprengen."],
+  "Mitternachtsfalken": ["Hornet Flight", 2002, "Zwei junge Dänen wollen 1941 deutsche Radargeheimnisse nach England bringen."],
+  "Eisfieber": ["Whiteout", 2004, "Aus einem Hochsicherheitslabor wird an Weihnachten ein tödliches Virus gestohlen."],
+  "Never – Die letzte Entscheidung": ["Never", 2021, "Eine Kette kleiner Krisen droht in einen Weltkrieg zu münden."],
+  "Stonehenge – Die Kathedrale der Zeit": ["Circle of Days", 2025, "Der Bau von Stonehenge in der Jungsteinzeit."],
+  "Das Lächeln der Fortuna": [null, 1997, "Robin of Waringham im 14. Jahrhundert, zur Zeit des Hundertjährigen Krieges."],
+  "Die Hüter der Rose": [null, 2005, "Johns Weg im 15. Jahrhundert, zwischen Frankreich-Feldzügen und Hofintrigen."],
+  "Das Spiel der Könige": [null, 2007, "Die Waringhams in den Rosenkriegen."],
+  "Der dunkle Thron": [null, 2011, "Nick of Waringham am Hof Heinrichs VIII."],
+  "Der Palast der Meere": [null, 2015, "Die Waringhams im Zeitalter Elisabeths I."],
+  "Teufelskrone": [null, 2019, "Die Zeit von Richard Löwenherz und Johann Ohneland. Spielt vor allen anderen Bänden."],
+  "Drachenbanner": [null, 2022, "Die Waringhams im 13. Jahrhundert, Fortsetzung von „Teufelskrone“."],
+  "Das zweite Königreich": [null, 2000, "Caedmon of Helmsby erlebt 1066 die normannische Eroberung Englands."],
+  "Hiobs Brüder": [null, 2009, "Die Helmsbys im 12. Jahrhundert, zur Zeit des Thronstreits zwischen Stephan und Maud."],
+  "Rabenthron": [null, 2025, "Der neueste Band der Helmsby-Reihe."],
+  "Das Haupt der Welt": [null, 2013, "Der junge Otto wird König und muss sein Reich zusammenhalten."],
+  "Die fremde Königin": [null, 2017, "Otto, Königin Adelheid und der Weg zur Kaiserkrone."],
+  "Der König der purpurnen Stadt": [null, 2002, "Ein junger Kaufmann im London Eduards III. Spielt kurz vor der Waringham-Saga."],
+  "Die Siedler von Catan": [null, 2003, "Wikinger besiedeln eine unbekannte Insel. Roman zum Brettspiel."],
+  "Die Jury": ["A Time to Kill", 1989, "Ein Vater rächt seine Tochter, Jake Brigance verteidigt ihn. Grishams erster Roman."],
+  "Die Erbin": ["Sycamore Row", 2013, "Ein umstrittenes Testament spaltet Clanton. Jake Brigance übernimmt den Fall."],
+  "Der Polizist": ["A Time for Mercy", 2020, "Jake verteidigt einen Jungen, der einen Polizisten erschossen hat."],
+  "Die Heimkehr": ["Sparring Partners", 2022, "Drei Kurzromane, einer davon mit Jake Brigance."],
+  "Die Firma": ["The Firm", 1991, "Ein junger Anwalt merkt, dass seine Traumkanzlei für die Mafia arbeitet."],
+  "Die Entführung": ["The Exchange", 2023, "Mitch McDeere 15 Jahre später: Eine Kollegin wird in Libyen entführt."],
+  "Das Original": ["Camino Island", 2017, "Gestohlene Manuskripte von F. Scott Fitzgerald und ein Buchhändler unter Verdacht."],
+  "Das Manuskript": ["Camino Winds", 2020, "Nach einem Hurrikan wird ein Autor tot aufgefunden."],
+  "Die Legende": ["Camino Ghosts", 2024, "Die Geschichte einer verlassenen Insel und ihrer letzten Bewohnerin."],
+  "Bestechung": ["The Whistler", 2016, "Eine Ermittlerin deckt eine korrupte Richterin auf."],
+  "Der Verdächtige": ["The Judge's List", 2021, "Ein Serienmörder, der Richter ist."],
+  "Die Akte": ["The Pelican Brief", 1992, "Eine Jurastudentin ahnt, wer hinter den Morden an zwei Verfassungsrichtern steckt."],
+  "Der Klient": ["The Client", 1993, "Ein elfjähriger Junge kennt das Geheimnis eines Mafiamords."],
+  "Die Kammer": ["The Chamber", 1994, "Ein junger Anwalt verteidigt seinen Großvater in der Todeszelle."],
+  "Der Regenmacher": ["The Rainmaker", 1995, "Ein Berufsanfänger gegen einen Versicherungskonzern."],
+  "Das Urteil": ["The Runaway Jury", 1996, "Eine Jury wird in einem Prozess gegen die Tabakindustrie manipuliert."],
+  "Der Partner": ["The Partner", 1997, "Ein Anwalt täuscht seinen Tod vor und verschwindet mit 90 Millionen Dollar."],
+  "Der Verrat": ["The Street Lawyer", 1998, "Ein Wirtschaftsanwalt wechselt die Seite und vertritt Obdachlose."],
+  "Das Testament": ["The Testament", 1999, "Ein Milliardär vererbt alles einer Missionarin im brasilianischen Pantanal."],
+  "Die Bruderschaft": ["The Brethren", 2000, "Drei verurteilte Richter erpressen aus dem Gefängnis heraus."],
+  "Die Farm": ["A Painted House", 2001, "Ein Sommer auf einer Baumwollfarm in Arkansas 1952. Kein Justizroman."],
+  "Das Fest": ["Skipping Christmas", 2001, "Ein Ehepaar will Weihnachten einfach ausfallen lassen. Komödie."],
+  "Der Richter": ["The Summons", 2002, "Nach dem Tod seines Vaters findet ein Juraprofessor drei Millionen Dollar in bar."],
+  "Die Schuld": ["The King of Torts", 2003, "Ein Pflichtverteidiger wird reicher Sammelklagen-Anwalt."],
+  "Der Coach": ["Bleachers", 2003, "Ehemalige Football-Spieler versammeln sich am Sterbebett ihres Trainers."],
+  "Die Liste": ["The Last Juror", 2004, "Ein junger Zeitungsverleger in Clanton und ein Mordprozess in den 1970ern."],
+  "Die Begnadigung": ["The Broker", 2005, "Ein begnadigter Lobbyist wird in Italien versteckt und gejagt."],
+  "Der Gefangene": ["The Innocent Man", 2006, "Sachbuch über einen echten Justizirrtum in Oklahoma."],
+  "Touchdown": ["Playing for Pizza", 2007, "Ein Football-Profi landet in einer italienischen Amateurliga."],
+  "Berufung": ["The Appeal", 2008, "Ein Konzern kauft sich einen Richter am Obersten Gericht."],
+  "Der Anwalt": ["The Associate", 2009, "Ein Jurastudent wird erpresst, in einer Großkanzlei zu spionieren."],
+  "Das Gesetz": ["Ford County", 2009, "Erzählungen aus dem Bezirk um Clanton."],
+  "Das Geständnis": ["The Confession", 2010, "Ein Unschuldiger soll hingerichtet werden, der wahre Täter meldet sich."],
+  "Verteidigung": ["The Litigators", 2011, "Eine kleine Kanzlei wagt eine Sammelklage gegen einen Pharmakonzern."],
+  "Das Komplott": ["The Racketeer", 2012, "Ein Häftling weiß, wer einen Bundesrichter ermordet hat."],
+  "Home Run": ["Calico Joe", 2012, "Ein Baseballspiel und seine Folgen. Kein Justizroman."],
+  "Anklage": ["Gray Mountain", 2014, "Eine New Yorker Anwältin kämpft in den Appalachen gegen die Kohleindustrie."],
+  "Der Gerechte": ["Rogue Lawyer", 2015, "Ein Strafverteidiger, der die Fälle nimmt, die sonst keiner will."],
+  "Forderung": ["The Rooster Bar", 2017, "Drei Jurastudenten wehren sich gegen Studienkredit-Betrug."],
+  "Das Bekenntnis": ["The Reckoning", 2018, "Ein Kriegsheld erschießt 1946 den Pfarrer und schweigt über sein Motiv."],
+  "Die Wächter": ["The Guardians", 2019, "Ein Anwalt kämpft für unschuldig Verurteilte."],
+  "Das Talent": ["Sooley", 2021, "Ein junger Basketballer aus dem Südsudan. Kein Justizroman."],
+  "Feinde": ["The Boys from Biloxi", 2022, "Zwei Jugendfreunde, einer wird Staatsanwalt, der andere Mafioso."],
+  "Das Vermächtnis": ["The Widow", 2025, "Ein Kleinstadtanwalt gerät in einen Mordfall um eine wohlhabende Witwe."],
+  "Das letzte Königreich": ["The Last Kingdom", 2004],
+  "Der weiße Reiter": ["The Pale Horseman", 2005],
+  "Die Herren des Nordens": ["The Lords of the North", 2006],
+  "Schwertgesang": ["Sword Song", 2007],
+  "Das brennende Land": ["The Burning Land", 2009],
+  "Der sterbende König": ["Death of Kings", 2011],
+  "Der Heidenfürst": ["The Pagan Lord", 2013],
+  "Der leere Thron": ["The Empty Throne", 2014],
+  "Die dunklen Krieger": ["Warriors of the Storm", 2015],
+  "Der Flammenträger": ["The Flame Bearer", 2016],
+  "Wolfskrieg": ["War of the Wolf", 2018],
+  "Das Königsschwert": ["Sword of Kings", 2019],
+  "Der Herr der Schlacht": ["War Lord", 2020, "Der letzte Band der Saga."],
+  "Der Winterkönig": ["The Winter King", 1995],
+  "Der Schattenfürst": ["Enemy of God", 1996],
+  "Excalibur": ["Excalibur", 1997, "Neuere Ausgaben heißen „Arthurs letzter Schwur“."],
+  "Der Bogenschütze": ["Harlequin", 2000],
+  "Der Wanderer": ["Vagabond", 2002],
+  "Der Erzfeind": ["Heretic", 2003],
+  "Das Salz der Erde": [null, 2013, "Salzhändler Michel de Fleury will seine Stadt 1187 von einem korrupten Bischof befreien."],
+  "Das Licht der Welt": [null, 2014, "Buchmaler Rémy Fleury träumt 1218 von einer Schule für alle."],
+  "Das Gold des Meeres": [null, 2016, "Die Gebrüder Fleury im Jahr 1260, mit einer Reise bis an den Rand der bekannten Welt."],
+  "Die Gabe des Himmels": [null, 2018, "Medizinstudent Adrien Fleury kehrt 1346 heim, kurz bevor die Pest kommt."],
+  "Der Stein der Weisen": ["Philosopher's Stone", 1997],
+  "Die Kammer des Schreckens": ["Chamber of Secrets", 1998],
+  "Der Gefangene von Askaban": ["Prisoner of Azkaban", 1999, "Sirius Black bricht aus Askaban aus. Viele halten ihn für den besten Band der Reihe."],
+  "Der Feuerkelch": ["Goblet of Fire", 2000],
+  "Der Orden des Phönix": ["Order of the Phoenix", 2003],
+  "Der Halbblutprinz": ["Half-Blood Prince", 2005],
+  "Die Heiligtümer des Todes": ["Deathly Hallows", 2007],
+  "Robert Louis Stevenson: Die Schatzinsel": ["Treasure Island", 1883, "Der junge Jim Hawkins findet eine Schatzkarte und sticht mit Piraten in See."],
+  "Die Märchen von Beedle dem Barden": ["The Tales of Beedle the Bard", 2008, "Zauberermärchen aus der Welt von Harry Potter."],
+  "Tödliche Spiele": ["The Hunger Games", 2008],
+  "Gefährliche Liebe": ["Catching Fire", 2009],
+  "Flammender Zorn": ["Mockingjay", 2010],
+  "Gregor und die graue Prophezeiung": ["Gregor the Overlander", 2003],
+  "Gregor und der Schlüssel zur Macht": ["Gregor and the Prophecy of Bane", 2004],
+  "Gregor und der Spiegel der Wahrheit": ["Gregor and the Curse of the Warmbloods", 2005],
+  "Gregor und der Fluch des Unterlandes": ["Gregor and the Marks of Secret", 2006],
+  "Gregor und das Schwert des Kriegers": ["Gregor and the Code of Claw", 2007],
+  "Das Lied von Vogel und Schlange": ["The Ballad of Songbirds and Snakes", 2020, "Der junge Coriolanus Snow, 64 Jahre vor Katniss."],
+  "Der Tag bricht an": ["Sunrise on the Reaping", 2025, "Haymitch Abernathy bei den 50. Hungerspielen, 24 Jahre vor Katniss."],
+  "Das Vermächtnis der Drachenreiter": ["Eragon", 2002],
+  "Der Auftrag des Ältesten": ["Eldest", 2005],
+  "Die Weisheit des Feuers": ["Brisingr", 2008],
+  "Das Erbe der Macht": ["Inheritance", 2011],
+  "Die Gefährten": ["The Fellowship of the Ring", 1954],
+  "Die zwei Türme": ["The Two Towers", 1954],
+  "Die Rückkehr des Königs": ["The Return of the King", 1955],
+  "Der kleine Hobbit": ["The Hobbit", 1937, "Bilbo zieht mit Zwergen los, um einen Drachenschatz zu holen. Vorgeschichte zum Herrn der Ringe."],
+  "Eine Studie in Scharlachrot": ["A Study in Scarlet", 1887, "Roman. Der allererste Fall: Watson lernt Holmes kennen."],
+  "Das Zeichen der Vier": ["The Sign of the Four", 1890, "Roman um einen Schatz aus Indien. Watson lernt seine spätere Frau kennen."],
+  "Die Abenteuer des Sherlock Holmes": ["The Adventures of Sherlock Holmes", 1892, "12 Erzählungen, u. a. „Der Bund der Rothaarigen“ und „Das getupfte Band“. Im Anaconda-Band komplett."],
+  "Die Memoiren des Sherlock Holmes": ["The Memoirs of Sherlock Holmes", 1894, "Erzählungen bis zum Kampf mit Moriarty am Reichenbachfall. Im Anaconda-Band bis auf „Die Pappschachtel“ enthalten."],
+  "Der Hund der Baskervilles": ["The Hound of the Baskervilles", 1902, "Der berühmteste Roman. Spielt zeitlich vor Holmes’ scheinbarem Tod. Im Anaconda-Band enthalten."],
+  "Die Rückkehr des Sherlock Holmes": ["The Return of Sherlock Holmes", 1905, "13 Erzählungen nach Holmes’ Rückkehr. Im Anaconda-Band komplett."],
+  "Das Tal der Angst": ["The Valley of Fear", 1915, "Der letzte Roman, wieder mit Moriarty im Hintergrund."],
+  "Seine Abschiedsvorstellung": ["His Last Bow", 1917, "8 Erzählungen. Im Anaconda-Band sind nur zwei davon enthalten."],
+  "Sherlock Holmes’ Buch der Fälle": ["The Case-Book of Sherlock Holmes", 1927, "Die letzten 12 Erzählungen."],
+  "Tintenherz": [null, 2003],
+  "Tintenblut": [null, 2005],
+  "Tintentod": [null, 2007],
+  "Die Farbe der Rache": [null, 2023],
+  "Herr der Diebe": [null, 2000, "Zwei Brüder fliehen nach Venedig und schließen sich einer Kinderbande an."],
+  "Das andere Kind": [null, 2009],
+  "Im Tal des Fuchses": [null, 2012],
+  "Diebe im Olymp": ["The Lightning Thief", 2005],
+  "Im Bann des Zyklopen": ["The Sea of Monsters", 2006],
+  "Der Fluch des Titanen": ["The Titan's Curse", 2007],
+  "Die Schlacht um das Labyrinth": ["The Battle of the Labyrinth", 2008],
+  "Die letzte Göttin": ["The Last Olympian", 2009],
+  "Der Kelch der Götter": ["The Chalice of the Gods", 2023],
+  "Der Zorn der dreifachen Göttin": ["Wrath of the Triple Goddess", 2024],
+  "Die sieben Schwestern": ["The Seven Sisters", 2014],
+  "Die Sturmschwester": ["The Storm Sister", 2015],
+  "Die Schattenschwester": ["The Shadow Sister", 2016],
+  "Die Perlenschwester": ["The Pearl Sister", 2017],
+  "Die Mondschwester": ["The Moon Sister", 2018],
+  "Die Sonnenschwester": ["The Sun Sister", 2019],
+  "Die verschwundene Schwester": ["The Missing Sister", 2021],
+  "Atlas – Die Geschichte von Pa Salt": ["Atlas: The Story of Pa Salt", 2023, "Der Abschluss: die Geschichte des Vaters."]
+ },
+ "tags": {
+  "autor": {
+   "follett": ["Thriller"],
+   "gable": ["Historischer Roman"],
+   "grisham": ["Thriller"],
+   "cornwell": ["Historischer Roman"],
+   "wolf": ["Historischer Roman"],
+   "rowling": ["Fantasy", "Jugendbuch"],
+   "collins": ["Dystopie und Sci-Fi", "Jugendbuch"],
+   "paolini": ["Fantasy", "Jugendbuch"],
+   "tolkien": ["Fantasy"],
+   "doyle": ["Krimi", "Klassiker"],
+   "funke": ["Fantasy", "Jugendbuch"],
+   "link": ["Krimi"],
+   "riordan": ["Fantasy", "Abenteuer", "Jugendbuch"],
+   "riley": ["Familiensaga"],
+   "entdecken": ["Historischer Roman"]
+  },
+  "reihe": {
+   "Kingsbridge": ["Historischer Roman"],
+   "Jahrhundert-Trilogie": ["Historischer Roman"],
+   "Gregor": ["Fantasy", "Abenteuer", "Jugendbuch"],
+   "Sturmzeit-Trilogie": ["Familiensaga", "Historischer Roman"],
+   "Der Herr der Ringe": ["Fantasy", "Klassiker"]
+  },
+  "buch": {
+   "Die Nadel": ["Thriller", "Historischer Roman"],
+   "Der Schlüssel zu Rebecca": ["Thriller", "Historischer Roman"],
+   "Der Mann aus St. Petersburg": ["Thriller", "Historischer Roman"],
+   "Nacht über den Wassern": ["Thriller", "Historischer Roman"],
+   "Mitternachtsfalken": ["Thriller", "Historischer Roman"],
+   "Die Leopardin": ["Thriller", "Historischer Roman"],
+   "Die Pfeiler der Macht": ["Historischer Roman"],
+   "Die Brücken der Freiheit": ["Historischer Roman"],
+   "Stonehenge – Die Kathedrale der Zeit": ["Historischer Roman"],
+   "Touchdown": ["Gegenwartsroman"],
+   "Home Run": ["Gegenwartsroman"],
+   "Das Fest": ["Gegenwartsroman"],
+   "Der Coach": ["Gegenwartsroman"],
+   "Die Farm": ["Gegenwartsroman"],
+   "Der kleine Hobbit": ["Fantasy", "Abenteuer"],
+   "Herr der Diebe": ["Abenteuer", "Jugendbuch"],
+   "Von Ratlosen und Löwenherzen": [],
+   "Umberto Eco: Der Name der Rose": ["Historischer Roman", "Krimi"],
+   "Leo Tolstoi: Krieg und Frieden": ["Klassiker", "Historischer Roman"],
+   "Homer: Ilias & Odyssee": ["Klassiker"],
+   "John Katzenbach: Der Wolf": ["Thriller"],
+   "Silvana De Mari: Der letzte Elf": ["Fantasy", "Jugendbuch"],
+   "Jojo Moyes: Ein ganz neues Leben": ["Gegenwartsroman"],
+   "Megan Miranda: Tick Tack": ["Thriller"],
+   "Carry Slee: Tanz im Rausch": ["Jugendbuch", "Gegenwartsroman"],
+   "Robert Louis Stevenson: Die Schatzinsel": ["Klassiker", "Abenteuer"]
+  }
+ }
+}
