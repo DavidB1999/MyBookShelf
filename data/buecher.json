@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27",
+ "stand": "2026-12-28",
  "gruppen": [
   {
    "group": "Lieblingsautoren",
@@ -543,7 +543,8 @@
         ["Jojo Moyes: Ein ganz neues Leben", null, 1],
         ["Megan Miranda: Tick Tack", null, 1],
         ["Carry Slee: Tanz im Rausch", null, 1],
-        ["Robert Louis Stevenson: Die Schatzinsel", null, 1]
+        ["Robert Louis Stevenson: Die Schatzinsel", null, 1],
+        ["Kenji Ueda: Der kleine Laden des Herrn Takarada", null, 1]
        ]
       }
      ]
@@ -869,7 +870,8 @@
   "Die Mondschwester": ["The Moon Sister", 2018],
   "Die Sonnenschwester": ["The Sun Sister", 2019],
   "Die verschwundene Schwester": ["The Missing Sister", 2021],
-  "Atlas – Die Geschichte von Pa Salt": ["Atlas: The Story of Pa Salt", 2023, "Der Abschluss: die Geschichte des Vaters."]
+  "Atlas – Die Geschichte von Pa Salt": ["Atlas: The Story of Pa Salt", 2023, "Der Abschluss: die Geschichte des Vaters."],
+  "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Ginza Shihodo Stationery", 2025, "In einer lauschigen Ecke im Tokioter Stadtteil Ginza befindet sich der kleine Schreibwarenladen Shihodo, ein Ort der Zuflucht im hektischen Großstadttreiben. Hier empfängt Herr Takarada seine Kunden mit viel Wärme und Herzlichkeit. Sein feines Gespür verrät ihm stets, wer von Sorgen und Nöten geplagt ist. Jene lädt er ein, einen Moment innezuhalten und einen Brief zu schreiben, um verborgene Erinnerungen, geheime Sehnsüchte oder kleine Geheimnisse zu ergründen. Die Schicksale der Menschen, die Herrn Takaradas Einladung annehmen, könnten nicht unterschiedlicher sein, doch eines vereint sie: der Mut, eine Entscheidung treffen zu wollen, die ihrem Leben eine neue Wendung gibt."]
  },
  "tags": {
   "autor": {
@@ -922,7 +924,8 @@
    "Jojo Moyes: Ein ganz neues Leben": ["Gegenwartsroman"],
    "Megan Miranda: Tick Tack": ["Thriller"],
    "Carry Slee: Tanz im Rausch": ["Jugendbuch", "Gegenwartsroman"],
-   "Robert Louis Stevenson: Die Schatzinsel": ["Klassiker", "Abenteuer"]
+   "Robert Louis Stevenson: Die Schatzinsel": ["Klassiker", "Abenteuer"],
+   "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Gegenwartsroman"]
   }
  }
 }
