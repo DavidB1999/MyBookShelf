@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "gruppen": [
   {
    "group": "Lieblingsautoren",
@@ -602,7 +602,8 @@
         ["Yuval Noah Harari: Sapiens", null, 1],
         ["Karl Marx: Das Kapital", null, 1],
         ["Malala Yousafzai: Ich bin Malala", null, 1],
-        ["Greta Thunberg: No One Is Too Small to Make a Difference", null, 1]
+        ["Greta Thunberg: No One Is Too Small to Make a Difference", null, 1],
+        ["A. J. Jacobs: Die Bibel und ich: Von einem, der auszog, das Buch der Bücher wörtlich zu nehmen", null, 0, 2]
        ]
       }
      ],
@@ -871,7 +872,8 @@
   "Die Sonnenschwester": ["The Sun Sister", 2019],
   "Die verschwundene Schwester": ["The Missing Sister", 2021],
   "Atlas – Die Geschichte von Pa Salt": ["Atlas: The Story of Pa Salt", 2023, "Der Abschluss: die Geschichte des Vaters."],
-  "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Ginza Shihodo Stationery", 2025, "In einer lauschigen Ecke im Tokioter Stadtteil Ginza befindet sich der kleine Schreibwarenladen Shihodo, ein Ort der Zuflucht im hektischen Großstadttreiben. Hier empfängt Herr Takarada seine Kunden mit viel Wärme und Herzlichkeit. Sein feines Gespür verrät ihm stets, wer von Sorgen und Nöten geplagt ist. Jene lädt er ein, einen Moment innezuhalten und einen Brief zu schreiben, um verborgene Erinnerungen, geheime Sehnsüchte oder kleine Geheimnisse zu ergründen. Die Schicksale der Menschen, die Herrn Takaradas Einladung annehmen, könnten nicht unterschiedlicher sein, doch eines vereint sie: der Mut, eine Entscheidung treffen zu wollen, die ihrem Leben eine neue Wendung gibt."]
+  "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Ginza Shihodo Stationery", 2025, "In einer lauschigen Ecke im Tokioter Stadtteil Ginza befindet sich der kleine Schreibwarenladen Shihodo, ein Ort der Zuflucht im hektischen Großstadttreiben. Hier empfängt Herr Takarada seine Kunden mit viel Wärme und Herzlichkeit. Sein feines Gespür verrät ihm stets, wer von Sorgen und Nöten geplagt ist. Jene lädt er ein, einen Moment innezuhalten und einen Brief zu schreiben, um verborgene Erinnerungen, geheime Sehnsüchte oder kleine Geheimnisse zu ergründen. Die Schicksale der Menschen, die Herrn Takaradas Einladung annehmen, könnten nicht unterschiedlicher sein, doch eines vereint sie: der Mut, eine Entscheidung treffen zu wollen, die ihrem Leben eine neue Wendung gibt."],
+  "A. J. Jacobs: Die Bibel und ich: Von einem, der auszog, das Buch der Bücher wörtlich zu nehmen": [null, 2009]
  },
  "tags": {
   "autor": {
