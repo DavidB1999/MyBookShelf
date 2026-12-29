@@ -80,6 +80,24 @@ details.wgroup>summary h3::after{content:" ▸"; color:var(--muted); font-size:1
 .ri .tag,.ri .sc{grid-row:1 / span 2; grid-column:3}
 .sc{font-family:"Alegreya",Georgia,serif; font-weight:700; font-size:1.35rem; min-width:2.2rem; text-align:right}
 .rtg{font-style:italic}
+.whos{display:flex; gap:.25rem; grid-row:1 / span 2; grid-column:3; align-self:center}
+.who{flex:none; font-style:normal; font-size:.72rem; font-weight:700; width:1.5rem; height:1.5rem; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:var(--muted); box-shadow:inset 0 0 0 1.5px var(--line)}
+.who.p1{background:var(--p1-bg); color:var(--p1); box-shadow:inset 0 0 0 1.5px var(--p1)} .who.p2{background:var(--p2-bg); color:var(--p2); box-shadow:inset 0 0 0 1.5px var(--p2)}
+.who.p3{background:var(--p3-bg); color:var(--p3); box-shadow:inset 0 0 0 1.5px var(--p3)} .who.p4{background:var(--p4-bg); color:var(--p4); box-shadow:inset 0 0 0 1.5px var(--p4)}
+.statrow{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.1rem; margin:0 0 1rem}
+.wishes{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem} .wishes:empty{display:none}
+.wrow{display:inline-flex; gap:.4rem; align-items:center; font-size:.9rem} .wv{color:var(--muted)}
+.wrow select{font:inherit; font-size:.88rem; padding:.2rem .4rem; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
+.ptabs{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding-top:.8rem; margin-bottom:.7rem; border-top:1px solid var(--line)}
+.ptab{font:inherit; display:inline-flex; align-items:center; gap:.45rem; padding:.2rem .85rem .2rem .25rem; border-radius:999px; border:1.5px solid var(--line); background:none; color:var(--muted); cursor:pointer}
+.ptab b{font-family:"Alegreya",Georgia,serif; font-size:1.1rem; color:var(--muted)}
+.ptab[aria-selected="true"]{border-color:var(--ink)} .ptab[aria-selected="true"] b{color:var(--ink)} .ptab[aria-selected="true"] .who{background:var(--ink); color:var(--paper); box-shadow:none}
+.pboth{margin-left:auto; color:var(--muted); font-size:.9rem; white-space:nowrap} .pboth b{font-family:"Alegreya",Georgia,serif; font-size:1.35rem; color:var(--ink); margin-left:.2rem}
+.ps{display:inline-flex; align-items:center; gap:.3rem} .ps .who{width:1.3rem; height:1.3rem; font-size:.66rem}
+.row2w{display:grid; grid-template-columns:1fr 1fr; gap:.6rem} .row2w>*{min-width:0}
+.lockrow{display:flex; gap:.4rem; align-items:center; font-size:.85rem; color:var(--muted); margin-top:.3rem}
+#wunschliste .ctrl{margin:.6rem 0 0}
+.rsc{grid-column:2; display:flex; flex-wrap:wrap; gap:0 .9rem; font-size:.85rem; color:var(--muted)} .rsc b{color:var(--ink)} .rsc span{white-space:nowrap}
 .tag{font-size:.75rem; font-weight:700; padding:.05rem .5rem; border-radius:999px; white-space:nowrap; align-self:center}
 .tag.own{background:var(--paper); color:var(--owned)}
 .tag.p1{background:var(--p1-bg); color:var(--p1)} .tag.p2{background:var(--p2-bg); color:var(--p2)} .tag.p3{background:var(--p3-bg); color:var(--p3)} .tag.p4{background:var(--p4-bg); color:var(--p4)}
@@ -162,7 +180,8 @@ dialog::backdrop{background:rgba(10,15,18,.5)}
 .rb.ghost{background:none; color:var(--ink); border-color:var(--line)}
 .rb.danger{background:none; color:var(--bad); border-color:var(--bad)}
 .rb:disabled{opacity:.4; cursor:default}
-.rsum{margin:0 0 .1rem; font-size:1.02rem} .rsum b{font-size:1.7rem} .rsum .sep{margin:0 .6rem; color:var(--muted)}
+.rsum{margin:0 0 .1rem; font-size:1.02rem} .rsum b{font-size:1.7rem} .rsum .sep{margin:0 .6rem; color:var(--muted)} .rpart{color:var(--muted); white-space:nowrap}
+.rhead .rhp b{font-size:1.05rem}
 .bd{display:grid; grid-template-columns:auto 1fr auto; gap:.3rem .7rem; align-items:center; font-size:.88rem; margin:.6rem 0 .4rem}
 .bar{height:8px; background:var(--paper); border-radius:4px; overflow:hidden} .bar i{display:block; height:100%; background:var(--owned); border-radius:4px} .bar.like i{background:var(--p2)}
 .bv{white-space:nowrap; color:var(--muted)} .bv b{color:var(--ink)} .x2{font-style:normal; font-size:.75rem; color:var(--p1); font-weight:700}
@@ -246,7 +265,8 @@ footer p{margin:0 0 .4rem}
   </section>
 
   <section class="part" id="wunschliste">
-    <p class="intro">Wer mir ein Buch schenken möchte: Am meisten freue ich mich über alles, was „Ganz oben“ steht. Am liebsten habe ich Taschenbücher, und gebraucht ist immer willkommen.</p>
+    <p class="intro">Wer uns ein Buch schenken möchte: Am meisten freuen wir uns über alles, was „Ganz oben“ steht. Am liebsten haben wir Taschenbücher, und gebraucht ist immer willkommen.</p>
+    <div class="ctrl"><select class="sortsel" id="wfor" aria-label="Für wen"><option value="alle">Alle Wünsche</option><option value="D">Für D</option><option value="L">Für L</option><option value="beide">Für beide</option></select></div>
     <div id="wishRoot"></div>
   </section>
 
@@ -262,9 +282,10 @@ footer p{margin:0 0 .4rem}
 
   <section class="part" id="gelesen">
     <div class="ctrl">
+      <select class="sortsel" id="whoSel" aria-label="Wessen Bücher"><option value="D">D</option><option value="L">L</option><option value="B">Beide</option></select>
       <select class="sortsel" id="rmode" aria-label="Was zeigen"><option value="gelesen">Gelesen</option><option value="offen">Ungelesen im Regal</option></select>
       <select class="sortsel" id="sortSel" aria-label="Sortierung"></select>
-      <select class="sortsel" id="minSel" aria-label="Mindestqualität"><option value="0">Jede Qualität</option><option value="9">ab 9</option><option value="8">ab 8</option><option value="7">ab 7</option><option value="6">ab 6</option></select>
+      <select class="sortsel" id="minSel" aria-label="Mindestens Gesamt"><option value="0">Jedes Gesamt</option><option value="9">ab 9</option><option value="8">ab 8</option><option value="7">ab 7</option><option value="6">ab 6</option></select>
     </div>
     <p class="sub" id="readSum" style="margin-top:.8rem"></p>
     <ul class="reslist" id="readList"></ul>
@@ -284,9 +305,9 @@ footer p{margin:0 0 .4rem}
   <p class="desc" id="infoDesc"></p>
   <p class="orig" id="infoOrig"></p>
   <div class="tagrow" id="infoTags"></div>
+  <div class="statrow"><p class="status" id="infoStatus"></p><div class="wishes" id="infoWish"></div></div>
   <div class="rate" id="infoRate"></div>
   <div class="editrow edit-only" id="infoEdit"></div>
-  <p class="status" id="infoStatus"></p>
 </div></dialog>
 
 <dialog id="guide" aria-labelledby="guideTitle"><div class="sheet">
@@ -299,6 +320,7 @@ footer p{margin:0 0 .4rem}
   <button type="button" class="close" data-close aria-label="Schließen">×</button>
   <h3 id="loginTitle">Anmelden</h3>
   <p class="sub">Mit deinem GitHub-Token kannst du Bücher und Bewertungen direkt ins Repo speichern. Der Token bleibt nur in diesem Browser.</p>
+  <fieldset class="fld"><legend>Ich bin</legend><div class="opts"><label><input type="radio" name="ich" value="D" checked> D</label><label><input type="radio" name="ich" value="L"> L</label></div></fieldset>
   <label class="fld">GitHub-Token<input type="password" id="tokIn" autocomplete="off" spellcheck="false" required></label>
   <p class="err" id="tokErr"></p>
   <button type="submit" class="rb">Anmelden</button><button type="button" class="rb ghost" data-close>Abbrechen</button>
@@ -318,7 +340,8 @@ footer p{margin:0 0 .4rem}
     <fieldset class="fld"><legend>Status</legend><div class="opts">
       <label><input type="radio" name="own" value="1" checked> Steht im Regal</label>
       <label><input type="radio" name="own" value="0"> Wunschliste</label></div></fieldset>
-    <label class="fld" id="prioFld">Priorität<select name="prio"><option value="1">Ganz oben</option><option value="2">Gern</option><option value="3" selected>Irgendwann</option><option value="4">Optional</option></select></label>
+    <div class="fld" id="prioFld"><div class="row2w"><label class="fld" id="wMeL"></label><label class="fld" id="wOtL"></label></div>
+      <label class="lockrow"><input type="checkbox" id="wOtOn"> <span id="wOtTxt"></span></label></div>
     <fieldset class="fld"><legend>Kategorien (leer = wie bei Autor oder Reihe)</legend><div class="opts" id="bfTags"></div></fieldset>
     <details class="fld"><summary>Infos (optional)</summary>
       <div class="row2" style="margin-top:.5rem"><label class="fld">Originaltitel<input name="original"></label><label class="fld">Jahr<input name="jahr" inputmode="numeric"></label></div>
@@ -340,17 +363,26 @@ footer p{margin:0 0 .4rem}
 <script>
 /* ---------- Einstellungen ---------- */
 const REPO="DavidB1999/MyBookShelf", API=`https://api.github.com/repos/${REPO}/contents/`;
-const F_BOOKS="data/buecher.json", F_RATE="data/bewertungen.json";
-const TK="buecherregal-token";
+/* Zwei Personen. D behält die bisherige Datei unverändert, L hat eine eigene. */
+const PEOPLE=["D","L"], other=p=>p==="D"?"L":"D";
+const F_BOOKS="data/buecher.json", FR={D:"data/bewertungen.json",L:"data/bewertungen-L.json"};
+const TK="buecherregal-token", IK="buecherregal-ich";
 let TOKEN=""; try{ TOKEN=localStorage.getItem(TK)||""; }catch(e){}
 const EDIT=()=>!!TOKEN;
-let D=null, RATE={};
+/* Wer an diesem Gerät angemeldet ist; wer schon vorher angemeldet war, ist D */
+let ME=null; try{ ME=localStorage.getItem(IK); }catch(e){} if(!PEOPLE.includes(ME)) ME="D";
+const LAST_ME=ME; if(!TOKEN) ME=null;
+let D=null, RATES={D:{},L:{}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PRIO={1:"Ganz oben",2:"Gern",3:"Irgendwann",4:"Optional"};
-const PDESC={1:"Schließt Lücken in Reihen, die ich gerade sammle.",2:"Weitere Bücher von Lieblingsautoren.",3:"Alles, was nicht eilt.",4:"Unwichtig, nur der Vollständigkeit halber."};
-const pr=(b,s)=>b[3] ?? s.prio;
+/* Wünsche: D steht wie bisher am Buch (Priorität, 0 = kein Wunsch, sonst die der Reihe), L in wuenscheL nach Titel */
+const pD=(b,s)=>b[2]?null:(b[3]===0?null:b[3]??s.prio);
+const pL=t=>(D.wuenscheL&&D.wuenscheL[t])||null;
+const wishes=(b,s)=>({D:pD(b,s),L:b[2]?null:pL(b[0])});
+const bestOf=w=>{ const v=PEOPLE.map(p=>w[p]).filter(Boolean); return v.length?Math.min(...v):null; };
+const bp=(b,s)=>bestOf(wishes(b,s))||4;
 const slug=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const spineColor=(hue,i)=>`hsl(${hue+(i%3)*6}, ${30+(i*11)%20}%, ${24+(i*7)%14}%)`;
 const spineHeight=(t,i)=>150+((t.length*7+i*13)%30);
@@ -365,7 +397,7 @@ const HR="Historischer Roman", KR="Krimi", TH="Thriller", FA="Fantasy", DY="Dyst
 const TAGS=[HR,KR,TH,FA,DY,FS,KL,AB,JU,GE];
 function tagsOf(a,s,t){ const T=D.tags; if(t in T.buch) return T.buch[t]; if(s && T.reihe[s.name]) return T.reihe[s.name]; return T.autor[a.id]||[]; }
 /* Bewertung: Kriterien 1–10, je zwei Noten teilen sich eine Beschreibung. Qualität = gewichteter Durchschnitt der
-   Kriterien, die eine Rolle spielen („wichtig“ zählt doppelt). Gefallen ist eine eigene Note und zählt nicht mit. */
+   Kriterien, die eine Rolle spielen („wichtig“ zählt doppelt). Bauchgefühl ist eine eigene Note. Gesamt = Mittel aus Qualität und Bauchgefühl. */
 const BANDS=["schwach","mäßig","ordentlich","stark","herausragend"];
 const CRIT=[
   ["h","Handlung",["wirr oder belanglos, Zufälle tragen alles","vorhersehbar, Logiklöcher","solide aufgebaut, wenig Überraschendes","durchdacht, gute Wendungen, alles greift ineinander","meisterhaft gebaut, die Auflösung überrascht und sitzt"]],
@@ -383,11 +415,18 @@ const LIKE=["hat mich geärgert oder gelangweilt","eher enttäuschend, schnell v
 const WICHTIG={[KR]:["h","sp"],[TH]:["h","sp"],[AB]:["h","sp"],[FA]:["w","f"],[HR]:["w","f"],[DY]:["w","o"],[FS]:["f","t"],[KL]:["s","t"],[JU]:["f","sp"],[GE]:["f","s"]};
 const AUS_START=["hu"];
 const band=v=>Math.ceil(v/2)-1;
-function qual(r){ let sum=0,n=0; for(const [c,v] of Object.entries(r.s)){ if(v==null) continue; const w=(r.wi||[]).includes(c)?2:1; sum+=v*w; n+=w; } return n?sum/n:null; }
-const runs=t=>(RATE[t]&&RATE[t].r)||[];
+function qual(r){ let sum=0,n=0; for(const [c,v] of Object.entries(r.s||{})){ if(v==null) continue; const w=(r.wi||[]).includes(c)?2:1; sum+=v*w; n+=w; } return n?sum/n:null; }
+/* p = "D", "L" oder "B" (beide: Mittel der Personen, die einen Wert haben) */
+const runs=(t,p)=>{ const R=RATES[p]; return (R&&R[t]&&R[t].r)||[]; };
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-const quality=t=>mean(runs(t).filter(x=>x.s).map(qual));
-const liking=t=>mean(runs(t).filter(x=>x.gf).map(x=>x.gf));
+const both=(f,t)=>mean(PEOPLE.map(p=>f(t,p)).filter(v=>v!=null));
+const quality1=(t,p)=>mean(runs(t,p).filter(x=>x.s).map(qual));
+const liking1=(t,p)=>mean(runs(t,p).filter(x=>x.gf).map(x=>x.gf));
+const total1=(t,p)=>{ const q=quality1(t,p), l=liking1(t,p); return q!=null&&l!=null?(q+l)/2:q??l; };
+const quality=(t,p)=>p==="B"?both(quality1,t):quality1(t,p);
+const liking=(t,p)=>p==="B"?both(liking1,t):liking1(t,p);
+const total=(t,p)=>p==="B"?both(total1,t):total1(t,p);
+const readBy=(t,p)=>p==="B"?PEOPLE.some(x=>runs(t,x).length):runs(t,p).length>0;
 const fmtQ=v=>v==null?"":v.toFixed(1).replace(".",",");
 const fmtN=v=>Number.isInteger(v)?String(v):fmtQ(v);
 
@@ -401,12 +440,13 @@ function build(){
   D.gruppen.forEach(g=>g.authors.forEach(a=>{
     a.series.forEach(s=>s.books.forEach(b=>{
       const sec=g.sect==="sach"?"sachbuecher":"unterhaltung", k=REG.push({a,s,b,sec})-1, inf=D.buchInfo[b[0]]||[], tg=tagsOf(a,s,b[0]);
-      ITEMS.push({kind:"book",k,sec,a,s,b,tags:tg,prio:b[2]?0:pr(b,s),owned:!!b[2],
+      const w=wishes(b,s);
+      ITEMS.push({kind:"book",k,sec,a,s,b,tags:tg,w,prio:bestOf(w),owned:!!b[2],
         hay:hay([a.author,s.singles?"":s.name,b[0],inf[0],tg.join(" ")].filter(Boolean).join(" ")),
         hay2:hay([a.genre,inf[2],D.reihenInfo[s.name]].filter(Boolean).join(" "))});
     }));
-    (a.ideas||[]).forEach(x=>{ const tg=tagsOf(a,null,x[0]);
-      ITEMS.push({kind:"idea",sec:"ideen",a,x,tags:tg,prio:x[2],owned:false,hay:hay([a.author,x[0],tg.join(" ")].join(" ")),hay2:hay([a.genre,x[1]].join(" "))}); });
+    (a.ideas||[]).forEach(x=>{ const tg=tagsOf(a,null,x[0]), w={D:x[2]||null,L:pL(x[0])};
+      ITEMS.push({kind:"idea",sec:"ideen",a,x,tags:tg,w,prio:bestOf(w),owned:false,hay:hay([a.author,x[0],tg.join(" ")].join(" ")),hay2:hay([a.genre,x[1]].join(" "))}); });
   }));
   ITEMS.forEach(i=>i.words=[...new Set(i.hay.split(" "))]);
 }
@@ -422,52 +462,67 @@ const fuzzy=(tk,h,words)=>tk.every(t=>h.includes(t) || (t.length>=4 && words.som
 function search(tk,pool){ let r=pool.filter(i=>exact(tk,i.hay)); if(r.length) return r; r=pool.filter(i=>fuzzy(tk,i.hay,i.words)); if(r.length) return r; return pool.filter(i=>exact(tk,i.hay2)); }
 
 /* ---------- Zustand und Listen ---------- */
-const state={q:"",tags:new Set(),rmode:"gelesen",sort:"qDesc",min:0};
-const SORTS=[["qDesc","Qualität, beste zuerst"],["qAsc","Qualität, schwächste zuerst"],["like","Gefallen, höchstes zuerst"],["zuletzt","Zuletzt gelesen"],["titel","Titel A–Z"]];
-const isRead=i=>i.kind==="book" && runs(i.b[0]).length>0;
-const qOf=i=>i.kind==="book" ? quality(i.b[0]) : null;
-const lOf=i=>i.kind==="book" ? liking(i.b[0]) : null;
-const lastRead=i=>runs(i.b[0]).reduce((m,x)=>{ const d=x.g||x.d; return d>m?d:m; },"");
+const state={q:"",tags:new Set(),rmode:"gelesen",sort:"tDesc",min:0,who:ME||"B",wfor:ME||"alle"};
+const SORTS=[["tDesc","Gesamt, beste zuerst"],["tAsc","Gesamt, schwächste zuerst"],["qDesc","Qualität, beste zuerst"],["like","Bauchgefühl, höchstes zuerst"],["zuletzt","Zuletzt gelesen"],["titel","Titel A–Z"]];
+const isRead=(i,p=state.who)=>i.kind==="book" && readBy(i.b[0],p);
+const qOf=(i,p=state.who)=>i.kind==="book" ? quality(i.b[0],p) : null;
+const lOf=(i,p=state.who)=>i.kind==="book" ? liking(i.b[0],p) : null;
+const tOf=(i,p=state.who)=>i.kind==="book" ? total(i.b[0],p) : null;
+const lastRead=i=>(state.who==="B"?PEOPLE:[state.who]).flatMap(p=>runs(i.b[0],p)).reduce((m,x)=>{ const d=x.g||x.d; return d>m?d:m; },"");
 const titleOf=i=>i.kind==="idea"?(i.x[0].includes(": ")?cut(i.x[0])[1]:i.x[0]):splitTitle(i.a,i.b[0])[1];
 const CMP={
+  tDesc:(a,b)=>(tOf(b)??-1)-(tOf(a)??-1),
+  tAsc:(a,b)=>(tOf(a)??99)-(tOf(b)??99),
   qDesc:(a,b)=>(qOf(b)??-1)-(qOf(a)??-1),
-  qAsc:(a,b)=>(qOf(a)??99)-(qOf(b)??99),
   like:(a,b)=>(lOf(b)??-1)-(lOf(a)??-1),
   zuletzt:(a,b)=>{ const A=lastRead(a), B=lastRead(b); return A===B?0:A<B?1:-1; },
   titel:(a,b)=>titleOf(a).localeCompare(titleOf(b),"de")
 };
 const tagOk=i=>[...state.tags].every(t=>i.tags.includes(t));
 const fmtDate=v=>v.split("-").reverse().join(".");
+const ptag=(v)=>v?PRIO[v]:"kein Wunsch";
+/* Für wen ein Wunsch ist: ein Kürzel je Person, in der Farbe ihrer Priorität */
+const whoTags=w=>`<span class="whos">${PEOPLE.filter(p=>w[p]).map(p=>`<span class="who p${w[p]}" title="${p}: ${PRIO[w[p]]}">${p}</span>`).join("")}</span>`;
+/* Person mit ihrer Gesamtnote (✓ = gelesen, nicht bewertet; – = nicht gelesen) */
+const pval=(t,p)=>{ const v=total(t,p); return v!=null?fmtQ(v):runs(t,p).length?"✓":"–"; };
+const psc=(t,p)=>`<span class="ps"><i class="who">${p}</i><b>${pval(t,p)}</b></span>`;
 const tagTxt=i=>i.tags.length?` · <span class="rtg">${esc(i.tags.join(", "))}</span>`:"";
 function itemHTML(i,ctx){
+  const mp=(ctx==="wish"?wp(i,state.wfor):i.prio)||4;
   if(i.kind==="idea"){
     const [au,ti]=i.x[0].includes(": ")?cut(i.x[0]):[i.a.author,i.x[0]];
-    return `<li class="ri"><i class="mk idea m${i.prio}"></i><button type="button" class="lnk rt" data-idea="${esc(i.a.id)}" data-title="${esc(i.x[0])}">${esc(ti)}</button>${ctx==="wish"?"":`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`}<span class="rmeta">${esc(au)} · Idee: ${esc(i.x[1])}${tagTxt(i)}</span></li>`;
+    return `<li class="ri"><i class="mk idea m${mp}"></i><button type="button" class="lnk rt" data-idea="${esc(i.a.id)}" data-title="${esc(i.x[0])}">${esc(ti)}</button>${ctx==="wish"?whoTags(i.w):`<span class="tag p${i.prio||4}">${ptag(i.prio)}</span>`}<span class="rmeta">${esc(au)} · Idee: ${esc(i.x[1])}${tagTxt(i)}</span></li>`;
   }
   const {a,s,b}=i, [au,ti]=splitTitle(a,b[0]);
   const where=s.singles?(a.split?a.author:"Einzelband"):`${s.name}${typeof b[1]==="number"?`, Band ${b[1]}`:""}`;
   const meta=a.split && au===a.author ? where : `${au} · ${where}`;
-  let right="", extra="";
-  if(ctx==="read"){ if(isRead(i)){ const q=qOf(i), l=lOf(i), d=runs(i.b[0]).map(x=>x.g).filter(Boolean).sort().pop(); right=`<span class="sc">${q!=null?fmtQ(q):"✓"}</span>`; extra=(l!=null?` · Gefallen ${fmtN(l)}`:"")+(d?` · ${fmtDate(d)}`:""); } }
-  else if(ctx!=="wish"){ right=i.owned?`<span class="tag own">Im Regal</span>`:`<span class="tag p${i.prio}">${PRIO[i.prio]}</span>`; const q=qOf(i); extra=q!=null?` · Qualität <b>${fmtQ(q)}</b>`:isRead(i)?" · gelesen":""; }
-  return `<li class="ri"><i class="mk ${i.owned?"":"m"+i.prio}"></i><button type="button" class="lnk rt" data-k="${i.k}">${esc(ti)}</button>${right}<span class="rmeta">${esc(meta)}${extra}${tagTxt(i)}</span></li>`;
+  let right="", extra="", sub="";
+  if(ctx==="read"){ if(isRead(i)){ const p=state.who, q=qOf(i), l=lOf(i), d=lastRead(i); const g=tOf(i); right=`<span class="sc"${g!=null?` title="${p==="B"?"Gemeinsam":"Gesamt"}"`:""}>${g!=null?fmtQ(g):"✓"}</span>`; extra=d?` · ${fmtDate(d)}`:"";
+      if(p==="B") sub=`<span class="rsc">${PEOPLE.filter(x=>readBy(i.b[0],x)).map(x=>psc(i.b[0],x)).join("")}</span>`;
+      else if(g!=null) sub=`<span class="rsc"><span>Qualität <b>${q!=null?fmtQ(q):"–"}</b></span><span>Bauchgefühl <b>${l!=null?fmtN(l):"–"}</b></span></span>`; } }
+  else if(ctx==="wish") right=whoTags(i.w);
+  else { right=i.owned?`<span class="tag own">Im Regal</span>`:`<span class="tag p${i.prio||4}">${ptag(i.prio)}</span>`; const g=tOf(i,"B"); extra=g!=null?` · Gesamt <b>${fmtQ(g)}</b>`:isRead(i,"B")?" · gelesen":""; }
+  return `<li class="ri"><i class="mk ${i.owned?"":"m"+mp}"></i><button type="button" class="lnk rt" data-k="${i.k}">${esc(ti)}</button>${right}<span class="rmeta">${esc(meta)}${extra}${tagTxt(i)}</span>${sub}</li>`;
 }
+/* Priorität eines Wunschs in der gewählten Ansicht: einer Person, beider (die höhere) oder irgendeiner */
+const wp=(i,f)=>f==="D"||f==="L"?i.w[f]:f==="beide"?(i.w.D&&i.w.L?Math.min(i.w.D,i.w.L):null):i.prio;
 function renderWish(){
-  const pool=ITEMS.filter(i=>!i.owned && tagOk(i));
+  const f=state.wfor, pool=ITEMS.filter(i=>!i.owned && wp(i,f) && tagOk(i));
+  $("wfor").value=f;
   $("wishRoot").innerHTML=[1,2,3,4].map(p=>{
-    const l=pool.filter(i=>i.prio===p); if(!l.length) return "";
-    const head=`<h3 class="p${p}">${PRIO[p]} <span class="count">${l.length}</span></h3>`, body=`<p class="sub">${PDESC[p]}</p><ul class="reslist">${l.map(i=>itemHTML(i,"wish")).join("")}</ul>`;
+    const l=pool.filter(i=>wp(i,f)===p); if(!l.length) return "";
+    const head=`<h3 class="p${p}">${PRIO[p]} <span class="count">${l.length}</span></h3>`, body=`<ul class="reslist">${l.map(i=>itemHTML(i,"wish")).join("")}</ul>`;
     return p===4?`<details class="wgroup"><summary>${head}</summary>${body}</details>`:`<div class="wgroup">${head}${body}</div>`;
-  }).join("") || `<p class="empty">Keine Wünsche in dieser Kategorie.</p>`;
+  }).join("") || `<p class="empty">Keine Wünsche${f==="alle"?"":" in dieser Auswahl"}${state.tags.size?" in dieser Kategorie":""}.</p>`;
 }
 function renderRead(){
   const offen=state.rmode==="offen";
-  let l=ITEMS.filter(i=>i.kind==="book" && tagOk(i) && (offen ? i.owned && !isRead(i) : isRead(i)) && (offen || !state.min || (qOf(i)??-1)>=state.min));
+  let l=ITEMS.filter(i=>i.kind==="book" && tagOk(i) && (offen ? i.owned && !isRead(i) : isRead(i)) && (offen || !state.min || (tOf(i)??-1)>=state.min));
   l.sort(CMP[offen?"titel":state.sort]);
-  $("sortSel").classList.toggle("hidden",offen); $("minSel").classList.toggle("hidden",offen);
-  const qs=l.map(qOf).filter(v=>v!=null);
+  $("sortSel").classList.toggle("hidden",offen); $("minSel").classList.toggle("hidden",offen); $("whoSel").value=state.who;
+  const ts=l.map(i=>tOf(i)).filter(v=>v!=null);
   $("readSum").textContent=offen ? `${l.length} ${l.length===1?"Buch":"Bücher"} im Regal noch nicht gelesen.`
-    : `${l.length} gelesen${qs.length?`, davon ${qs.length} bewertet, Ø Qualität ${fmtQ(mean(qs))}`:""}.`;
+    : `${l.length} gelesen${state.who==="B"?" (von mindestens einem)":""}${ts.length?`, davon ${ts.length} bewertet, Ø ${state.who==="B"?"gemeinsam":"Gesamt"} ${fmtQ(mean(ts))}`:""}.`;
   $("readList").innerHTML=l.map(i=>itemHTML(i,"read")).join("") || `<li class="empty">Noch nichts${state.tags.size||state.min?" mit diesen Filtern":""}.</li>`;
 }
 function renderResults(){
@@ -503,9 +558,9 @@ function renderShelf(){
           +(s.note?`<p class="note">${esc(s.note)}</p>`:"")
           +(tg.length?`<div class="tagrow">${tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join("")}</div>`:"")
           +`<div class="shelf-scroll"><div class="shelf">${bs.map((b,i)=>{
-            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=runs(t).length?(quality(t)!=null?fmtQ(quality(t)):"✓"):null;
-            const label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt, ${PRIO[pr(b,s)]})`);
-            return `<button type="button" class="spine${has?"":` m${pr(b,s)}`}" data-k="${k}"${v!=null?` data-mk="${v}"`:""} style="height:${spineHeight(t,i)}px${has?`;background-color:${spineColor(a.hue,i)}`:""}" title="${esc(label)}" aria-label="${esc(label)}. Details anzeigen"><span class="no">${esc(n??"")}</span><span class="t">${esc(t)}</span></button>`;
+            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=readBy(t,"B")?(total(t,"B")!=null?fmtQ(total(t,"B")):"✓"):null;
+            const w=wishes(b,s), label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt${PEOPLE.filter(p=>w[p]).map(p=>`, ${p}: ${PRIO[w[p]]}`).join("")||", kein Wunsch"})`);
+            return `<button type="button" class="spine${has?"":` m${bp(b,s)}`}" data-k="${k}"${v!=null?` data-mk="${v}"`:""} style="height:${spineHeight(t,i)}px${has?`;background-color:${spineColor(a.hue,i)}`:""}" title="${esc(label)}" aria-label="${esc(label)}. Details anzeigen"><span class="no">${esc(n??"")}</span><span class="t">${esc(t)}</span></button>`;
           }).join("")}${EDIT()?`<button type="button" class="spine addsp" data-add="${esc(a.id)}" data-series="${esc(s.name)}" title="Buch in „${esc(s.name)}“ hinzufügen" aria-label="Buch in ${esc(s.name)} hinzufügen">+</button>`:""}</div></div></div>`;
       });
       h+=`</section>`;
@@ -514,16 +569,17 @@ function renderShelf(){
   });
   $("shelfRoot").innerHTML=h || `<p class="empty">Keine Bücher in dieser Kategorie.</p>`;
   prog.sort((x,y)=>x.s.prio-y.s.prio || x.m-y.m);
-  $("prog").innerHTML=prog.map(({a,s,m,id})=>`<a class="prow" href="#${esc(id)}"><span class="pname">${esc(s.name)}<small>${esc(a.author)}</small></span><span class="track" aria-hidden="true">${s.books.map(b=>b[2]?`<i class="blk"></i>`:`<i class="blk m${pr(b,s)}"></i>`).join("")}</span><span class="pcount">${s.books.length-m} von ${s.books.length}</span></a>`).join("");
+  $("prog").innerHTML=prog.map(({a,s,m,id})=>`<a class="prow" href="#${esc(id)}"><span class="pname">${esc(s.name)}<small>${esc(a.author)}</small></span><span class="track" aria-hidden="true">${s.books.map(b=>b[2]?`<i class="blk"></i>`:`<i class="blk m${bp(b,s)}"></i>`).join("")}</span><span class="pcount">${s.books.length-m} von ${s.books.length}</span></a>`).join("");
   $("complete").innerHTML=`<b>Vollständig:</b> ${esc(done.join(", "))}`;
 }
 function renderAll(){
   build();
-  const own=ITEMS.filter(i=>i.owned).length, miss=ITEMS.filter(i=>!i.owned).length, read=ITEMS.filter(isRead).length;
-  $("lead").textContent=`${own} Bücher im Regal · ${miss} Wünsche · ${read} gelesen`;
+  const own=ITEMS.filter(i=>i.owned).length, nW=p=>ITEMS.filter(i=>!i.owned && wp(i,p)).length, nR=p=>ITEMS.filter(i=>isRead(i,p)).length;
+  const wT=n=>`${n} ${n===1?"Wunsch":"Wünsche"}`;
+  $("lead").textContent=EDIT()?`${own} Bücher im Regal · ${wT(nW(ME))} · ${nR(ME)} gelesen`:`${own} Bücher im Regal · ${wT(nW("alle"))} · gelesen: ${PEOPLE.map(p=>`${p} ${nR(p)}`).join(" · ")}`;
   $("stand").textContent=`Stand: ${new Date(D.stand+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}`;
   document.body.classList.toggle("edit",EDIT());
-  $("loginBtn").textContent=EDIT()?"Abmelden":"Anmelden (nur für mich)";
+  $("loginBtn").textContent=EDIT()?`Angemeldet als ${ME} · Abmelden`:"Anmelden (nur für uns)";
   renderFilters(); apply();
 }
 function apply(){ renderWish(); renderRead(); renderResults(); renderShelf(); showView(); }
@@ -564,20 +620,43 @@ $("sortSel").innerHTML=SORTS.map(([k,n])=>`<option value="${k}">${n}</option>`).
 $("sortSel").addEventListener("change",e=>{ state.sort=e.target.value; renderRead(); });
 $("minSel").addEventListener("change",e=>{ state.min=+e.target.value; renderRead(); });
 $("rmode").addEventListener("change",e=>{ state.rmode=e.target.value; renderRead(); });
+$("whoSel").addEventListener("change",e=>{ state.who=e.target.value; renderRead(); });
+$("wfor").addEventListener("change",e=>{ state.wfor=e.target.value; renderWish(); });
 
 /* ---------- Infofenster ---------- */
 const dlg=$("info"); let curK=null;
 function openInfo(k){
-  const {a,s,b}=REG[k], [t,n,has]=b, inf=D.buchInfo[t]||[], p=pr(b,s), [author,title]=splitTitle(a,t);
+  const {a,s,b}=REG[k], [t,n,has]=b, inf=D.buchInfo[t]||[], [author,title]=splitTitle(a,t);
+  unlockR=null; unlockW=null; curIdea=null; curP=null;
   const bands=s.books.filter(x=>typeof x[1]==="number").length;
   $("infoSer").textContent=s.singles?(a.split?a.author:"Einzelband"):typeof n==="number"?`${s.name}, Band ${n} von ${bands}`:`${s.name}${n==="+"?", Ergänzungsband":n?", Vorgeschichte":""}`;
   $("infoTitle").textContent=title; $("infoBy").textContent=author;
   const desc=inf[2]||D.reihenInfo[s.name]||""; $("infoDesc").textContent=desc; $("infoDesc").classList.toggle("hidden",!desc);
   const o=$("infoOrig"); o.textContent=inf[0]?`Originaltitel: ${inf[0]}${inf[1]?`, ${inf[1]}`:""}`:(inf[1]?`Erschienen ${inf[1]}`:""); o.classList.toggle("hidden",!o.textContent);
   const tg=tagsOf(a,s,t); $("infoTags").innerHTML=tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
-  $("infoStatus").className="status "+(has?"own":"p"+p); $("infoStatus").textContent=has?"Steht im Regal":`Fehlt noch, Priorität: ${PRIO[p]}`;
+  $("infoStatus").className="status "+(has?"own":"p"+bp(b,s)); $("infoStatus").textContent=has?"Steht im Regal":"Fehlt noch";
+  renderWishBox(has?null:{t,w:wishes(b,s)});
   $("infoEdit").innerHTML=(has?"":`<button type="button" class="rb" data-e="own">Jetzt im Regal</button>`)+`<button type="button" class="rb ghost" data-e="edit">Buch bearbeiten</button>`;
   $("infoShelf").classList.remove("hidden"); renderRate(k); dlg.showModal();
+}
+/* Wünsche im Infofenster: je Person die Priorität. Die eigene lässt sich direkt ändern,
+   die der anderen Person erst nach einem bewussten Klick. */
+let unlockR=null, unlockW=null, curWish=null;
+const PSEL=(name,v)=>`<select data-wish="${name}" aria-label="${name===ME?"Mein Wunsch":"Wunsch "+name}">${[0,1,2,3,4].map(x=>`<option value="${x}"${(v||0)===x?" selected":""}>${ptag(x)}</option>`).join("")}</select>`;
+function renderWishBox(o){
+  curWish=o; const box=$("infoWish"); if(!o){ box.innerHTML=""; return; }
+  const ps=EDIT()?[ME,other(ME)]:PEOPLE.filter(p=>o.w[p]);
+  box.innerHTML=ps.map(p=>{ const v=o.w[p], can=EDIT() && (p===ME || unlockW===p);
+    return `<span class="wrow"><i class="who p${v||0}" title="${p===ME?"Mein Wunsch":"Wunsch "+p}">${p}</i>${can?PSEL(p,v):`<span class="wv">${ptag(v)}</span>`}${EDIT()&&!can?`<button type="button" class="lnk" data-wunlock="${p}" aria-label="Wunsch von ${p} ändern">ändern</button>`:""}</span>`; }).join("");
+}
+$("infoWish").addEventListener("click",e=>{ const x=e.target.closest("[data-wunlock]"); if(!x) return; unlockW=x.dataset.wunlock; renderWishBox(curWish); });
+$("infoWish").addEventListener("change",e=>{ const x=e.target.closest("[data-wish]"); if(!x) return; const p=x.dataset.wish, v=+x.value, o=curWish;
+  change({f:"wish",t:o.t,aid:o.aid||null,p,v,msg:`Wunsch ${p}: ${o.t} (${ptag(v)})`}); o.w={...o.w,[p]:v||null}; renderAll();
+  $("infoStatus").className="status p"+(bestOf(o.w)||4); renderWishBox(o); });
+function setWish(X,{t,aid,p,v}){
+  if(p==="L"){ const W=X.wuenscheL||(X.wuenscheL={}); if(v) W[t]=v; else delete W[t]; return; }
+  if(aid){ const I=ideaOf(X,{aid,t}); if(I) I.x[2]=v||0; return; }
+  const L=locate(X,{alt:t}); if(!L || L.b[2]) return; L.b.length=3; if((v||0)!==L.s.prio) L.b.push(v||0);
 }
 /* Buch im Regal zeigen: Suche und Filter lösen, wenn sie es verstecken, dann hinscrollen und kurz markieren */
 function showOnShelf(k){
@@ -595,11 +674,12 @@ let curIdea=null, pendingIdea=null;
 const ideaOf=(X,{aid,t})=>{ const a=allAuthors(X).find(x=>x.id===aid); return a && (a.ideas||[]).find(y=>y[0]===t) ? {a,x:a.ideas.find(y=>y[0]===t)} : null; };
 function openIdea(aid,t){
   const I=ideaOf(D,{aid,t}); if(!I) return; const {a,x}=I, [au,ti]=t.includes(": ")?cut(t):[a.author,t];
-  curIdea={aid,t}; curK=null;
+  curIdea={aid,t}; curK=null; unlockW=null;
   $("infoSer").textContent=a.series.length?`Idee, passt zu ${a.author}`:`Idee · ${a.author}`; $("infoShelf").classList.add("hidden");
   $("infoTitle").textContent=ti; $("infoBy").textContent=au; $("infoDesc").textContent=x[1]; $("infoDesc").classList.toggle("hidden",!x[1]); $("infoOrig").classList.add("hidden");
   const tg=tagsOf(a,null,t); $("infoTags").innerHTML=tg.map(y=>`<span class="tgp">${esc(y)}</span>`).join(""); $("infoTags").classList.toggle("hidden",!tg.length);
-  $("infoStatus").className="status p"+x[2]; $("infoStatus").textContent=`Idee, Priorität: ${PRIO[x[2]]}`; $("infoRate").innerHTML="";
+  const w={D:x[2]||null,L:pL(t)}; $("infoStatus").className="status p"+(bestOf(w)||4); $("infoStatus").textContent="Idee"; $("infoRate").innerHTML="";
+  renderWishBox({t,aid,w});
   $("infoEdit").innerHTML=`<button type="button" class="rb" data-e="ibuy">Gekauft, ins Regal</button><button type="button" class="rb ghost" data-e="iedit">Idee bearbeiten</button>`;
   dlg.showModal();
 }
@@ -607,11 +687,12 @@ function editIdea(X,{aid,t},neu){
   const I=ideaOf(X,{aid,t}); if(!I) return; const i=I.a.ideas.indexOf(I.x), tags=X.tags.buch[t];
   if(neu) I.a.ideas[i]=neu; else I.a.ideas.splice(i,1);
   if(tags && (!neu || neu[0]!==t)){ if(neu) X.tags.buch[neu[0]]=tags; if(!locate(X,{alt:t})) delete X.tags.buch[t]; }
+  const W=X.wuenscheL; if(W && W[t]!=null && (!neu || neu[0]!==t)){ if(neu) W[neu[0]]=W[t]; delete W[t]; }
 }
 function saveIdea(id,neu,msg){ change({f:"idea",id,neu,msg}); renderAll(); }
 function ideaForm(){
   const {x}=ideaOf(D,curIdea);
-  $("infoEdit").innerHTML=`<label class="fld">Titel (bei fremden Autoren „Autor: Titel“)<input id="iT" value="${esc(x[0])}"></label><label class="fld">Warum es passt<input id="iW" value="${esc(x[1])}"></label><label class="fld">Priorität<select id="iP">${[1,2,3,4].map(p=>`<option value="${p}"${p===x[2]?" selected":""}>${PRIO[p]}</option>`).join("")}</select></label><p class="err" id="iErr"></p><button type="button" class="rb" data-e="isave">Speichern</button><button type="button" class="rb ghost" data-e="icancel">Abbrechen</button><button type="button" class="rb danger" data-e="idel">Löschen</button>`;
+  $("infoEdit").innerHTML=`<label class="fld">Titel (bei fremden Autoren „Autor: Titel“)<input id="iT" value="${esc(x[0])}"></label><label class="fld">Warum es passt<input id="iW" value="${esc(x[1])}"></label><p class="err" id="iErr"></p><button type="button" class="rb" data-e="isave">Speichern</button><button type="button" class="rb ghost" data-e="icancel">Abbrechen</button><button type="button" class="rb danger" data-e="idel">Löschen</button>`;
 }
 $("infoEdit").addEventListener("click",e=>{
   const x=e.target.closest("[data-e]"); if(!x) return; const m=x.dataset.e;
@@ -619,7 +700,7 @@ $("infoEdit").addEventListener("click",e=>{
     const id=curIdea;
     if(m==="iedit") return ideaForm();
     if(m==="icancel") return openIdea(id.aid,id.t);
-    if(m==="isave"){ const t=$("iT").value.trim(); if(!t){ $("iErr").textContent="Titel fehlt."; return; } dlg.close(); return saveIdea(id,[t,$("iW").value.trim(),+$("iP").value],`Idee geändert: ${t}`); }
+    if(m==="isave"){ const t=$("iT").value.trim(); if(!t){ $("iErr").textContent="Titel fehlt."; return; } dlg.close(); return saveIdea(id,[t,$("iW").value.trim(),ideaOf(D,id).x[2]],`Idee geändert: ${t}`); }
     if(m==="idel"){ if(x.dataset.sure!=="1"){ x.dataset.sure="1"; x.textContent="Wirklich löschen?"; return; } dlg.close(); return saveIdea(id,null,`Idee gelöscht: ${id.t}`); }
     if(m==="ibuy"){ const {a}=ideaOf(D,id), [au,ti]=id.t.includes(": ")?cut(id.t):[a.author,id.t]; dlg.close();
       openBookForm(null,a.split?{titel:ti,autor:id.t.includes(": ")?au:"",bereich:a.id}:{titel:ti,autor:au}); pendingIdea=id; return; }
@@ -636,57 +717,69 @@ function parseDate(v){ v=(v||"").trim(); if(!v) return ""; let m;
   if(m=v.match(/^(?:(\d{1,2})\.)?(\d{1,2})\.(\d{4})$/)) return chkDate(m[3],m[2],m[1]);
   return null; }
 const byDate=(x,y)=>(x.g||x.d)>(y.g||y.d)?1:-1;
-function setRate(t,v){ change({f:"rate",t,v,msg:`Bewertung: ${t}`}); renderAll(); if(dlg.open) renderRate(curK); }
-function rankOf(t){ const q=quality(t), all=ITEMS.filter(i=>i.kind==="book").map(i=>quality(i.b[0])).filter(v=>v!=null); return `Platz ${all.filter(v=>v>q).length+1} von ${all.length}`; }
+function setRate(t,v,p){ change({f:"rate",t,v,p,msg:`Bewertung ${p}: ${t}`}); renderAll(); if(dlg.open) renderRate(curK); }
+function rankOf(t,p){ const q=total(t,p), all=ITEMS.filter(i=>i.kind==="book").map(i=>total(i.b[0],p)).filter(v=>v!=null); return `Platz ${all.filter(v=>v>q).length+1} von ${all.length}`; }
 function breakdown(r){
-  const on=CRIT.filter(([c])=>c in r.s), off=CRIT.filter(([c])=>!(c in r.s));
+  const on=r.s?CRIT.filter(([c])=>c in r.s):[], off=r.s?CRIT.filter(([c])=>!(c in r.s)):[];
   return `<div class="bd">${on.map(([c,n,d])=>{ const v=r.s[c]; return `<span>${n}${(r.wi||[]).includes(c)?` <em class="x2">×2</em>`:""}</span><span class="bar" title="${esc(d[band(v)])}"><i style="width:${v*10}%"></i></span><span class="bv"><b>${v}</b> ${BANDS[band(v)]}</span>`; }).join("")}`
-    +(r.gf?`<span>Gefallen</span><span class="bar like" title="${esc(LIKE[band(r.gf)])}"><i style="width:${r.gf*10}%"></i></span><span class="bv"><b>${r.gf}</b> ${BANDS[band(r.gf)]}</span>`:"")+`</div>`
+    +(r.gf?`<span>Bauchgefühl</span><span class="bar like" title="${esc(LIKE[band(r.gf)])}"><i style="width:${r.gf*10}%"></i></span><span class="bv"><b>${r.gf}</b> ${BANDS[band(r.gf)]}</span>`:"")+`</div>`
     +(off.length?`<p class="sub">Spielt keine Rolle: ${off.map(x=>x[1]).join(", ")}</p>`:"");
 }
+/* Je Person ein Block. Bearbeiten: die eigene Person direkt, die andere erst nach „für … eintragen“. */
+let curP=null;
 function renderRate(k){
-  curK=k; const {b}=REG[k], t=b[0], rs=runs(t), box=$("infoRate");
-  if(!b[2] && !rs.length){ box.innerHTML=""; return; }
-  if(!rs.length){ box.innerHTML=EDIT()?`<button type="button" class="rb" data-r="read">Als gelesen markieren</button>`:""; return; }
-  const q=quality(t), l=liking(t), rated=rs.filter(x=>x.s);
-  box.innerHTML=(q!=null?`<p class="rsum"><b>${fmtQ(q)}</b> Qualität${l!=null?`<span class="sep">·</span><b>${fmtN(l)}</b> Gefallen`:""}</p><p class="sub">${rankOf(t)}${rated.length>1?` · Ø aus ${rated.length} Durchgängen, Aufschlüsselung vom letzten`:""}</p>${breakdown(rated.at(-1))}`:`<p class="rsum">Gelesen ✓</p>`)
-    +`<ul class="rl">${rs.map((x,i)=>`<li><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}${EDIT()?` <button type="button" class="lnk" data-r="redate" data-i="${i}" title="Lesedatum ändern" aria-label="Lesedatum vom ${i+1}. Mal ändern">✎</button>`:""}</span>`
-      +(x.s?`<b>${fmtQ(qual(x))}${x.gf?` / ${x.gf}`:""}</b>${EDIT()?`<button type="button" class="lnk" data-r="edit" data-i="${i}">Bewertung ändern</button>`:""}`
-           :EDIT()?`<button type="button" class="rb small" data-r="edit" data-i="${i}">Bewerten</button>`:`<span class="sub">ohne Bewertung</span>`)
-      +(EDIT()?`<button type="button" class="lnk" data-r="del" data-i="${i}" title="Durchgang löschen" aria-label="${i+1}. Mal löschen${x.s?" (mit Bewertung)":""}">×</button>`:"")+`</li>`).join("")}</ul>`
-    +(EDIT()?`<button type="button" class="rb ghost" data-r="read">Erneut gelesen</button>`:"");
+  curK=k; const {b}=REG[k], t=b[0], box=$("infoRate");
+  if(!PEOPLE.some(p=>runs(t,p).length) && !(EDIT() && b[2])){ box.innerHTML=""; return; }
+  const ps=EDIT()?[ME,other(ME)]:PEOPLE;
+  if(!curP) curP=EDIT()?ME:ps.find(p=>runs(t,p).length);
+  const two=PEOPLE.every(p=>total(t,p)!=null);
+  box.innerHTML=`<div class="ptabs" role="tablist" aria-label="Bewertung von">${ps.map(p=>`<button type="button" role="tab" class="ptab" data-r="tab" data-p="${p}" aria-selected="${p===curP}"><i class="who">${p}</i><b>${pval(t,p)}</b></button>`).join("")}`
+    +(two?`<span class="pboth">gemeinsam <b>${fmtQ(total(t,"B"))}</b></span>`:"")+`</div><div role="tabpanel">${rateBlock(t,curP)}</div>`;
+}
+function rateBlock(t,p){
+  const rs=runs(t,p), can=EDIT() && (p===ME || unlockR===p), A=`data-p="${p}"`;
+  const unlock=EDIT() && !can ? `<button type="button" class="lnk" data-r="unlock" ${A}>für ${p} eintragen</button>` : "";
+  if(!rs.length) return can?`<button type="button" class="rb ghost" data-r="read" ${A}>Als gelesen markieren</button>`:`<p class="sub">${p} hat es noch nicht gelesen. ${unlock}</p>`;
+  const q=quality(t,p), l=liking(t,p), rated=rs.filter(x=>x.s||x.gf);
+  return (rated.length?`<p class="rsum"><b>${fmtQ(total(t,p))}</b> Gesamt<span class="sep">·</span><span class="rpart">${[q!=null?`${fmtQ(q)} Qualität`:"",l!=null?`${fmtN(l)} Bauchgefühl`:""].filter(Boolean).join(" · ")}</span></p><p class="sub">${rankOf(t,p)}${rated.length>1?` · Ø aus ${rated.length} Durchgängen, Aufschlüsselung vom letzten`:""}</p>${breakdown(rated.at(-1))}`:`<p class="rsum">Gelesen ✓</p>`)
+    +`<ul class="rl">${rs.map((x,i)=>`<li><span>${i+1}. Mal · ${x.g?"gelesen "+fmtDate(x.g):"Lesedatum unbekannt"}${can?` <button type="button" class="lnk" data-r="redate" data-i="${i}" ${A} title="Lesedatum ändern" aria-label="Lesedatum vom ${i+1}. Mal ändern">✎</button>`:""}</span>`
+      +(x.s||x.gf?`<b>${x.s?`${fmtQ(qual(x))}${x.gf?` / ${x.gf}`:""}`:`Bauchgefühl ${x.gf}`}</b>${can?`<button type="button" class="lnk" data-r="edit" data-i="${i}" ${A}>Bewertung ändern</button>`:""}`
+           :can?`<button type="button" class="rb small" data-r="edit" data-i="${i}" ${A}>Bewerten</button>`:`<span class="sub">ohne Bewertung</span>`)
+      +(can?`<button type="button" class="lnk" data-r="del" data-i="${i}" ${A} title="Durchgang löschen" aria-label="${i+1}. Mal löschen${x.s||x.gf?" (mit Bewertung)":""}">×</button>`:"")+`</li>`).join("")}</ul>`
+    +(can?`<button type="button" class="rb ghost" data-r="read" ${A}>Erneut gelesen</button>`:unlock);
 }
 const dateField=v=>`<label class="fld datef">Gelesen am <span class="sub">TT.MM.JJJJ, MM.JJJJ oder JJJJ, leer = unbekannt</span><input type="text" id="gd" inputmode="numeric" placeholder="unbekannt" value="${v?fmtDate(v):""}"></label>`;
-function readForm(i){ const t=REG[curK].b[0]; $("infoRate").innerHTML=dateField(i!=null?runs(t)[i].g:today())+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
+function readForm(i,p){ const t=REG[curK].b[0]; $("infoRate").innerHTML=`<p class="rfor">${p}: ${i!=null?`${i+1}. Mal`:"neuer Lesedurchgang"}</p>`+dateField(i!=null?runs(t,p)[i].g:today())+`<p class="err" id="gerr"></p><button type="button" class="rb" data-r="readsave" data-p="${p}"${i!=null?` data-i="${i}"`:""}>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button>`; }
 const V10=[1,2,3,4,5,6,7,8,9,10];
-function rateForm(ei){
-  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=runs(t)[ei];
+function rateForm(ei,p){
+  const {a,s,b}=REG[curK], t=b[0], tg=tagsOf(a,s,t), box=$("infoRate"), o=runs(t,p)[ei];
   const st=o.s ? {s:{...o.s}, wi:new Set(o.wi||[]), off:new Set(CRIT.map(c=>c[0]).filter(c=>!(c in o.s))), gf:o.gf??null}
-                  : {s:{}, wi:new Set(tg.flatMap(x=>WICHTIG[x]||[])), off:new Set(AUS_START), gf:null};
+                  : {s:{}, wi:new Set(tg.flatMap(x=>WICHTIG[x]||[])), off:new Set(AUS_START), gf:o.gf??null};
   let act=null, wOpen=false;
-  /* Vergleich: letzter bewerteter Durchgang aller anderen Bücher */
-  const others=ITEMS.filter(i=>i.kind==="book" && i.b[0]!==t).map(i=>({t:splitTitle(i.a,i.b[0])[1], r:runs(i.b[0]).filter(x=>x.s).pop()})).filter(x=>x.r);
-  const ROWS=[...CRIT.map(([c,n,d,h])=>({c,n,d,h})),{c:"gf",n:"Gefallen",d:LIKE,h:"Eigene Note, zählt nicht zur Qualität."}];
+  /* Vergleich: letzter bewerteter Durchgang aller anderen Bücher derselben Person */
+  const others=ITEMS.filter(i=>i.kind==="book" && i.b[0]!==t).map(i=>({t:splitTitle(i.a,i.b[0])[1], r:runs(i.b[0],p).filter(x=>x.s||x.gf).pop()})).filter(x=>x.r);
+  const ROWS=[...CRIT.map(([c,n,d,h])=>({c,n,d,h})),{c:"gf",n:"Bauchgefühl",d:LIKE,h:"Eigene Note, zählt nicht zur Qualität, aber zum Gesamt."}];
   const val=c=>c==="gf"?st.gf:st.s[c];
   const valHTML=c=>{ const v=val(c); return v?`<b>${v}</b> ${BANDS[band(v)]}`:"–"; };
   const descHTML=({c,d,h})=>{ const v=val(c); return (h?`<i>${h}</i>`:"")+(v?esc(d[band(v)]):"Regler ziehen oder mit den Pfeiltasten wählen."); };
   /* Verteilung der anderen Bücher als Punktewolke: je Buch ein Punkt, leicht gestreut, damit Häufungen sichtbar werden */
-  const dots=c=>{ const n={}; return others.map(x=>c==="gf"?x.r.gf:x.r.s[c]).filter(Boolean).map(v=>{ const i=n[v]=(n[v]||0)+1;
+  const dots=c=>{ const n={}; return others.map(x=>c==="gf"?x.r.gf:x.r.s&&x.r.s[c]).filter(Boolean).map(v=>{ const i=n[v]=(n[v]||0)+1;
     const h=k=>{ const x=Math.sin(i*12.9898+k*78.233)*43758.5453; return x-Math.floor(x); };  // fester Zufall, gleiches Bild bei jedem Laden
     return `<i class="dt" style="left:calc(${(v-1)/9*100}% + ${((h(v)-.5)*9).toFixed(1)}px);top:${(h(v+20)*8).toFixed(1)}px"></i>`; }).join(""); };
-  box.innerHTML=`<form id="rf"><p class="rfor">Bewertung zum ${ei+1}. Mal · ${o.g?"gelesen "+fmtDate(o.g):"Lesedatum unbekannt"}</p><div id="rfBody"></div><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
+  box.innerHTML=`<form id="rf"><p class="rfor">Bewertung von ${p} zum ${ei+1}. Mal · ${o.g?"gelesen "+fmtDate(o.g):"Lesedatum unbekannt"}</p><div id="rfBody"></div><button type="submit" class="rb" disabled>Speichern</button><button type="button" class="rb ghost" data-r="cancel">Abbrechen</button></form>`;
   const f=$("rf"), body=$("rfBody");
-  const run=()=>{ const r={s:{}}; CRIT.forEach(([c])=>{ if(!st.off.has(c)) r.s[c]=st.s[c]; }); const wi=[...st.wi].filter(c=>!st.off.has(c)); if(wi.length) r.wi=wi; r.gf=st.gf; return r; };
+  /* Ohne eine einzige Kriteriennote: nur Bauchgefühl, ohne Qualität */
+  const run=()=>{ const r={}; if(CRIT.some(([c])=>!st.off.has(c) && st.s[c]!=null)){ r.s={}; CRIT.forEach(([c])=>{ if(!st.off.has(c)) r.s[c]=st.s[c]; }); const wi=[...st.wi].filter(c=>!st.off.has(c)); if(wi.length) r.wi=wi; } r.gf=st.gf; return r; };
   const names=l=>l.map(c=>CRIT.find(x=>x[0]===c)[1]).join(", ");
   const updHead=()=>{
-    const on=CRIT.filter(([c])=>!st.off.has(c)), miss=on.filter(([c])=>st.s[c]==null).length+(st.gf==null?1:0), q=qual(run());
-    $("rhQ").textContent=q!=null?fmtQ(q):"–"; $("rhG").textContent=st.gf??"–";
-    $("rhS").textContent=!on.length?"mindestens ein Kriterium nötig":miss?`noch ${miss} offen`:"vollständig ✓";
-    f.querySelector("[type=submit]").disabled=!!(miss || !on.length);
+    const on=CRIT.filter(([c])=>!st.off.has(c)), open=on.filter(([c])=>st.s[c]==null).length, part=open && open<on.length, q=qual(run());
+    $("rhQ").textContent=q!=null?fmtQ(q):"–"; $("rhG").textContent=st.gf??"–"; $("rhT").textContent=st.gf==null?"–":fmtQ(q!=null&&!part?(q+st.gf)/2:st.gf);
+    $("rhS").textContent=st.gf==null?(part?`Bauchgefühl und noch ${open} Kriterien offen`:"Bauchgefühl fehlt"):part?`noch ${open} Kriterien offen`:open||!on.length?"nur Bauchgefühl ✓":"vollständig ✓";
+    f.querySelector("[type=submit]").disabled=st.gf==null || part;
   };
   const render=()=>{
     const dbl=CRIT.map(c=>c[0]).filter(c=>st.wi.has(c)&&!st.off.has(c)), off=CRIT.map(c=>c[0]).filter(c=>st.off.has(c));
-    body.innerHTML=`<div class="rhead"><span>Qualität <b id="rhQ"></b></span><span>Gefallen <b id="rhG"></b></span><span class="sub" id="rhS"></span></div>`
+    body.innerHTML=`<div class="rhead"><span>Gesamt <b id="rhT"></b></span><span class="rhp">Qualität <b id="rhQ"></b></span><span class="rhp">Bauchgefühl <b id="rhG"></b></span><span class="sub" id="rhS"></span></div>`
       +`<div class="wsum"><span>${dbl.length?`Zählt doppelt: ${names(dbl)}`:"Alle zählen gleich"}${off.length?`<br>Spielt keine Rolle: ${names(off)}`:""}</span>${wOpen?"":`<button type="button" class="wbtn" id="wTog" aria-expanded="false">Gewichtung ändern</button>`}</div>`
       +(wOpen?`<div class="wgrid">${CRIT.map(([c,n])=>{ const m=st.off.has(c)?"aus":st.wi.has(c)?"x2":"normal"; return `<span>${n}</span><span class="seg">${[["aus","aus","spielt keine Rolle"],["normal","normal","zählt einfach"],["x2","×2","wichtig, zählt doppelt"]].map(([k,l,tt])=>`<button type="button" data-w="${c}|${k}" aria-pressed="${m===k}" title="${tt}" aria-label="${n}: ${tt}">${l}</button>`).join("")}</span>`; }).join("")}<button type="button" class="rb wdone" id="wTog" aria-expanded="true">Fertig</button></div>`:"")
       +ROWS.filter(x=>!st.off.has(x.c)).map(x=>{ const v=val(x.c);
@@ -709,23 +802,26 @@ function rateForm(ei){
     const sel=btn.dataset.w?`[data-w="${btn.dataset.w}"]`:"#wTog"; render(); const n=body.querySelector(sel); if(n) n.focus();
   });
   body.addEventListener("focusin",e=>{ const row=e.target.closest(".cr"); if(row) setAct(row.dataset.c); });
-  f.addEventListener("submit",e=>{ e.preventDefault(); if(f.querySelector("[type=submit]").disabled) return; const rs=runs(t).slice(), r=run();
-    r.d=o.s?o.d:today(); if(o.g) r.g=o.g; rs[ei]=r; setRate(t,{r:rs}); });
+  f.addEventListener("submit",e=>{ e.preventDefault(); if(f.querySelector("[type=submit]").disabled) return; const rs=runs(t,p).slice(), r=run();
+    r.d=o.s||o.gf?o.d:today(); if(o.g) r.g=o.g; rs[ei]=r; setRate(t,{r:rs},p); });
   render(); box.scrollIntoView({block:"start"});
 }
 $("infoRate").addEventListener("click",e=>{
-  const x=e.target.closest("[data-r]"); if(!x) return; const t=REG[curK].b[0], m=x.dataset.r, i=x.dataset.i!==undefined?+x.dataset.i:null;
-  if(m==="edit") return rateForm(i); if(m==="read") return readForm(); if(m==="redate") return readForm(i); if(m==="cancel") return renderRate(curK);
+  const x=e.target.closest("[data-r]"); if(!x) return; const t=REG[curK].b[0], m=x.dataset.r, i=x.dataset.i!==undefined?+x.dataset.i:null, p=x.dataset.p;
+  if(m==="unlock"){ unlockR=p; return renderRate(curK); }
+  if(m==="tab"){ curP=p; renderRate(curK); return $("infoRate").querySelector(`[data-p="${p}"][role=tab]`).focus(); }
+  if(m==="edit") return rateForm(i,p); if(m==="read") return readForm(null,p); if(m==="redate") return readForm(i,p); if(m==="cancel") return renderRate(curK);
   if(m==="readsave"){ const g=parseDate($("gd").value); if(g===null){ $("gerr").textContent="Datum nicht erkannt. Bitte TT.MM.JJJJ, MM.JJJJ oder JJJJ eingeben."; return; }
-    if(i!=null){ const rs=runs(t).map(r=>({...r})); if(g) rs[i].g=g; else delete rs[i].g; setRate(t,{r:rs.sort(byDate)}); }
-    else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[...runs(t),run].sort(byDate)}); } }
-  else if(m==="del"){ const rs=runs(t).filter((_,j)=>j!==i); setRate(t,rs.length?{r:rs}:null); }
+    if(i!=null){ const rs=runs(t,p).map(r=>({...r})); if(g) rs[i].g=g; else delete rs[i].g; setRate(t,{r:rs.sort(byDate)},p); }
+    else { const run={d:today()}; if(g) run.g=g; setRate(t,{r:[...runs(t,p),run].sort(byDate)},p); } }
+  else if(m==="del"){ const rs=runs(t,p).filter((_,j)=>j!==i); setRate(t,rs.length?{r:rs}:null,p); }
 });
 
 /* ---------- Bücher ändern ---------- */
-/* Ein Buch als Datensatz: {titel, autor, bereich, reihe, band, imRegal, prio, kategorien, original, jahr, inhalt}.
+/* Ein Buch als Datensatz: {titel, autor, bereich, reihe, band, imRegal, prio, prioL, kategorien, original, jahr, inhalt}.
+   prio = Wunsch von D, prioL = Wunsch von L (0 = kein Wunsch).
    applyBook sucht das Buch (alt = gespeicherter Titel, sonst titel/autor). Gefunden: angegebene Felder ändern. Sonst neu anlegen. loeschen:true entfernt es. */
-const FIELDS=["titel","autor","bereich","reihe","band","imRegal","prio","kategorien","original","jahr","inhalt","alt","loeschen"];
+const FIELDS=["titel","autor","bereich","reihe","band","imRegal","prio","prioL","kategorien","original","jahr","inhalt","alt","loeschen"];
 const allAuthors=X=>X.gruppen.flatMap(g=>g.authors);
 const splitAuthors=X=>allAuthors(X).filter(a=>a.split);
 function locate(X,f){
@@ -737,7 +833,7 @@ function locate(X,f){
 }
 function recordOf(X,{a,s,b}){
   const [au,ti]=splitTitle(a,b[0]), inf=X.buchInfo[b[0]]||[];
-  return {titel:ti, autor:a.split?(b[0].includes(": ")?au:""):a.author, bereich:a.split?a.id:"", reihe:s.singles?"":s.name, band:b[1]??"", imRegal:!!b[2], prio:pr(b,s),
+  return {titel:ti, autor:a.split?(b[0].includes(": ")?au:""):a.author, bereich:a.split?a.id:"", reihe:s.singles?"":s.name, band:b[1]??"", imRegal:!!b[2], prio:pD(b,s)||0, prioL:(X.wuenscheL&&X.wuenscheL[b[0]])||0,
     kategorien:X.tags.buch[b[0]], original:inf[0]||"", jahr:inf[1]||"", inhalt:inf[2]||""};
 }
 function checkBook(X,f){
@@ -745,7 +841,7 @@ function checkBook(X,f){
   const bad=Object.keys(f).filter(k=>!FIELDS.includes(k)); if(bad.length) return `Unbekanntes Feld: ${bad.join(", ")}. Erlaubt: ${FIELDS.join(", ")}.`;
   for(const k of ["titel","autor","bereich","reihe","original","inhalt","alt"]) if(f[k]!=null && typeof f[k]!=="string") return `„${k}“ muss Text sein.`;
   if(!String(f.alt??f.titel??"").trim()) return "Titel fehlt.";
-  if(f.prio!=null && f.prio!=="" && ![1,2,3,4].includes(+f.prio)) return "Priorität muss 1 bis 4 sein.";
+  for(const k of ["prio","prioL"]) if(f[k]!=null && f[k]!=="" && ![0,1,2,3,4].includes(+f[k])) return `„${k}“ muss 0 (kein Wunsch) bis 4 sein.`;
   if(f.kategorien!=null && (!Array.isArray(f.kategorien) || f.kategorien.some(x=>!TAGS.includes(x)))) return `Unbekannte Kategorie. Erlaubt: ${TAGS.join(", ")}.`;
   if(f.bereich && !splitAuthors(X).some(a=>a.id===f.bereich)) return `Unbekannter Bereich. Erlaubt: ${splitAuthors(X).map(a=>a.id).join(", ")}.`;
   if(f.jahr!=null && f.jahr!=="" && !/^-?\d{1,4}$/.test(String(f.jahr))) return "Jahr muss eine Zahl sein.";
@@ -764,9 +860,9 @@ function applyBook(X,f){
   const r={...(L?recordOf(X,L):{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!==undefined))};
   ["titel","autor","reihe","original","inhalt"].forEach(k=>r[k]=String(r[k]??"").trim());
   if(L) L.s.books.splice(L.i,1);
-  if(oldKey){ delete X.buchInfo[oldKey]; delete X.tags.buch[oldKey]; }
+  if(oldKey){ delete X.buchInfo[oldKey]; delete X.tags.buch[oldKey]; if(X.wuenscheL) delete X.wuenscheL[oldKey]; }
   if(r.loeschen){ prune(X,L); return {oldKey,key:null}; }
-  const prio=r.prio?+r.prio:null; let a,s,key,band=null;
+  const prio=r.prio===undefined||r.prio===null||r.prio===""?null:+r.prio; let a,s,key,band=null;
   const byName=allAuthors(X).find(x=>!x.split && x.author===r.autor);
   if(r.bereich || (!byName && !r.reihe)){
     a=splitAuthors(X).find(x=>x.id===(r.bereich||"sonstiges")); s=a.series[0];
@@ -780,7 +876,8 @@ function applyBook(X,f){
     s=a.series.find(x=>x.name===sn); if(!s){ s={name:sn,prio:prio||2,books:[]}; if(!r.reihe) s.singles=true; a.series.push(s); }
     key=r.titel; if(!s.singles){ const v=String(r.band??"").trim(); band=v===""?null:/^\d+$/.test(v)?+v:v; }
   }
-  const book=[key,band,r.imRegal?1:0]; if(prio && prio!==s.prio) book.push(prio);
+  const book=[key,band,r.imRegal?1:0]; if(!r.imRegal && prio!==null && prio!==s.prio) book.push(prio);
+  if(!r.imRegal && +r.prioL) (X.wuenscheL||(X.wuenscheL={}))[key]=+r.prioL;
   if(L && L.s===s) s.books.splice(L.i,0,book);
   else { const j=typeof band==="number"?s.books.findIndex(x=>typeof x[1]==="number"&&x[1]>band):-1; j<0?s.books.push(book):s.books.splice(j,0,book); if(L) prune(X,L); }
   if(r.kategorien){ const inh=tagsOfIn(X,a,s); if(r.kategorien.length && r.kategorien.join("|")!==inh.join("|")) X.tags.buch[key]=r.kategorien; }
@@ -791,10 +888,10 @@ function applyBook(X,f){
 function tagsOfIn(X,a,s){ return X.tags.reihe[s.name] || X.tags.autor[a.id] || []; }
 /* Umbenannte Titel nehmen ihre Bewertungen mit. idea: gekaufte Idee, die dabei entfernt wird */
 function saveBooks(list,msg,idea){
-  const ren=[]; list.forEach(f=>{ const r=applyBook(D,f); if(r.oldKey && r.key && r.oldKey!==r.key && RATE[r.oldKey]) ren.push([r.oldKey,r.key]); });
+  const ren=[]; list.forEach(f=>{ const r=applyBook(D,f); if(r.oldKey && r.key && r.oldKey!==r.key) ren.push([r.oldKey,r.key]); });
   if(idea) editIdea(D,idea,null);
   record({f:"books",list,idea:idea||null,msg});
-  if(ren.length) change({f:"rename",pairs:ren,msg:"Bewertungen umbenannt"});
+  PEOPLE.forEach(p=>{ const pairs=ren.filter(([o])=>RATES[p][o]); if(pairs.length) change({f:"rename",pairs,p,msg:`Bewertungen ${p} umbenannt`}); });
   renderAll();
 }
 
@@ -802,7 +899,7 @@ function saveBooks(list,msg,idea){
 const bd=$("bookDlg"), bf=$("bookForm"), fe=bf.elements; let editKey=null;
 function syncForm(){
   const roman=!fe.bereich.value; bf.querySelector(".onlyRoman").classList.toggle("hidden",!roman);
-  $("prioFld").classList.toggle("hidden",fe.own.value==="1");
+  $("prioFld").classList.toggle("hidden",fe.own.value==="1"); if(ME) bf.elements["w"+other(ME)].disabled=!$("wOtOn").checked;
 }
 /* Vorschläge aus den vorhandenen Daten: Autoren (auch aus „Autor: Titel“) und Reihen des gewählten Autors */
 const authorNames=()=>[...new Set(allAuthors(D).flatMap(a=>a.split?a.series.flatMap(s=>s.books.filter(b=>b[0].includes(": ")).map(b=>cut(b[0])[0])):a.series.length?[a.author]:[]))].sort((x,y)=>x.localeCompare(y,"de"));
@@ -835,10 +932,13 @@ function openBookForm(k,preset){
   pendingIdea=null;
   bf.reset(); $("bfErr").textContent=""; $("impPrev").innerHTML=""; $("impGo").classList.add("hidden");
   fe.bereich.innerHTML=`<option value="">Roman beim Autor (eigene Reihe oder Einzelband)</option>`+splitAuthors(D).map(a=>`<option value="${esc(a.id)}">${esc(a.author)}</option>`).join("");
-  const r=k!=null?recordOf(D,REG[k]):{imRegal:true,prio:3,...preset};
+  const r=k!=null?recordOf(D,REG[k]):{imRegal:true,prio:ME==="D"?3:0,prioL:ME==="L"?3:0,...preset};
+  const sel=(p,v)=>`${p===ME?`Mein Wunsch (${p})`:`Wunsch ${p}`}<select name="w${p}">${[0,1,2,3,4].map(x=>`<option value="${x}"${(v||0)===x?" selected":""}>${ptag(x)}</option>`).join("")}</select>`;
+  $("wMeL").innerHTML=sel(ME,ME==="D"?r.prio:r.prioL); $("wOtL").innerHTML=sel(other(ME),ME==="D"?r.prioL:r.prio);
+  $("wOtOn").checked=false; $("wOtTxt").textContent=`auch für ${other(ME)} festlegen`;
   editKey=k!=null?REG[k].b[0]:null;
   ["titel","autor","bereich","reihe","band","original","jahr","inhalt"].forEach(n=>fe[n].value=r[n]??"");
-  fe.own.value=r.imRegal?"1":"0"; fe.prio.value=r.prio||3;
+  fe.own.value=r.imRegal?"1":"0";
   const cur=k!=null?tagsOf(REG[k].a,REG[k].s,editKey):[];
   $("bfTags").innerHTML=TAGS.map(t=>`<label><input type="checkbox" value="${esc(t)}"${cur.includes(t)?" checked":""}> ${esc(t)}</label>`).join("");
   $("bfTitle").textContent=k!=null?"Buch bearbeiten":"Buch hinzufügen";
@@ -849,7 +949,7 @@ bf.addEventListener("input",syncForm); bf.addEventListener("change",syncForm);
 bf.addEventListener("submit",e=>{
   e.preventDefault();
   const tags=[...$("bfTags").querySelectorAll(":checked")].map(c=>c.value);
-  const f={titel:fe.titel.value,autor:fe.autor.value,bereich:fe.bereich.value,reihe:fe.bereich.value?"":fe.reihe.value,band:fe.band.value,imRegal:fe.own.value==="1",prio:fe.own.value==="1"?undefined:+fe.prio.value,
+  const f={titel:fe.titel.value,autor:fe.autor.value,bereich:fe.bereich.value,reihe:fe.bereich.value?"":fe.reihe.value,band:fe.band.value,imRegal:fe.own.value==="1",prio:fe.own.value==="1"?undefined:+bf.elements.wD.value,prioL:fe.own.value==="1"?undefined:+bf.elements.wL.value,
     kategorien:tags.length?tags:(editKey?[]:undefined),original:fe.original.value,jahr:fe.jahr.value,inhalt:fe.inhalt.value};
   if(editKey) f.alt=editKey;
   const err=checkBook(D,f) || (!editKey && locate(D,f) ? "Dieses Buch gibt es schon. Öffne es und wähle „Buch bearbeiten“." : null);
@@ -864,10 +964,11 @@ $("bfDel").addEventListener("click",()=>{
 $("addBtn").addEventListener("click",()=>openBookForm(null));
 /* Import: Liste von Datensätzen, z. B. von Claude erzeugt. Erst prüfen, dann übernehmen. */
 let impList=null;
+const forMe=f=>ME!=="L"||!f||typeof f!=="object"||f.prio==null||"prioL" in f ? f : {...f,prioL:f.prio,prio:locate(D,f)?undefined:0};
 $("impCheck").addEventListener("click",()=>{
   impList=null; $("impGo").classList.add("hidden");
   let j; try{ j=JSON.parse($("impTxt").value.replace(/^\s*```(json)?|```\s*$/g,"")); }catch(e){ $("impPrev").innerHTML=`<li class="bad">Kein gültiges JSON: ${esc(e.message)}</li>`; return; }
-  const list=Array.isArray(j)?j:[j], X=JSON.parse(JSON.stringify(D)); let ok=true;
+  const list=(Array.isArray(j)?j:[j]).map(forMe), X=JSON.parse(JSON.stringify(D)); let ok=true;
   $("impPrev").innerHTML=list.map(f=>{ const err=checkBook(X,f); if(err){ ok=false; return `<li class="bad">${esc(f&&(f.titel||f.alt)||"?")}: ${esc(err)}</li>`; }
     const L=locate(X,f); applyBook(X,f); return `<li>${f.loeschen?"Löschen":L?"Ändern":"Neu"}: ${esc(f.titel||f.alt)}${f.autor?` (${esc(f.autor)}${f.reihe?`, ${esc(f.reihe)}`:""})`:""}</li>`; }).join("");
   if(ok && list.length){ impList=list; $("impGo").classList.remove("hidden"); $("impGo").textContent=`${list.length} übernehmen`; }
@@ -881,13 +982,14 @@ const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), MEM={};
 async function gh(file,o={}){
   if(LOCAL){ if(o.method){ MEM[file]=unb64(JSON.parse(o.body).content); return new Response("{}",{status:200}); }
-    const txt=MEM[file] ?? await (await fetch(file+"?v="+Date.now())).text(); return new Response(JSON.stringify({content:b64(txt),sha:"x"}),{status:200}); }
+    let txt=MEM[file]; if(txt==null){ const x=await fetch(file+"?v="+Date.now()); if(!x.ok) return new Response("{}",{status:404}); txt=await x.text(); }
+    return new Response(JSON.stringify({content:b64(txt),sha:"x"}),{status:200}); }
   return fetch(API+file,{cache:"no-store",...o,headers:{Authorization:`Bearer ${TOKEN}`,Accept:"application/vnd.github+json"}});
 }
 const ghErr=st=>st===401?"Token ungültig oder abgelaufen":st===403?"Token darf nicht schreiben (Contents: Read and write?)":st===404?"Repo oder Datei nicht gefunden (Token für dieses Repo freigegeben?)":`GitHub-Fehler ${st}`;
 async function ghGet(file){
   const r=await gh(file);
-  if(r.status===404 && file===F_RATE) return {data:{},sha:undefined};
+  if(r.status===404 && Object.values(FR).includes(file)) return {data:{},sha:undefined};  // L-Datei entsteht beim ersten Speichern
   if(!r.ok) throw new Error(ghErr(r.status));
   const j=await r.json(); return {data:JSON.parse(unb64(j.content)),sha:j.sha};
 }
@@ -907,27 +1009,31 @@ async function commit(file,fn,msg){
 const PK="buecherregal-offen", AUTO_MS=5*60*1000;
 let PEND=[]; try{ PEND=JSON.parse(localStorage.getItem(PK)||"[]"); }catch(e){}
 const OPS={
-  books:{file:F_BOOKS, run:(X,o)=>{ o.list.forEach(f=>applyBook(X,f)); if(o.idea) editIdea(X,o.idea,null); }},
-  idea:{file:F_BOOKS, run:(X,o)=>editIdea(X,o.id,o.neu)},
-  rate:{file:F_RATE, run:(R,o)=>{ if(o.v) R[o.t]=o.v; else delete R[o.t]; }},
-  rename:{file:F_RATE, run:(R,o)=>o.pairs.forEach(([a,b])=>{ if(R[a] && !R[b]){ R[b]=R[a]; delete R[a]; } })}
+  books:(X,o)=>{ o.list.forEach(f=>applyBook(X,f)); if(o.idea) editIdea(X,o.idea,null); },
+  idea:(X,o)=>editIdea(X,o.id,o.neu),
+  wish:(X,o)=>setWish(X,o),
+  rate:(R,o)=>{ if(o.v) R[o.t]=o.v; else delete R[o.t]; },
+  rename:(R,o)=>o.pairs.forEach(([a,b])=>{ if(R[a] && !R[b]){ R[b]=R[a]; delete R[a]; } })
 };
-const runOp=(o,books,rate)=>OPS[o.f].run(OPS[o.f].file===F_BOOKS?books:rate,o);
+/* Bewertungen gehen in die Datei der Person (ältere offene Änderungen ohne Person gehören D) */
+const fileOf=o=>o.f==="rate"||o.f==="rename"?FR[o.p||"D"]:F_BOOKS;
+const dataOf=file=>file===F_BOOKS?D:RATES[file===FR.L?"L":"D"];
+const runOp=o=>OPS[o.f](dataOf(fileOf(o)),o);
 let autoT=null, busy=false;
 function record(o){ PEND.push(o); keepPend(); clearTimeout(autoT); autoT=setTimeout(flush,AUTO_MS); }
-function change(o){ runOp(o,D,RATE); record(o); }
+function change(o){ runOp(o); record(o); }
 function keepPend(){ try{ localStorage.setItem(PK,JSON.stringify(PEND)); }catch(e){} const n=PEND.length; $("upBtn").classList.toggle("hidden",!n); $("upBtn").textContent=`Hochladen (${n})`; }
 async function flush(){
   if(busy || !PEND.length || !TOKEN) return; busy=true; clearTimeout(autoT);
   const n=PEND.length; toast(`Lade ${n} ${n===1?"Änderung":"Änderungen"} hoch …`);
   try{
-    for(const file of [F_BOOKS,F_RATE]){
-      const ops=PEND.filter(o=>OPS[o.f].file===file); if(!ops.length) continue;
-      const msg=ops.length===1?ops[0].msg:`${ops.length} Änderungen\n\n${ops.map(o=>"- "+o.msg).join("\n")}`;
-      const data=await commit(file,X=>ops.forEach(o=>OPS[o.f].run(X,o)),msg);
+    for(const file of [F_BOOKS,FR.D,FR.L]){
+      const ops=PEND.filter(o=>fileOf(o)===file); if(!ops.length) continue;
+      const msg=(ME?`[${ME}] `:"")+(ops.length===1?ops[0].msg:`${ops.length} Änderungen\n\n${ops.map(o=>"- "+o.msg).join("\n")}`);
+      const data=await commit(file,X=>ops.forEach(o=>OPS[o.f](X,o)),msg);
       PEND=PEND.filter(o=>!ops.includes(o)); keepPend();
-      PEND.filter(o=>OPS[o.f].file===file).forEach(o=>OPS[o.f].run(data,o));  // inzwischen neu dazugekommene
-      if(file===F_BOOKS) D=data; else RATE=data;
+      PEND.filter(o=>fileOf(o)===file).forEach(o=>OPS[o.f](data,o));  // inzwischen neu dazugekommene
+      if(file===F_BOOKS) D=data; else RATES[file===FR.L?"L":"D"]=data;
     }
   }catch(e){ busy=false; toast(`Nicht hochgeladen: ${e.message==="Failed to fetch"?"keine Verbindung":e.message}. Bleibt gespeichert.`,true); return; }
   busy=false; const open=dlg.open; renderAll(); if(open && curK!=null) renderRate(curK);
@@ -943,14 +1049,16 @@ $("toastRetry").addEventListener("click",flush);
 const ld=$("login");
 $("loginBtn").addEventListener("click",async()=>{
   if(EDIT()){ await flush(); if(PEND.length) return; try{ localStorage.removeItem(TK); }catch(e){} location.reload(); return; }
-  $("tokErr").textContent=""; $("tokIn").value=""; ld.showModal();
+  $("tokErr").textContent=""; $("tokIn").value=""; $("loginForm").elements.ich.value=ME||LAST_ME; ld.showModal();
 });
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault(); TOKEN=$("tokIn").value.trim(); $("tokErr").textContent="Prüfe …";
-  try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; try{ localStorage.setItem(TK,TOKEN); }catch(e){} ld.close(); resume(); }
+  try{ const [b,rd,rl]=await Promise.all([ghGet(F_BOOKS),ghGet(FR.D),ghGet(FR.L)]); D=b.data; RATES={D:rd.data,L:rl.data};
+    ME=$("loginForm").elements.ich.value; state.who=ME; state.wfor=ME;
+    try{ localStorage.setItem(TK,TOKEN); localStorage.setItem(IK,ME); }catch(e){} ld.close(); resume(); }
   catch(err){ TOKEN=""; $("tokErr").textContent=err.message; }
 });
-function resume(){ PEND.forEach(o=>runOp(o,D,RATE)); keepPend(); renderAll(); flush(); }
+function resume(){ PEND.forEach(runOp); keepPend(); renderAll(); flush(); }
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click",e=>{
@@ -990,13 +1098,14 @@ function openGuide(id){ const g=GUIDES[id]; if(!g) return; $("guideTitle").textC
 /* ---------- Start ---------- */
 async function load(){
   if(TOKEN){
-    try{ const [b,r]=await Promise.all([ghGet(F_BOOKS),ghGet(F_RATE)]); D=b.data; RATE=r.data; resume(); route(); return; }
+    try{ const [b,rd,rl]=await Promise.all([ghGet(F_BOOKS),ghGet(FR.D),ghGet(FR.L)]); D=b.data; RATES={D:rd.data,L:rl.data}; resume(); route(); return; }
     catch(e){ toast(`Anmeldung: ${e.message}. Nur Ansicht.`,true); $("toastRetry").classList.add("hidden"); TOKEN=""; }
   }
   try{
     const v="?v="+Date.now();
-    const [b,r]=await Promise.all([fetch(F_BOOKS+v).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }), fetch(F_RATE+v).then(x=>x.ok?x.json():{}).catch(()=>({}))]);
-    D=b; RATE=r; renderAll(); route();
+    const rate=f=>fetch(f+v).then(x=>x.ok?x.json():{}).catch(()=>({}));
+    const [b,rd,rl]=await Promise.all([fetch(F_BOOKS+v).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }),rate(FR.D),rate(FR.L)]);
+    D=b; RATES={D:rd,L:rl}; renderAll(); route();
   }catch(e){ $("lead").textContent="Die Bücherliste konnte nicht geladen werden. Läuft die Seite über GitHub Pages oder einen Webserver?"; }
 }
 load();
