@@ -434,7 +434,7 @@
        "prio": 3,
        "books": [
         ["Tintenherz", 1, 1],
-        ["Tintenblut", 2, 0],
+        ["Tintenblut", 2, 1],
         ["Tintentod", 3, 0],
         ["Die Farbe der Rache", 4, 0]
        ]
@@ -515,6 +515,24 @@
         ["Die Sonnenschwester", 6, 0],
         ["Die verschwundene Schwester", 7, 0],
         ["Atlas – Die Geschichte von Pa Salt", 8, 0]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rebecca-yarros",
+     "author": "Rebecca Yarros",
+     "genre": "",
+     "hue": 96,
+     "series": [
+      {
+       "name": "Flammengeküsst",
+       "prio": 2,
+       "books": [
+        ["Fourth Wing", 1, 1],
+        ["Iron Flame", 2, 1],
+        ["Onxy Storm", 3, 1],
+        ["Threshing Day", null, 1]
        ]
       }
      ]
@@ -851,7 +869,6 @@
   "Seine Abschiedsvorstellung": ["His Last Bow", 1917, "8 Erzählungen. Im Anaconda-Band sind nur zwei davon enthalten."],
   "Sherlock Holmes’ Buch der Fälle": ["The Case-Book of Sherlock Holmes", 1927, "Die letzten 12 Erzählungen."],
   "Tintenherz": [null, 2003],
-  "Tintenblut": [null, 2005],
   "Tintentod": [null, 2007],
   "Die Farbe der Rache": [null, 2023],
   "Herr der Diebe": [null, 2000, "Zwei Brüder fliehen nach Venedig und schließen sich einer Kinderbande an."],
@@ -873,7 +890,12 @@
   "Die verschwundene Schwester": ["The Missing Sister", 2021],
   "Atlas – Die Geschichte von Pa Salt": ["Atlas: The Story of Pa Salt", 2023, "Der Abschluss: die Geschichte des Vaters."],
   "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Ginza Shihodo Stationery", 2025, "In einer lauschigen Ecke im Tokioter Stadtteil Ginza befindet sich der kleine Schreibwarenladen Shihodo, ein Ort der Zuflucht im hektischen Großstadttreiben. Hier empfängt Herr Takarada seine Kunden mit viel Wärme und Herzlichkeit. Sein feines Gespür verrät ihm stets, wer von Sorgen und Nöten geplagt ist. Jene lädt er ein, einen Moment innezuhalten und einen Brief zu schreiben, um verborgene Erinnerungen, geheime Sehnsüchte oder kleine Geheimnisse zu ergründen. Die Schicksale der Menschen, die Herrn Takaradas Einladung annehmen, könnten nicht unterschiedlicher sein, doch eines vereint sie: der Mut, eine Entscheidung treffen zu wollen, die ihrem Leben eine neue Wendung gibt."],
-  "A. J. Jacobs: Die Bibel und ich: Von einem, der auszog, das Buch der Bücher wörtlich zu nehmen": [null, 2009]
+  "A. J. Jacobs: Die Bibel und ich: Von einem, der auszog, das Buch der Bücher wörtlich zu nehmen": [null, 2009],
+  "Tintenblut": [null, 2005],
+  "Fourth Wing": [null, 2023],
+  "Iron Flame": [null, 2023],
+  "Onxy Storm": [null, 2025],
+  "Threshing Day": [null, 2026]
  },
  "tags": {
   "autor": {
@@ -891,7 +913,8 @@
    "link": ["Krimi"],
    "riordan": ["Fantasy", "Abenteuer", "Jugendbuch"],
    "riley": ["Familiensaga"],
-   "entdecken": ["Historischer Roman"]
+   "entdecken": ["Historischer Roman"],
+   "rebecca-yarros": ["Fantasy"]
   },
   "reihe": {
    "Kingsbridge": ["Historischer Roman"],
@@ -931,9 +954,10 @@
   }
  },
  "lieblinge": {
-  "L": ["collins"]
+  "L": ["rowling", "rebecca-yarros"]
  },
  "wuenscheL": {
-  "Der Gefangene von Askaban": 1
+  "Der Gefangene von Askaban": 1,
+  "Der Tag bricht an": 2
  }
 }
