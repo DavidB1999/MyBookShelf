@@ -129,7 +129,9 @@ details.wgroup>summary h3::after{content:" ▸"; color:var(--muted); font-size:1
 h3.group{position:absolute; top:-3.5px; left:50%; transform:translate(-50%,-50%); margin:0; padding:.3rem 1.2rem; background:var(--shelf); color:#F7EFE3; font-size:1.05rem; font-weight:700; letter-spacing:.05em; white-space:nowrap; border-radius:3px; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 5px rgba(0,0,0,.35)}
 .case>.author:first-of-type{margin-top:.8rem}
 .author{margin-top:2rem}
-.author h2{font-size:1.9rem; margin:0; line-height:1.1}
+.author h2{font-size:1.9rem; margin:0; line-height:1.1; display:flex; align-items:center; gap:.5rem}
+.fav{font-size:1.35rem; line-height:1; background:none; border:0; padding:.15rem .3rem; color:var(--muted); cursor:pointer; border-radius:6px} .fav[aria-pressed="true"]{color:var(--p1)}
+.favby{display:inline-flex; gap:.2rem} .favby .who{width:1.35rem; height:1.35rem; font-size:.66rem; font-family:"Alegreya Sans","Segoe UI",sans-serif}
 .author .genre{margin:.2rem 0 0; color:var(--muted); font-style:italic; font-family:"Alegreya",Georgia,serif}
 .series{margin-top:1.1rem; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:1rem 1rem .9rem}
 .series-head{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap}
@@ -539,15 +541,42 @@ function renderFilters(){
   $("filters").innerHTML=TAGS.map(t=>`<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}<span class="n">${cnt[t]||0}</span></button>`).join("");
   $("filterDot").classList.toggle("hidden",!state.tags.size);
 }
+/* Lieblingsautoren: je Person bis zu 3 (lieblinge.D / lieblinge.L). Ohne Eintrag gelten für D die Autoren der Gruppe „Lieblingsautoren“.
+   Im Regal werden die Autoren beider Gruppen neu verteilt: angemeldet nach den eigenen, als Gast nach denen von beiden. */
+const POOL=["Lieblingsautoren","Weitere Autoren und Reihen"], MAXFAV=3;
+const favs=(X,p)=>(X.lieblinge&&X.lieblinge[p]) || (p==="D"?X.gruppen.filter(g=>g.group===POOL[0]).flatMap(g=>g.authors.map(a=>a.id)):[]);
+function setFav(X,{p,id,on}){
+  const l=favs(X,p).filter(x=>x!==id); if(on && l.length<MAXFAV) l.push(id);
+  (X.lieblinge||(X.lieblinge={}))[p]=l;
+}
+function shelfGroups(){
+  const F=new Set(EDIT()?favs(D,ME):PEOPLE.flatMap(p=>favs(D,p))), pool=D.gruppen.filter(g=>POOL.includes(g.group)).flatMap(g=>g.authors), out=[];
+  D.gruppen.forEach(g=>{ if(!POOL.includes(g.group)) out.push(g);
+    else if(g===D.gruppen.find(x=>POOL.includes(x.group))) out.push({group:POOL[0],authors:pool.filter(a=>F.has(a.id)),pool:true},{group:POOL[1],authors:pool.filter(a=>!F.has(a.id)),pool:true}); });
+  return out;
+}
+function favBtn(a){
+  if(!EDIT()) { const by=PEOPLE.filter(p=>favs(D,p).includes(a.id)); return by.length?`<span class="favby" title="Lieblingsautor von ${by.join(" und ")}">${by.map(p=>`<i class="who">${p}</i>`).join("")}</span>`:""; }
+  const on=favs(D,ME).includes(a.id);
+  return `<button type="button" class="fav" data-fav="${esc(a.id)}" aria-pressed="${on}" title="${on?"Kein Lieblingsautor mehr":"Als Lieblingsautor markieren"}" aria-label="${esc(a.author)} ${on?"ist mein Lieblingsautor":"als Lieblingsautor markieren"}">${on?"★":"☆"}</button>`;
+}
+function toggleFav(id){
+  const on=!favs(D,ME).includes(id);
+  if(on && favs(D,ME).length>=MAXFAV){ toast(`Höchstens ${MAXFAV} Lieblingsautoren. Erst einen anderen abwählen.`); setTimeout(()=>$("toast").classList.add("hidden"),3000); return; }
+  const a=allAuthors(D).find(x=>x.id===id);
+  change({f:"fav",p:ME,id,on,msg:`Lieblingsautor ${ME}: ${a.author} ${on?"dazu":"weg"}`}); renderShelf();
+  const b=[...document.querySelectorAll("[data-fav]")].find(x=>x.dataset.fav===id); if(b){ b.scrollIntoView({block:"center"}); b.focus({preventScroll:true}); }
+}
 function renderShelf(){
   let h="", prog=[], done=[];
   const ok=(a,s,b)=>[...state.tags].every(x=>tagsOf(a,s,b[0]).includes(x));
-  D.gruppen.forEach(g=>{
+  const P=EDIT()?ME:"B";
+  shelfGroups().forEach(g=>{
     const authors=g.authors.map(a=>({a,ss:a.series.map(s=>({s,bs:!state.tags.size?s.books:s.singles?s.books.filter(b=>ok(a,s,b)):s.books.some(b=>ok(a,s,b))?s.books:[]})).filter(x=>x.bs.length)})).filter(x=>x.ss.length);
     if(!authors.length) return;
     h+=`<div class="case"><h3 class="group">${esc(g.group)}</h3>`;
     authors.forEach(({a,ss})=>{
-      h+=`<section class="author" id="${esc(a.id)}"><h2>${esc(a.author)}</h2>${a.genre?`<p class="genre">${esc(a.genre)}</p>`:""}`;
+      h+=`<section class="author" id="${esc(a.id)}"><h2>${esc(a.author)}${g.pool?favBtn(a):""}</h2>${a.genre?`<p class="genre">${esc(a.genre)}</p>`:""}`;
       ss.forEach(({s,bs})=>{
         const m=bs.filter(b=>!b[2]).length, own=bs.length-m, id=`${a.id}-${slug(s.name)}`;
         if(!s.singles){ if(m) prog.push({a,s,m,id}); else done.push(s.name); }
@@ -558,7 +587,7 @@ function renderShelf(){
           +(s.note?`<p class="note">${esc(s.note)}</p>`:"")
           +(tg.length?`<div class="tagrow">${tg.map(x=>`<span class="tgp">${esc(x)}</span>`).join("")}</div>`:"")
           +`<div class="shelf-scroll"><div class="shelf">${bs.map((b,i)=>{
-            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=readBy(t,"B")?(total(t,"B")!=null?fmtQ(total(t,"B")):"✓"):null;
+            const [t,n,has]=b, k=REG.findIndex(r=>r.b===b), v=readBy(t,P)?(total(t,P)!=null?fmtQ(total(t,P)):"✓"):null;
             const w=wishes(b,s), label=(n&&n!=="+"?`Band ${n}: `:"")+t+(has?"":` (fehlt${PEOPLE.filter(p=>w[p]).map(p=>`, ${p}: ${PRIO[w[p]]}`).join("")||", kein Wunsch"})`);
             return `<button type="button" class="spine${has?"":` m${bp(b,s)}`}" data-k="${k}"${v!=null?` data-mk="${v}"`:""} style="height:${spineHeight(t,i)}px${has?`;background-color:${spineColor(a.hue,i)}`:""}" title="${esc(label)}" aria-label="${esc(label)}. Details anzeigen"><span class="no">${esc(n??"")}</span><span class="t">${esc(t)}</span></button>`;
           }).join("")}${EDIT()?`<button type="button" class="spine addsp" data-add="${esc(a.id)}" data-series="${esc(s.name)}" title="Buch in „${esc(s.name)}“ hinzufügen" aria-label="Buch in ${esc(s.name)} hinzufügen">+</button>`:""}</div></div></div>`;
@@ -1012,6 +1041,7 @@ const OPS={
   books:(X,o)=>{ o.list.forEach(f=>applyBook(X,f)); if(o.idea) editIdea(X,o.idea,null); },
   idea:(X,o)=>editIdea(X,o.id,o.neu),
   wish:(X,o)=>setWish(X,o),
+  fav:(X,o)=>setFav(X,o),
   rate:(R,o)=>{ if(o.v) R[o.t]=o.v; else delete R[o.t]; },
   rename:(R,o)=>o.pairs.forEach(([a,b])=>{ if(R[a] && !R[b]){ R[b]=R[a]; delete R[a]; } })
 };
@@ -1067,6 +1097,7 @@ document.addEventListener("click",e=>{
   const ad=e.target.closest("[data-add]"); if(ad){ const a=allAuthors(D).find(x=>x.id===ad.dataset.add), s=a.series.find(x=>x.name===ad.dataset.series);
     const nb=s.books.reduce((m,b)=>typeof b[1]==="number"?Math.max(m,b[1]):m,0);
     openBookForm(null,a.split?{bereich:a.id}:{autor:a.author,reihe:s.singles?"":s.name,band:s.singles?"":nb+1}); return; }
+  const fv=e.target.closest("[data-fav]"); if(fv){ toggleFav(fv.dataset.fav); return; }
   const id=e.target.closest("[data-idea]"); if(id){ openIdea(id.dataset.idea,id.dataset.title); return; }
   const t=e.target.closest("[data-k]"); if(t) openInfo(+t.dataset.k);
 });

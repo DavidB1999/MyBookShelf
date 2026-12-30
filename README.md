@@ -23,6 +23,8 @@ Token anlegen: GitHub → Settings → Developer settings → Fine-grained token
 
 Die Bücher gehören uns beiden. Gelesen, Bewertungen und Wünsche hat jede Person für sich. Die eigenen Einträge lassen sich direkt ändern, die der anderen Person erst nach einem bewussten Klick („für L eintragen“, „auch für D festlegen“). Gemeinsam ist der Mittelwert der beiden Gesamtnoten. Wünsche von D stehen wie bisher am Buch (`prio`, 0 = kein Wunsch), Wünsche von L in `buecher.json` unter `wuenscheL`.
 
+Lieblingsautoren: Jede Person markiert im Regal bis zu 3 mit dem Stern (gespeichert unter `lieblinge`). Angemeldet zeigt das Regal nur die eigenen Lieblingsautoren und die eigenen Noten, als Gast die von beiden und die gemeinsame Note.
+
 ## Mehrere Bücher per Claude
 
 Im Dialog „+ Buch“ unter „Mehrere Bücher auf einmal“ eine JSON-Liste einfügen, „Prüfen“, dann „Übernehmen“. Text für Claude:
