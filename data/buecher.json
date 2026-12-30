@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "gruppen": [
   {
    "group": "Lieblingsautoren",
@@ -929,5 +929,11 @@
    "Robert Louis Stevenson: Die Schatzinsel": ["Klassiker", "Abenteuer"],
    "Kenji Ueda: Der kleine Laden des Herrn Takarada": ["Gegenwartsroman"]
   }
+ },
+ "lieblinge": {
+  "L": ["collins"]
+ },
+ "wuenscheL": {
+  "Der Gefangene von Askaban": 1
  }
 }
